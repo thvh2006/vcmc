@@ -22,6 +22,31 @@ import ui  # noqa: E402
 
 ui = importlib.reload(ui)   # hosted Streamlit keeps imported modules across redeploys; always use the current ui.py
 
+
+def _code_signature() -> str:
+    """Fingerprint of the engine code, config and model bundle (paths, sizes, modification times)."""
+    import hashlib
+    root = Path(__file__).resolve().parents[1]
+    files = sorted((root / "src" / "vcmc").rglob("*.py")) + [root / "config.yaml",
+                                                             root / "artifacts" / "production" / "bundle.pkl"]
+    h = hashlib.sha256()
+    for f in files:
+        if f.exists():
+            st_ = f.stat()
+            h.update(f"{f}:{st_.st_mtime_ns}:{st_.st_size}".encode())
+    return h.hexdigest()
+
+
+# Hosted Streamlit pulls new commits but keeps already-imported `vcmc` modules and cached models in memory,
+# so a redeploy could mix old and new code (it needed manual reboots). When the code changes, drop them.
+_SIG = _code_signature()
+if getattr(sys, "_vcmc_code_sig", None) not in (None, _SIG):
+    for _m in [m for m in sys.modules if m == "vcmc" or m.startswith("vcmc.")]:
+        del sys.modules[_m]
+    st.cache_resource.clear()
+    st.cache_data.clear()
+sys._vcmc_code_sig = _SIG
+
 from vcmc.agent.analyst import AnthropicAnalyst, RuleBasedAnalyst, ToolBox  # noqa: E402
 from vcmc.audit.log import AuditLog, verify_text  # noqa: E402
 from vcmc.config import ROOT, config_hash, load_config  # noqa: E402
