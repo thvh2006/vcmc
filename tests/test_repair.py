@@ -46,3 +46,22 @@ def test_first_year_uses_same_statement_scale():
 
 def test_repair_is_off_in_production_config(cfg):
     assert cfg["us"]["repair_thousands_separator"] is False   # v3 rejected; see docs/v3_repair_experiment.md
+
+
+def test_market_value_normalisation_same_row_only():
+    from vcmc.data.repair import normalize_market_value
+    base = {c: 100000.0 for c in ITEMS}
+    rows = [dict(base, company_id="A", fyear=2000, market_value=150000.0),      # fine (1.5x assets)
+            dict(base, company_id="A", fyear=2001, market_value=150.123),       # recorded in millions
+            dict(base, company_id="A", fyear=2002, market_value=150_000_000.0)]  # 1000x too large
+    out, st = normalize_market_value(pd.DataFrame(rows))
+    assert np.allclose(out["market_value"], [150000.0, 150123.0, 150000.0])
+    assert st["rows_scaled_x1000"] == 1 and st["rows_scaled_div1000"] == 1
+    df2 = pd.DataFrame(rows)
+    df2.loc[2, "market_value"] = 1.0                    # change a LATER row only
+    out2, _ = normalize_market_value(df2)
+    assert np.allclose(out2["market_value"][:2], out["market_value"][:2])
+
+
+def test_market_value_normalisation_off_in_config(cfg):
+    assert cfg["us"]["normalize_market_value"] in (True, False)

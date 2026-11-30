@@ -1,8 +1,8 @@
 {
-  "model_id": "tier1_fin_us_gbm_monotone_platt_v2",
+  "model_id": "tier1_fin_us_gbm_monotone_platt_v4",
   "artifact": {
-    "model_id": "tier1_fin_us_gbm_monotone_platt_v2",
-    "created_at": "2026-11-30T06:20:25+00:00",
+    "model_id": "tier1_fin_us_gbm_monotone_platt_v4",
+    "created_at": "2026-11-30T13:55:11+00:00",
     "target": "bankrupt_next_fy (PD bankruptcy proxy, US listed companies)",
     "features": [
       "log_total_assets",
@@ -35,9 +35,9 @@
       "d_roa",
       "d_liab_to_assets"
     ],
-    "feature_set": "feature_set_us_v2-26131944e547",
+    "feature_set": "feature_set_us_v4-054d44f988ad",
     "data_sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a",
-    "config_hash": "e9d9877d85cb",
+    "config_hash": "30b963f9ac42",
     "train_years": [
       1999,
       2011
@@ -48,145 +48,140 @@
         2012,
         2014
       ],
-      "a": 1.1888899254520007,
-      "b": 1.2257016929812308
+      "a": 0.764960231384487,
+      "b": 1.1193075082289123
     },
     "test_years": [
       2015,
       2018
     ],
     "test_metrics": {
-      "auc": 0.8724517184987948,
+      "auc": 0.8860478500369975,
       "auc_ci": [
-        0.8364822332780848,
-        0.9044651709240796
+        0.8520628410864469,
+        0.9149461239728975
       ],
-      "brier": 0.009048105595705213,
+      "brier": 0.008981165066290625,
       "brier_ci": [
-        0.008799952246414774,
-        0.009294201160229587
+        0.008741369058298087,
+        0.009223424213613395
       ],
-      "ece": 0.0013625286767396216,
-      "cal_slope": 0.9724782369890594
+      "ece": 0.002202595902538843,
+      "cal_slope": 1.0517334492146724
     }
   },
-  "additivity_max_abs_err": 1.0658141036401503e-14,
+  "additivity_max_abs_err": 1.2434497875801753e-14,
   "global_importance_test_top12": {
-    "mv_equity_to_liab": 0.2619,
-    "net_margin": 0.2592,
-    "quick_ratio": 0.2177,
-    "inventory_to_revenue": 0.2144,
-    "mv_growth": 0.204,
-    "log_market_value": 0.1998,
-    "liab_to_assets": 0.198,
-    "roa": 0.1931,
-    "current_ratio": 0.164,
-    "gross_margin": 0.13,
-    "ebitda_to_liab": 0.105,
-    "re_to_assets": 0.1023
+    "log_market_value": 0.3588,
+    "mv_equity_to_liab": 0.3263,
+    "net_margin": 0.203,
+    "inventory_to_revenue": 0.1986,
+    "quick_ratio": 0.1959,
+    "mv_growth": 0.1855,
+    "current_ratio": 0.1445,
+    "ebitda_to_liab": 0.1438,
+    "ebit_to_assets": 0.1419,
+    "liab_to_assets": 0.1243,
+    "re_to_assets": 0.1068,
+    "roa": 0.1061
   },
   "learned_direction_spearman": {
-    "log_total_assets": -0.106,
-    "log_revenue": -0.651,
-    "log_market_value": -0.817,
-    "liab_to_assets": 0.876,
-    "lt_debt_to_assets": 0.553,
-    "cur_liab_to_liab": -0.285,
-    "mv_equity_to_liab": -0.896,
-    "re_to_assets": -0.899,
+    "log_total_assets": -0.038,
+    "log_revenue": -0.166,
+    "log_market_value": -0.883,
+    "liab_to_assets": 0.869,
+    "lt_debt_to_assets": 0.497,
+    "cur_liab_to_liab": -0.074,
+    "mv_equity_to_liab": -0.907,
+    "re_to_assets": -0.884,
     "neg_book_equity": NaN,
-    "current_ratio": -0.591,
-    "quick_ratio": -0.61,
-    "wc_to_assets": -0.839,
-    "roa": -0.808,
-    "ebit_to_assets": -0.836,
-    "ebitda_to_liab": -0.093,
-    "roe": -0.527,
-    "gross_margin": -0.848,
-    "ebitda_margin": -0.089,
-    "net_margin": -0.572,
-    "opex_to_revenue": 0.435,
-    "asset_turnover": 0.307,
-    "inventory_to_revenue": 0.775,
-    "receivables_to_revenue": -0.723,
-    "dep_amort_to_assets": -0.515,
-    "revenue_growth": -0.737,
-    "assets_growth": 0.011,
-    "mv_growth": -0.312,
-    "d_roa": 0.104,
-    "d_liab_to_assets": 0.848
+    "current_ratio": -0.576,
+    "quick_ratio": -0.565,
+    "wc_to_assets": -0.789,
+    "roa": -0.905,
+    "ebit_to_assets": -0.861,
+    "ebitda_to_liab": -0.29,
+    "roe": -0.776,
+    "gross_margin": -0.832,
+    "ebitda_margin": -0.1,
+    "net_margin": -0.473,
+    "opex_to_revenue": 0.385,
+    "asset_turnover": 0.382,
+    "inventory_to_revenue": 0.757,
+    "receivables_to_revenue": -0.738,
+    "dep_amort_to_assets": -0.334,
+    "revenue_growth": -0.789,
+    "assets_growth": 0.196,
+    "mv_growth": -0.617,
+    "d_roa": 0.064,
+    "d_liab_to_assets": 0.853
   },
-  "sign_conflicts": {
-    "d_roa": {
-      "expected": -1,
-      "learned_spearman": 0.104
-    }
-  },
+  "sign_conflicts": {},
   "stability": {
-    "top5_jaccard_mean": 0.367063492063492,
-    "top10_jaccard_mean": 0.5243090243090243,
-    "importance_spearman_mean": 0.7072762325056515,
+    "top5_jaccard_mean": 0.5238095238095238,
+    "top10_jaccard_mean": 0.4644688644688645,
+    "importance_spearman_mean": 0.7303757922990788,
     "top5_per_fold": [
       [
         "roa",
+        "log_market_value",
+        "mv_equity_to_liab",
         "mv_growth",
-        "gross_margin",
-        "current_ratio",
-        "inventory_to_revenue"
+        "gross_margin"
       ],
       [
+        "log_market_value",
+        "mv_equity_to_liab",
         "net_margin",
         "quick_ratio",
-        "mv_equity_to_liab",
-        "mv_growth",
-        "ebit_to_assets"
+        "mv_growth"
       ],
       [
         "mv_equity_to_liab",
+        "log_market_value",
         "quick_ratio",
         "mv_growth",
-        "roa",
         "roe"
       ],
       [
-        "net_margin",
+        "log_market_value",
         "mv_equity_to_liab",
-        "liab_to_assets",
+        "net_margin",
         "mv_growth",
         "inventory_to_revenue"
       ],
       [
+        "log_market_value",
         "roa",
-        "quick_ratio",
         "mv_equity_to_liab",
-        "inventory_to_revenue",
-        "mv_growth"
+        "mv_growth",
+        "inventory_to_revenue"
       ]
     ],
     "always_in_top10": [
       "inventory_to_revenue",
+      "log_market_value",
       "mv_equity_to_liab",
-      "mv_growth",
-      "quick_ratio"
+      "mv_growth"
     ],
-    "case_top1_agreement_feature": 0.33700945287883133,
-    "case_top1_agreement_group": 0.6392055762436742
+    "case_top1_agreement_feature": 0.44546930201470447,
+    "case_top1_agreement_group": 0.6165186670486011
   },
   "examples": {
     "highest_pd": {
-      "company_id": "C_7277",
-      "fyear": 2018,
-      "pd": 0.5047248819049314,
+      "company_id": "C_8609",
+      "fyear": 2015,
+      "pd": 0.5614007334759306,
       "defaulted_next_fy": 0,
-      "base_logit": -5.965522810217363,
+      "base_logit": -5.900112753064314,
       "reason_codes": [
         {
           "rank": 1,
           "feature": "mv_equity_to_liab",
           "definition": "market_value / total_liabilities (Altman X4)",
           "concept_group": "structure",
-          "value": 7.954925858695397e-05,
-          "contribution_logit": 1.6382047472832726,
+          "value": 0.000826747764277562,
+          "contribution_logit": 1.4067222594182103,
           "direction": "increases_risk"
         },
         {
@@ -194,26 +189,26 @@
           "feature": "mv_growth",
           "definition": "market_value / market_value(fy-1) - 1",
           "concept_group": "growth",
-          "value": -0.7382759075361501,
-          "contribution_logit": 0.7475830118254817,
+          "value": 119.4736842105263,
+          "contribution_logit": 1.1679503394860729,
           "direction": "increases_risk"
         },
         {
           "rank": 3,
-          "feature": "liab_to_assets",
-          "definition": "total_liabilities / total_assets",
+          "feature": "cur_liab_to_liab",
+          "definition": "current_liabilities / total_liabilities",
           "concept_group": "structure",
-          "value": 0.9974369826937547,
-          "contribution_logit": 0.43752805031844383,
+          "value": 981.459275418852,
+          "contribution_logit": 0.823193317110066,
           "direction": "increases_risk"
         },
         {
           "rank": 4,
-          "feature": "net_margin",
-          "definition": "net_income / revenue",
-          "concept_group": "profitability",
-          "value": -79.52359513772356,
-          "contribution_logit": 0.3549026264210959,
+          "feature": "ebitda_to_liab",
+          "definition": "ebitda / total_liabilities",
+          "concept_group": "coverage",
+          "value": 7.799143755628436,
+          "contribution_logit": 0.6637347455227717,
           "direction": "increases_risk"
         }
       ],
@@ -221,135 +216,58 @@
         {
           "rank": 1,
           "concept_group": "structure",
-          "contribution_logit": 2.295077727798631,
+          "contribution_logit": 2.1577658115715934,
           "direction": "increases_risk",
           "lead_feature": "mv_equity_to_liab",
           "lead_definition": "market_value / total_liabilities (Altman X4)",
-          "lead_value": 7.954925858695397e-05,
-          "lead_contribution_logit": 1.6382047472832726
+          "lead_value": 0.000826747764277562,
+          "lead_contribution_logit": 1.4067222594182103
         },
         {
           "rank": 2,
           "concept_group": "growth",
-          "contribution_logit": 1.3985300093264343,
+          "contribution_logit": 1.7608567674659228,
           "direction": "increases_risk",
           "lead_feature": "mv_growth",
           "lead_definition": "market_value / market_value(fy-1) - 1",
-          "lead_value": -0.7382759075361501,
-          "lead_contribution_logit": 0.7475830118254817
+          "lead_value": 119.4736842105263,
+          "lead_contribution_logit": 1.1679503394860729
         },
         {
           "rank": 3,
-          "concept_group": "profitability",
-          "contribution_logit": 0.8938356105160298,
+          "concept_group": "liquidity",
+          "contribution_logit": 0.8785567487476572,
           "direction": "increases_risk",
-          "lead_feature": "net_margin",
-          "lead_definition": "net_income / revenue",
-          "lead_value": -79.52359513772356,
-          "lead_contribution_logit": 0.3549026264210959
+          "lead_feature": "quick_ratio",
+          "lead_definition": "(current_assets - inventory) / current_liabilities",
+          "lead_value": 0.6507699545144529,
+          "lead_contribution_logit": 0.39004614948816185
         }
       ]
     },
     "p99": {
-      "company_id": "C_1556",
-      "fyear": 2015,
-      "pd": 0.12710737006346937,
+      "company_id": "C_6221",
+      "fyear": 2017,
+      "pd": 0.11997138664886305,
       "defaulted_next_fy": 0,
-      "base_logit": -5.965522810217363,
+      "base_logit": -5.900112753064314,
       "reason_codes": [
         {
           "rank": 1,
           "feature": "mv_growth",
           "definition": "market_value / market_value(fy-1) - 1",
           "concept_group": "growth",
-          "value": -0.8148137823371989,
-          "contribution_logit": 0.6828695792373322,
+          "value": 458.10715624765663,
+          "contribution_logit": 1.0484430604441983,
           "direction": "increases_risk"
         },
         {
           "rank": 2,
-          "feature": "mv_equity_to_liab",
-          "definition": "market_value / total_liabilities (Altman X4)",
-          "concept_group": "structure",
-          "value": 0.0005852863436123348,
-          "contribution_logit": 0.582699838895945,
-          "direction": "increases_risk"
-        },
-        {
-          "rank": 3,
-          "feature": "net_margin",
-          "definition": "net_income / revenue",
-          "concept_group": "profitability",
-          "value": -4.630952380952381,
-          "contribution_logit": 0.4626031715687158,
-          "direction": "increases_risk"
-        },
-        {
-          "rank": 4,
-          "feature": "liab_to_assets",
-          "definition": "total_liabilities / total_assets",
-          "concept_group": "structure",
-          "value": 1.8336025848142166,
-          "contribution_logit": 0.3793433996039891,
-          "direction": "increases_risk"
-        }
-      ],
-      "group_reason_codes": [
-        {
-          "rank": 1,
-          "concept_group": "profitability",
-          "contribution_logit": 1.1136477714817314,
-          "direction": "increases_risk",
-          "lead_feature": "net_margin",
-          "lead_definition": "net_income / revenue",
-          "lead_value": -4.630952380952381,
-          "lead_contribution_logit": 0.4626031715687158
-        },
-        {
-          "rank": 2,
-          "concept_group": "structure",
-          "contribution_logit": 0.8565104697109502,
-          "direction": "increases_risk",
-          "lead_feature": "mv_equity_to_liab",
-          "lead_definition": "market_value / total_liabilities (Altman X4)",
-          "lead_value": 0.0005852863436123348,
-          "lead_contribution_logit": 0.582699838895945
-        },
-        {
-          "rank": 3,
-          "concept_group": "growth",
-          "contribution_logit": 0.8071507966678462,
-          "direction": "increases_risk",
-          "lead_feature": "mv_growth",
-          "lead_definition": "market_value / market_value(fy-1) - 1",
-          "lead_value": -0.8148137823371989,
-          "lead_contribution_logit": 0.6828695792373322
-        }
-      ]
-    },
-    "median": {
-      "company_id": "C_216",
-      "fyear": 2016,
-      "pd": 0.00223563931901282,
-      "defaulted_next_fy": 0,
-      "base_logit": -5.965522810217363,
-      "reason_codes": [
-        {
-          "rank": 1,
-          "feature": "net_margin",
-          "definition": "net_income / revenue",
-          "concept_group": "profitability",
-          "value": 0.01468449970090304,
-          "contribution_logit": -0.2389230290568789,
-          "direction": "decreases_risk"
-        },
-        {
-          "rank": 2,
-          "feature": "mv_equity_to_liab",
-          "definition": "market_value / total_liabilities (Altman X4)",
-          "concept_group": "structure",
-          "value": 0.0009496285204887435,
-          "contribution_logit": 0.17589991672438485,
+          "feature": "log_market_value",
+          "definition": "log(market_value)",
+          "concept_group": "size",
+          "value": 9.595194526180222,
+          "contribution_logit": 0.3832031872470473,
           "direction": "increases_risk"
         },
         {
@@ -357,67 +275,144 @@
           "feature": "inventory_to_revenue",
           "definition": "inventory / revenue",
           "concept_group": "efficiency",
-          "value": 0.21343968137604505,
-          "contribution_logit": 0.15525841215237862,
+          "value": 44.717948717948715,
+          "contribution_logit": 0.31272469496323235,
           "direction": "increases_risk"
         },
         {
           "rank": 4,
-          "feature": "quick_ratio",
-          "definition": "(current_assets - inventory) / current_liabilities",
-          "concept_group": "liquidity",
-          "value": 1.1142660563428957,
-          "contribution_logit": -0.14895811156775282,
-          "direction": "decreases_risk"
+          "feature": "liab_to_assets",
+          "definition": "total_liabilities / total_assets",
+          "concept_group": "structure",
+          "value": 2549.090909090909,
+          "contribution_logit": 0.30321277669638447,
+          "direction": "increases_risk"
         }
       ],
       "group_reason_codes": [
         {
           "rank": 1,
-          "concept_group": "efficiency",
-          "contribution_logit": 0.12111922125980769,
+          "concept_group": "growth",
+          "contribution_logit": 1.2267550019475537,
           "direction": "increases_risk",
-          "lead_feature": "inventory_to_revenue",
-          "lead_definition": "inventory / revenue",
-          "lead_value": 0.21343968137604505,
-          "lead_contribution_logit": 0.15525841215237862
+          "lead_feature": "mv_growth",
+          "lead_definition": "market_value / market_value(fy-1) - 1",
+          "lead_value": 458.10715624765663,
+          "lead_contribution_logit": 1.0484430604441983
         },
         {
           "rank": 2,
           "concept_group": "profitability",
-          "contribution_logit": -0.1203870917503741,
-          "direction": "decreases_risk",
+          "contribution_logit": 0.8852175464497315,
+          "direction": "increases_risk",
           "lead_feature": "net_margin",
           "lead_definition": "net_income / revenue",
-          "lead_value": 0.01468449970090304,
-          "lead_contribution_logit": -0.2389230290568789
+          "lead_value": -0.13905128205128203,
+          "lead_contribution_logit": 0.2940107556655546
         },
         {
           "rank": 3,
-          "concept_group": "growth",
-          "contribution_logit": -0.09988196533755486,
-          "direction": "decreases_risk",
-          "lead_feature": "mv_growth",
-          "lead_definition": "market_value / market_value(fy-1) - 1",
-          "lead_value": 0.07007368689062293,
-          "lead_contribution_logit": -0.07120407386402333
+          "concept_group": "liquidity",
+          "contribution_logit": 0.602620825009525,
+          "direction": "increases_risk",
+          "lead_feature": "quick_ratio",
+          "lead_definition": "(current_assets - inventory) / current_liabilities",
+          "lead_value": 0.11214495592556317,
+          "lead_contribution_logit": 0.29422104950172284
         }
       ]
     },
-    "lowest_pd": {
-      "company_id": "C_3793",
-      "fyear": 2016,
-      "pd": 4.961529020709817e-05,
+    "median": {
+      "company_id": "C_7927",
+      "fyear": 2018,
+      "pd": 0.002462511536758905,
       "defaulted_next_fy": 0,
-      "base_logit": -5.965522810217363,
+      "base_logit": -5.900112753064314,
       "reason_codes": [
         {
           "rank": 1,
           "feature": "mv_equity_to_liab",
           "definition": "market_value / total_liabilities (Altman X4)",
           "concept_group": "structure",
-          "value": 6.694657669519421,
-          "contribution_logit": -0.4331488717176593,
+          "value": 0.6415302939412117,
+          "contribution_logit": 0.33595747051382135,
+          "direction": "increases_risk"
+        },
+        {
+          "rank": 2,
+          "feature": "log_market_value",
+          "definition": "log(market_value)",
+          "concept_group": "size",
+          "value": 7.668029190872119,
+          "contribution_logit": 0.27010889776439906,
+          "direction": "increases_risk"
+        },
+        {
+          "rank": 3,
+          "feature": "inventory_to_revenue",
+          "definition": "inventory / revenue",
+          "concept_group": "efficiency",
+          "value": 0.0,
+          "contribution_logit": -0.22777766168543392,
+          "direction": "decreases_risk"
+        },
+        {
+          "rank": 4,
+          "feature": "net_margin",
+          "definition": "net_income / revenue",
+          "concept_group": "profitability",
+          "value": 0.05719519641766741,
+          "contribution_logit": -0.21276390858257352,
+          "direction": "decreases_risk"
+        }
+      ],
+      "group_reason_codes": [
+        {
+          "rank": 1,
+          "concept_group": "profitability",
+          "contribution_logit": -0.46887853992253603,
+          "direction": "decreases_risk",
+          "lead_feature": "net_margin",
+          "lead_definition": "net_income / revenue",
+          "lead_value": 0.05719519641766741,
+          "lead_contribution_logit": -0.21276390858257352
+        },
+        {
+          "rank": 2,
+          "concept_group": "efficiency",
+          "contribution_logit": -0.36948939767602457,
+          "direction": "decreases_risk",
+          "lead_feature": "inventory_to_revenue",
+          "lead_definition": "inventory / revenue",
+          "lead_value": 0.0,
+          "lead_contribution_logit": -0.22777766168543392
+        },
+        {
+          "rank": 3,
+          "concept_group": "growth",
+          "contribution_logit": 0.30466469778989075,
+          "direction": "increases_risk",
+          "lead_feature": "mv_growth",
+          "lead_definition": "market_value / market_value(fy-1) - 1",
+          "lead_value": -0.2304899896802013,
+          "lead_contribution_logit": 0.20808917119009215
+        }
+      ]
+    },
+    "lowest_pd": {
+      "company_id": "C_3793",
+      "fyear": 2016,
+      "pd": 2.6786754883021907e-05,
+      "defaulted_next_fy": 0,
+      "base_logit": -5.900112753064314,
+      "reason_codes": [
+        {
+          "rank": 1,
+          "feature": "mv_equity_to_liab",
+          "definition": "market_value / total_liabilities (Altman X4)",
+          "concept_group": "structure",
+          "value": 6694.657669519422,
+          "contribution_logit": -0.7873742232477835,
           "direction": "decreases_risk"
         },
         {
@@ -426,135 +421,135 @@
           "definition": "market_value / market_value(fy-1) - 1",
           "concept_group": "growth",
           "value": null,
-          "contribution_logit": -0.4296394746663752,
+          "contribution_logit": -0.5154854240741825,
           "direction": "decreases_risk"
         },
         {
           "rank": 3,
-          "feature": "current_ratio",
-          "definition": "current_assets / current_liabilities",
-          "concept_group": "liquidity",
-          "value": 4.635064871956849,
-          "contribution_logit": -0.3260665662193684,
+          "feature": "log_market_value",
+          "definition": "log(market_value)",
+          "concept_group": "size",
+          "value": 13.32146191039373,
+          "contribution_logit": -0.5050556739799693,
           "direction": "decreases_risk"
         },
         {
           "rank": 4,
-          "feature": "ebitda_to_liab",
-          "definition": "ebitda / total_liabilities",
-          "concept_group": "coverage",
-          "value": 1665.4816765415844,
-          "contribution_logit": -0.3148456362477245,
+          "feature": "inventory_to_revenue",
+          "definition": "inventory / revenue",
+          "concept_group": "efficiency",
+          "value": 0.0,
+          "contribution_logit": -0.3701634820153042,
           "direction": "decreases_risk"
         }
       ],
       "group_reason_codes": [
         {
           "rank": 1,
+          "concept_group": "structure",
+          "contribution_logit": -1.2107206095526604,
+          "direction": "decreases_risk",
+          "lead_feature": "mv_equity_to_liab",
+          "lead_definition": "market_value / total_liabilities (Altman X4)",
+          "lead_value": 6694.657669519422,
+          "lead_contribution_logit": -0.7873742232477835
+        },
+        {
+          "rank": 2,
           "concept_group": "growth",
-          "contribution_logit": -0.9384557698356948,
+          "contribution_logit": -1.1527475094081407,
           "direction": "decreases_risk",
           "lead_feature": "mv_growth",
           "lead_definition": "market_value / market_value(fy-1) - 1",
           "lead_value": null,
-          "lead_contribution_logit": -0.4296394746663752
-        },
-        {
-          "rank": 2,
-          "concept_group": "profitability",
-          "contribution_logit": -0.7390900971412744,
-          "direction": "decreases_risk",
-          "lead_feature": "gross_margin",
-          "lead_definition": "gross_profit / revenue",
-          "lead_value": 655.409455308309,
-          "lead_contribution_logit": -0.203780433183939
+          "lead_contribution_logit": -0.5154854240741825
         },
         {
           "rank": 3,
-          "concept_group": "structure",
-          "contribution_logit": -0.707646109221999,
+          "concept_group": "efficiency",
+          "contribution_logit": -0.6800392175959309,
           "direction": "decreases_risk",
-          "lead_feature": "mv_equity_to_liab",
-          "lead_definition": "market_value / total_liabilities (Altman X4)",
-          "lead_value": 6.694657669519421,
-          "lead_contribution_logit": -0.4331488717176593
+          "lead_feature": "inventory_to_revenue",
+          "lead_definition": "inventory / revenue",
+          "lead_value": 0.0,
+          "lead_contribution_logit": -0.3701634820153042
         }
       ]
     },
     "an_actual_default_median_rank": {
-      "company_id": "C_7232",
+      "company_id": "C_8740",
       "fyear": 2015,
-      "pd": 0.040219646565566536,
+      "pd": 0.042314516664870405,
       "defaulted_next_fy": 1,
-      "base_logit": -5.965522810217363,
+      "base_logit": -5.900112753064314,
       "reason_codes": [
         {
           "rank": 1,
           "feature": "mv_growth",
           "definition": "market_value / market_value(fy-1) - 1",
           "concept_group": "growth",
-          "value": -0.7256675482911356,
-          "contribution_logit": 0.6000885411757296,
+          "value": -0.5765106356996207,
+          "contribution_logit": 0.40848116137247437,
           "direction": "increases_risk"
         },
         {
           "rank": 2,
-          "feature": "net_margin",
-          "definition": "net_income / revenue",
-          "concept_group": "profitability",
-          "value": -0.020163690476190477,
-          "contribution_logit": 0.42961923438909455,
+          "feature": "mv_equity_to_liab",
+          "definition": "market_value / total_liabilities (Altman X4)",
+          "concept_group": "structure",
+          "value": 0.6983763373190687,
+          "contribution_logit": 0.3119638089129894,
           "direction": "increases_risk"
         },
         {
           "rank": 3,
-          "feature": "quick_ratio",
-          "definition": "(current_assets - inventory) / current_liabilities",
-          "concept_group": "liquidity",
-          "value": 0.11668541432320961,
-          "contribution_logit": 0.40907613716067337,
+          "feature": "liab_to_assets",
+          "definition": "total_liabilities / total_assets",
+          "concept_group": "structure",
+          "value": 1.8528451492537314,
+          "contribution_logit": 0.27354882686310317,
           "direction": "increases_risk"
         },
         {
           "rank": 4,
-          "feature": "liab_to_assets",
-          "definition": "total_liabilities / total_assets",
-          "concept_group": "structure",
-          "value": 0.833932920079699,
-          "contribution_logit": 0.38274217744398625,
+          "feature": "quick_ratio",
+          "definition": "(current_assets - inventory) / current_liabilities",
+          "concept_group": "liquidity",
+          "value": 5.2821437773769635e-05,
+          "contribution_logit": 0.27131098126819564,
           "direction": "increases_risk"
         }
       ],
       "group_reason_codes": [
         {
           "rank": 1,
-          "concept_group": "profitability",
-          "contribution_logit": 0.8778777169767116,
+          "concept_group": "structure",
+          "contribution_logit": 0.7033236402166436,
           "direction": "increases_risk",
-          "lead_feature": "net_margin",
-          "lead_definition": "net_income / revenue",
-          "lead_value": -0.020163690476190477,
-          "lead_contribution_logit": 0.42961923438909455
+          "lead_feature": "mv_equity_to_liab",
+          "lead_definition": "market_value / total_liabilities (Altman X4)",
+          "lead_value": 0.6983763373190687,
+          "lead_contribution_logit": 0.3119638089129894
         },
         {
           "rank": 2,
           "concept_group": "liquidity",
-          "contribution_logit": 0.7601825463694344,
+          "contribution_logit": 0.6137577945817486,
           "direction": "increases_risk",
           "lead_feature": "quick_ratio",
           "lead_definition": "(current_assets - inventory) / current_liabilities",
-          "lead_value": 0.11668541432320961,
-          "lead_contribution_logit": 0.40907613716067337
+          "lead_value": 5.2821437773769635e-05,
+          "lead_contribution_logit": 0.27131098126819564
         },
         {
           "rank": 3,
           "concept_group": "growth",
-          "contribution_logit": 0.7101940309078816,
+          "contribution_logit": 0.516846023402056,
           "direction": "increases_risk",
           "lead_feature": "mv_growth",
           "lead_definition": "market_value / market_value(fy-1) - 1",
-          "lead_value": -0.7256675482911356,
-          "lead_contribution_logit": 0.6000885411757296
+          "lead_value": -0.5765106356996207,
+          "lead_contribution_logit": 0.40848116137247437
         }
       ]
     },
@@ -564,56 +559,56 @@
         "value": "mv_growth",
         "unit": "text",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_1_direction",
         "value": "increases_risk",
         "unit": "label",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_1_contribution_logit",
-        "value": 0.6828695792373322,
+        "value": 1.0484430604441983,
         "unit": "logit",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_1_value",
-        "value": -0.8148137823371989,
+        "value": 458.10715624765663,
         "unit": "ratio",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_2_name",
-        "value": "mv_equity_to_liab",
+        "value": "log_market_value",
         "unit": "text",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_2_direction",
         "value": "increases_risk",
         "unit": "label",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_2_contribution_logit",
-        "value": 0.582699838895945,
+        "value": 0.3832031872470473,
         "unit": "logit",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       },
       {
         "id": "driver_2_value",
-        "value": 0.0005852863436123348,
+        "value": 9.595194526180222,
         "unit": "ratio",
         "source_tool": "explain_case",
-        "tool_version": "tier1_fin_us_gbm_monotone_platt_v2"
+        "tool_version": "tier1_fin_us_gbm_monotone_platt_v4"
       }
     ]
   }

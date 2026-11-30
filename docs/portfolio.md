@@ -1,6 +1,6 @@
 # Portfolio blurbs
 
-**One line (CV):** Built a "verifiable" corporate credit memo copilot. A real-data PD model (out-of-time AUC 0.87), SHAP reason codes, cost-based decision bands and RAG over Vietnamese banking regulations (TT 31/2024, NĐ 86/2024) feed a fact ledger. An LLM writes the memo with placeholders only, and a deterministic verifier (11 checks; 100% detection on 276 red-team memos, 0 false rejects) blocks any untraceable number or citation.
+**One line (CV):** Built a "verifiable" corporate credit memo copilot. A real-data PD model (out-of-time AUC 0.89), SHAP reason codes, cost-based decision bands and RAG over Vietnamese banking regulations (TT 31/2024, NĐ 86/2024) feed a fact ledger. An LLM writes the memo with placeholders only, and a deterministic verifier (11 checks; 100% detection on 276 red-team memos, 0 false rejects) blocks any untraceable number or citation.
 
 **LinkedIn / README pitch (3 lines):**
 - LLMs make up numbers. Here, every number in a credit memo comes from a deterministic tool, and the LLM can only point to it.

@@ -1,6 +1,6 @@
 # Validation report
 
-Run: 2026-11-30, `make all` from a clean checkout (downloads → every evaluation → 173 tests passing). All numbers below come from `reports/*.json`. They are organised by the three model-risk pillars (SR 11-7 style: development, validation, governance). Results on real data, on SYNTHETIC data and from mock LLMs are kept in separate tables (plan §21.4).
+Run: 2026-11-30, `make all` from a clean checkout (downloads → every evaluation → 176 tests passing). All numbers below come from `reports/*.json`. They are organised by the three model-risk pillars (SR 11-7 style: development, validation, governance). Results on real data, on SYNTHETIC data and from mock LLMs are kept in separate tables (plan §21.4).
 
 > **Read [`limitations.md`](limitations.md) first.** Short version: the PD is a US bankruptcy proxy, everything facility-related is SYNTHETIC, and no real-LLM results are included.
 
@@ -22,6 +22,7 @@ Key data decisions made during development:
 - **Polish data rejected as primary.** It has no dates or company IDs, so out-of-time validation is impossible. In addition, the 1-year horizon is the file named `5year.arff`, not `1year.arff` as the plan assumed.
 - **US label rebuilt.** The raw label is company-level; we derived a one-year label.
 - **Wrong-sign features constrained** (feature set v2), decided on validation data.
+- **Market value units normalised** (feature set v4): about 77% of source rows held market value in millions. Adopted under a pre-set val rule ([v4_market_value.md](v4_market_value.md)).
 
 ---
 
@@ -31,68 +32,74 @@ Key data decisions made during development:
 
 | Model | Grouped CV (train) | Val AUC | **OOT AUC** [95% CI] |
 |---|---|---|---|
-| Logistic regression | 0.771 | 0.825 | 0.789 [0.738, 0.834] |
-| GBM | 0.831 | 0.905 | 0.879 [0.844, 0.911] |
-| **GBM-monotone (chosen)** | 0.828 | 0.904 | **0.872 [0.836, 0.904]** |
+| Logistic regression | 0.791 | 0.833 | 0.865 [0.829, 0.900] |
+| GBM (ladder pick, not used, see below) | 0.835 | 0.919 | 0.903 [0.875, 0.928] |
+| **GBM-monotone (production)** | 0.833 | 0.907 | **0.886 [0.852, 0.915]** |
+
+Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, GBM 0.879, GBM-monotone 0.872. The ladder (each step must add ≥ 0.01 val AUC) now picks unconstrained GBM by +0.012; production keeps GBM-monotone for economic-sign consistency, a deviation recorded in [v4_market_value.md](v4_market_value.md).
 
 | Pre-set acceptance criterion (§18.9) | Result | Pass |
 |---|---|---|
-| Beats the simple benchmark by ≥ 0.01 AUC | +0.083 vs LR | ✅ |
-| Calibration slope 0.8–1.2 | 0.97 (Platt); intercept −0.02; ECE 0.14% | ✅ |
-| PSI < 0.25 for every feature | max 0.10 | ✅ |
-| \|in-time CV − OOT\| ≤ 0.05 | 0.044 (OOT higher) | ✅ (borderline; reason unconfirmed) |
+| Beats the simple benchmark by ≥ 0.01 AUC | +0.021 vs LR | ✅ |
+| Calibration slope 0.8–1.2 | 1.05 (Platt); intercept 0.25; ECE 0.22% | ✅ |
+| PSI < 0.25 for every feature | max 0.075 | ✅ |
+| \|in-time CV − OOT\| ≤ 0.05 | 0.053 (OOT higher; 0.044 on v2) | ❌ narrowly; safe direction, reason unconfirmed |
 
 - **Calibration comparison:** Platt chosen. Raw scores were compressed (slope 1.19). Prior-shift and scaled-PD fixed only the level; isotonic overfit (slope 0.74). See [week2_tier1_oot.md](week2_tier1_oot.md).
-- **Explanations:** TreeSHAP adds up exactly (error 1e-14). Single-ratio drivers are unstable across refits (34% top-driver agreement); concept groups are stable (64%), so memo reason codes are written by group.
+- **Explanations:** TreeSHAP adds up exactly (error 1e-14). Single-ratio drivers are unstable across refits (45% top-driver agreement, up from 34% on v2); concept groups are more stable (62%), so memo reason codes are written by group.
 - Polish secondary benchmark (**not out-of-time**): CV AUC LR 0.894, GBM 0.942.
 - **Subgroups** (`reports/sector_oot.json`, `make sector`):
 
   | SIC division | Firms | Bankruptcies | Observed | Mean PD | AUC [95% CI] |
   |---|---|---|---|---|---|
-  | Mining | 658 | 33 | **5.02%** | **1.61%** | 0.849 [0.778, 0.912] |
-  | Manufacturing | 6,236 | 41 | 0.66% | 0.86% | 0.851 [0.780, 0.909] |
-  | Transport, communications, utilities | 1,025 | 14 | 1.37% | 0.87% | 0.925 [0.857, 0.978] |
-  | Retail | 904 | 14 | 1.55% | 1.13% | 0.943 [0.905, 0.976] |
-  | Services | 2,532 | 11 | 0.43% | 0.79% | 0.804 [0.669, 0.918] |
-  | Wholesale | 448 | 6 | 1.34% | 0.83% | 0.756 [0.452, 0.971] |
+  | Mining | 658 | 33 | **5.02%** | **1.62%** | 0.838 [0.764, 0.909] |
+  | Manufacturing | 6,236 | 41 | 0.66% | 0.85% | 0.871 [0.803, 0.919] |
+  | Transport, communications, utilities | 1,025 | 14 | 1.37% | 0.87% | 0.942 [0.885, 0.978] |
+  | Retail | 904 | 14 | 1.55% | 1.25% | 0.954 [0.926, 0.981] |
+  | Services | 2,532 | 11 | 0.43% | 0.77% | 0.844 [0.733, 0.928] |
+  | Wholesale | 448 | 6 | 1.34% | 0.91% | 0.808 [0.527, 0.978] |
 
   - **Mining** (the 2015–16 commodity crash) accounts for 28% of test bankruptcies, and the model under-predicts it about 3×.
-  - Without Mining, AUC is still 0.866 [0.823, 0.905]. So Mining does *not* explain why out-of-time AUC beats in-time CV; that remains open.
+  - Without Mining, AUC is still 0.889 [0.851, 0.923]. So Mining does *not* explain why out-of-time AUC beats in-time CV; that remains open.
   - Ranking holds across sectors; the **level** does not (Mining under-predicted, Manufacturing and Services over-predicted).
   - **Recommendation:** a sector-level calibration adjustment, or a sector feature, before any real use.
 - **Sector calibration: adopted** (`reports/sector_calibration.json`).
   - Method: a per-division log-odds shift fitted on val, shrunk by k/(k+20).
   - Pre-set rule: test log-loss must improve, and no division may get worse by more than 0.5 pp. Both held.
-  - Test AUC 0.872 → 0.880; log-loss 0.0427 → 0.0416; Brier 0.00905 → 0.00889; ECE 0.14% → 0.16% (slightly worse).
-  - Mining is pulled up only partly (1.61% → 2.69% vs 5.02% observed): a 2015–16 commodity shock cannot be learned from 2012–14.
+  - Test AUC 0.886 → 0.895; log-loss 0.0419 → 0.0408; Brier 0.00898 → 0.00882; ECE 0.22% → 0.24% (slightly worse). Re-checked on v4; on v2 it was 0.872 → 0.880.
+  - Mining is pulled up only partly (1.62% → 2.78% vs 5.02% observed): a 2015–16 commodity shock cannot be learned from 2012–14.
   - Sector shifts apply to the reported financial PD only, not to the band reports or the synthetic facility model.
 - **Data-repair experiment (feature set v3), not adopted:**
   - The repair cut accounting-identity violations from 40.5% to 1.4%, and it helped logistic regression (+0.04 out-of-time AUC).
   - But it lowered the chosen model's val AUC by 0.030, against a pre-set tolerance of 0.005, and pushed `log_market_value` PSI to 0.265.
-  - Production stays on v2. See [v3_repair_experiment.md](v3_repair_experiment.md).
+  - Not adopted. See [v3_repair_experiment.md](v3_repair_experiment.md).
+- **Market-value normalisation (feature set v4), adopted:**
+  - About 77% of rows held market value in millions; each row is rescaled against the same statement's size items (no labels, no other years).
+  - Pre-set rule: GBM-monotone val AUC ≥ v2 − 0.005 and every PSI < 0.25. v4a passed (val 0.904 → 0.907, max PSI 0.075); v4b (v4a + the v3 repair) failed (val 0.873).
+  - Biggest gain is for logistic regression (OOT 0.789 → 0.865), a sign the ratios now mean what they say. See [v4_market_value.md](v4_market_value.md).
 
 ### 2.2 Two-tier pipeline on SYNTHETIC data (known true PD; 5 simulator seeds)
 
 | | AUC | Cal. slope | Logit RMSE vs true PD |
 |---|---|---|---|
-| Oracle (true PD) | 0.890 | 0.98 | 0 |
-| Tier-1 financial only | 0.777 | 0.94 | 1.28 |
-| Tier-1 non-financial only | 0.649 | 0.92 | 1.57 |
-| **Tier 2 (OOF stacking)** | **0.856** | **0.97** | **0.90** |
-| Tier 2, in-sample stacking (leaky) | 0.859 | **0.79** | 1.11 |
+| Oracle (true PD) | 0.891 | 0.99 | 0 |
+| Tier-1 financial only | 0.766 | 0.94 | 1.29 |
+| Tier-1 non-financial only | 0.662 | 0.97 | 1.57 |
+| **Tier 2 (OOF stacking)** | **0.854** | **0.97** | **0.90** |
+| Tier 2, in-sample stacking (leaky) | 0.858 | **0.77** | 1.14 |
 
-**Finding:** leaky stacking does **not** raise test AUC. It shows up as overconfidence (slope 0.79), inflated train AUC (0.93 vs 0.87) and a larger error against the truth. Leakage checks must therefore look at calibration and the train-vs-test gap.
+**Finding:** leaky stacking does **not** raise test AUC. It shows up as overconfidence (slope 0.77), inflated train AUC (0.93 vs 0.87) and a larger error against the truth. Leakage checks must therefore look at calibration and the train-vs-test gap.
 
 ### 2.3 Decision bands
 
 | Band | SYNTHETIC: share / default rate | REAL (financial PD only): share / bankruptcy rate |
 |---|---|---|
-| approve | 34.6% / 1.07% | 84.5% / 0.30% |
-| refer | 62.2% / 3.67% | 14.2% / 3.78% |
-| decline | 3.1% / 12.9% | 1.3% / 13.8% |
+| approve | 35.4% / 1.08% | 84.5% / 0.21% |
+| refer | 61.5% / 3.63% | 14.2% / 4.02% |
+| decline | 3.1% / 14.7% | 1.3% / 16.8% |
 
 - Default rates rise monotonically by band in both cases.
-- **SYNTHETIC severe errors** (true decline, model approve): 35 of 799 true declines (4.4%); 81% of true declines go to REFER.
+- **SYNTHETIC severe errors** (true decline, model approve): 36 of 813 true declines (4.4%); 80% of true declines go to REFER.
 - The 80% PD interval covers the true PD only **44%** of the time: it reflects estimation noise only.
 
 ### 2.4 Policy RAG (gold set: 64 questions; thresholds tuned on dev only; test split shown)
@@ -163,7 +170,7 @@ LLM numbers need `python -m eval.agent_eval --llm` with your key.
 - **Audit:** every score, ledger, memo attempt, release and override (accepted or rejected) is appended to a hash-chained log. `verify()` detects edits and deletions (tested).
 - **Overrides:** direction matrix (never decline → approve), a mandatory user and reason code, and hard stops block loosening (tested in the API and the app).
 - **Monitoring:** see [monitoring_plan.md](monitoring_plan.md). In the simulation, real-year score PSI was ≤ 0.016. **An injected leverage shock moved score PSI only to 0.035** (no alert) while mean PD rose 15%, so the plan adds feature-PSI and mean-PD triggers.
-- **Change log of validation decisions:** feature set v1 → v2; selection rule amended to a complexity ladder; RAG quote bug fixed; V11b added; per-language RAG thresholds. Each is written up with its reason in the linked documents.
+- **Change log of validation decisions:** feature set v1 → v2 → v4 (v3 rejected); selection rule amended to a complexity ladder; RAG quote bug fixed; V11b added; per-language RAG thresholds. Each is written up with its reason in the linked documents.
 
 ## 4. Open items before any client demo
 1. Legal sign-off on the debt-classification and provisioning rules. Circular 37/2025 is now ingested and leaves Articles 8 and 10 unchanged.

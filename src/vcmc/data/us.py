@@ -65,6 +65,9 @@ def load(cfg: dict | None = None) -> pd.DataFrame:
     if cfg["us"].get("repair_thousands_separator", False):
         from vcmc.data.repair import repair_panel
         df, _ = repair_panel(df, ID, TIME)
+    if cfg["us"].get("normalize_market_value", False):
+        from vcmc.data.repair import normalize_market_value
+        df, _ = normalize_market_value(df)
     df[TARGET] = derive_label(df)
     # status_label is a company-level hindsight flag: keep it out of any feature set.
     df = df.rename(columns={"status_label": "_ever_failed_hindsight"})

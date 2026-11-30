@@ -1,4 +1,4 @@
-version: feature_set_us_v2
+version: feature_set_us_v4
 dataset: us_bankruptcy_lombardo2022
 dropped:
   years_of_history: 'label-construction artifact: positives are the last row of each failed series'
@@ -363,3 +363,6 @@ changelog:
 - 'v2 (2026-11-29): monotone constraint added to log_revenue (-1) and d_liab_to_assets (+1). Unconstrained GBM learned the
   opposite sign (Spearman of value vs SHAP +0.54 / -0.41), most likely a collinearity sign flip with log_total_assets / log_market_value
   and liab_to_assets. Cost on val AUC: 0.9004 -> 0.8997 (3 seeds, sd 0.006), i.e. within noise. Decision made on val only.'
+- 'v4 (2026-11-30): market_value normalised to USD thousand per row (repair.normalize_market_value; ~77% of rows were recorded
+  in millions). Pre-set rule passed on val (GBM-monotone 0.904 -> 0.907, max PSI 0.075). v3 thousands-separator repair stays off.
+  See docs/v4_market_value.md.'

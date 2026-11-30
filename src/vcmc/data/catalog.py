@@ -8,7 +8,7 @@ import yaml
 
 HERE = Path(__file__).parent
 CATALOGS = {"polish": HERE / "feature_catalog.yaml", "us": HERE / "feature_catalog_us.yaml"}
-CODE = {"polish": [HERE / "preprocess.py"], "us": [HERE / "preprocess.py", HERE / "us_features.py"]}
+CODE = {"polish": [HERE / "preprocess.py"], "us": [HERE / "preprocess.py", HERE / "us_features.py", HERE / "repair.py"]}
 CATALOG_PATH = CATALOGS["polish"]
 
 

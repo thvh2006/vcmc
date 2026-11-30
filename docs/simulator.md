@@ -36,7 +36,7 @@ default ~ Bernoulli(sigmoid(true_logit)),  alpha solved so mean true PD = 3%
 - **Tier 2 Facility:** logistic regression on `fin_logit`, `nonfin_logit` and facility features.
 - **Stacking:** Tier 2 is trained on **5-fold out-of-fold** Tier-1 logits. At inference, the Tier-1 models are refit on all of train.
 
-## 4. Results (test cohorts 2022–2023, ~8,000 firms, ~3.3% bad; mean ± sd over 5 simulator seeds; Tier-1 financial uses feature set v2)
+## 4. Results (test cohorts 2022–2023, ~8,000 firms, ~3.3% bad; mean ± sd over 5 simulator seeds; Tier-1 financial uses feature set v2; after the v4 rebuild these moved by ≤ 0.013 AUC, current values in validation_report §2.2)
 
 | Model | AUC | Brier | Cal. slope | Logit RMSE vs true PD | Spearman vs true PD |
 |---|---|---|---|---|---|

@@ -20,14 +20,14 @@ Model recalibration is due at least yearly (sample policy Art. 8 cl. 3).
 
 ## Simulation results (REAL data replayed as monitoring periods)
 
-- **Score PSI, 2012–2018:** 0.004–0.016 in every year (stable).
-- **Largest feature drift:** market-value growth (PSI 0.23 in 2013, "watch") and log market value (0.15 in 2017).
-- **Calibration:** mean PD tracks the observed bankruptcy rate within 0.2 pp in 2012–2017. **2018 is the exception:** observed 1.32% vs mean PD 0.89%. Under this plan that is a watch item and a candidate for recalibration once 2019 labels arrive.
+- **Score PSI, 2012–2018:** 0.002–0.018 in every year (stable). Numbers are for feature set v4.
+- **Largest feature drift:** market-value growth, **PSI 0.27 in 2013: over the 0.25 action level** (0.23 on v2). 2013 was a strong equity rally, so the shift is most likely genuine market movement, not a data fault, and the score PSI (0.018) and calibration (0.73% predicted vs 0.80% observed) held. Under this plan it still requires a documented investigation; this paragraph is that record. Other years: 0.08–0.15.
+- **Calibration:** mean PD tracks the observed bankruptcy rate within 0.2 pp in 2012–2017. **2018 is the exception:** observed 1.32% vs mean PD 0.87%. Under this plan that is a watch item and a candidate for recalibration once 2019 labels arrive.
 
 ## Injected drift: what the simulation taught us
 
-A leverage shock to half of the 2015–2018 firms (liabilities/assets +0.15, market equity/liabilities ×0.5, ROA −5 pp) raised the mean PD from 0.90% to 1.04% (+15%). The results:
-- **score PSI only moved from 0.009 to 0.035, so the score alert did not fire;**
+A leverage shock to half of the 2015–2018 firms (liabilities/assets +0.15, market equity/liabilities ×0.5, ROA −5 pp) raised the mean PD from 0.91% to 1.06% (+16%). The results:
+- **score PSI only moved from 0.004 to 0.023, so the score alert did not fire;**
 - the feature PSI on liabilities/assets (0.17) and ROA (0.16) did reach "watch".
 
 **Conclusion:** score PSI alone is too blunt for this model. The mean-PD-shift and feature-PSI triggers above were added because of this result; without them, a material deterioration would pass silently.

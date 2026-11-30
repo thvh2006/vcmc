@@ -8,11 +8,11 @@
     {
       "year": 2012,
       "n": 3485,
-      "psi_score": 0.006300728049764502,
+      "psi_score": 0.002188687241288033,
       "status": "stable",
-      "max_feature_psi": 0.11109362960239708,
+      "max_feature_psi": 0.11825680300391642,
       "max_feature": "mv_growth",
-      "mean_pd": 0.008897627754020504,
+      "mean_pd": 0.00908042865045125,
       "observed_rate": 0.007460545193687231,
       "observed_ci": [
         0.004603521430024309,
@@ -22,11 +22,11 @@
     {
       "year": 2013,
       "n": 3484,
-      "psi_score": 0.01428561056316249,
+      "psi_score": 0.01763096785305574,
       "status": "stable",
-      "max_feature_psi": 0.22644530689234496,
+      "max_feature_psi": 0.27434971824977994,
       "max_feature": "mv_growth",
-      "mean_pd": 0.0072723936586852524,
+      "mean_pd": 0.007319433219438389,
       "observed_rate": 0.008036739380022962,
       "observed_ci": [
         0.005071875669443249,
@@ -36,11 +36,11 @@
     {
       "year": 2014,
       "n": 3504,
-      "psi_score": 0.004242034310355258,
+      "psi_score": 0.00403127825959606,
       "status": "stable",
-      "max_feature_psi": 0.10278769384142052,
+      "max_feature_psi": 0.08148411412835807,
       "max_feature": "mv_growth",
-      "mean_pd": 0.008780510038261127,
+      "mean_pd": 0.008483724031627723,
       "observed_rate": 0.009417808219178082,
       "observed_ci": [
         0.006219692294717808,
@@ -50,11 +50,11 @@
     {
       "year": 2015,
       "n": 3354,
-      "psi_score": 0.013719852620644443,
+      "psi_score": 0.010650667910815594,
       "status": "stable",
-      "max_feature_psi": 0.15063306479517174,
+      "max_feature_psi": 0.1456430546833759,
       "max_feature": "mv_growth",
-      "mean_pd": 0.01087639286195846,
+      "mean_pd": 0.010677239890665402,
       "observed_rate": 0.009838998211091235,
       "observed_ci": [
         0.006498564239803729,
@@ -64,11 +64,11 @@
     {
       "year": 2016,
       "n": 3191,
-      "psi_score": 0.010851747774760254,
+      "psi_score": 0.008049642766994734,
       "status": "stable",
-      "max_feature_psi": 0.09830054915696504,
+      "max_feature_psi": 0.08611438539008472,
       "max_feature": "mv_growth",
-      "mean_pd": 0.008638206620840149,
+      "mean_pd": 0.008702098393764875,
       "observed_rate": 0.009088060169225948,
       "observed_ci": [
         0.005795408440580879,
@@ -78,11 +78,11 @@
     {
       "year": 2017,
       "n": 3014,
-      "psi_score": 0.01592888488290211,
+      "psi_score": 0.0074151835842302255,
       "status": "stable",
-      "max_feature_psi": 0.15072312805062255,
+      "max_feature_psi": 0.09898104540771371,
       "max_feature": "log_market_value",
-      "mean_pd": 0.007459949546647124,
+      "mean_pd": 0.007996394356998277,
       "observed_rate": 0.006967485069674851,
       "observed_ci": [
         0.003997842329033367,
@@ -92,11 +92,11 @@
     {
       "year": 2018,
       "n": 2723,
-      "psi_score": 0.014829727181657279,
+      "psi_score": 0.007509412010523454,
       "status": "stable",
-      "max_feature_psi": 0.13645095458430068,
-      "max_feature": "log_market_value",
-      "mean_pd": 0.00891730740300536,
+      "max_feature_psi": 0.11196844501726695,
+      "max_feature": "mv_growth",
+      "mean_pd": 0.008727967420316089,
       "observed_rate": 0.013220712449504223,
       "observed_ci": [
         0.00893058995191131,
@@ -106,16 +106,16 @@
   ],
   "injected_drift": {
     "description": "50% of firms: liabilities/assets +0.15, market equity/liabilities x0.5, ROA -5pp",
-    "psi_score_before": 0.009158172462761262,
-    "psi_score_after": 0.035132211966950204,
+    "psi_score_before": 0.004334755991911059,
+    "psi_score_after": 0.02334430385248664,
     "status_after": "stable",
     "feature_psi_after": {
       "liab_to_assets": 0.1741638553999411,
-      "mv_equity_to_liab": 0.027317127174574653,
+      "mv_equity_to_liab": 0.04716719315456928,
       "roa": 0.16242793142788586
     },
-    "mean_pd_before": 0.009022150706569582,
-    "mean_pd_after": 0.010393544847958331
+    "mean_pd_before": 0.0090740308130035,
+    "mean_pd_after": 0.010565098347500574
   },
   "figure": "reports/figures/monitoring.png"
 }

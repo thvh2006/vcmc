@@ -36,7 +36,13 @@ def pick(df, te, q=None, defaulted=False):
                & te["liab_to_assets"].between(0.05, 2.0) & te["mv_growth"].fillna(0).between(-1.0, 5)).to_numpy()
     # firms about to fail legitimately have very negative ROA, so the ROA bound applies to the others only
     plausible = base_ok & (te["roa"].between(-0.5, 0.5).to_numpy() | defaulted)
-    clean = ~te["_acct_violation"].to_numpy() & ~frac & plausible
+    # the prior-year statement is shown in the memo and feeds growth ratios, so it must be clean too
+    cols = [c for c in ITEMS if c != "market_value"]
+    ok_df = ~df["_acct_violation"].to_numpy() & ~(df[cols].abs() % 1 > 1e-9).any(axis=1).to_numpy()
+    clean_keys = set(zip(df.loc[ok_df, us.ID], df.loc[ok_df, us.TIME]))
+    prior_ok = np.array([(i, t - 1) in clean_keys for i, t in zip(te[us.ID], te[us.TIME])])
+    growth_ok = te["revenue_growth"].fillna(0).between(-0.8, 3).to_numpy()
+    clean = ~te["_acct_violation"].to_numpy() & ~frac & plausible & prior_ok & growth_ok
     if defaulted:
         idx = np.where((te[us.TARGET].to_numpy() == 1) & clean)[0]
         return int(idx[np.argsort(p[idx])][len(idx) // 2])

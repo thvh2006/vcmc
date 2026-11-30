@@ -39,7 +39,7 @@ from vcmc.models.explain import (
 
 warnings.filterwarnings("ignore")
 Y = us.TARGET
-MODEL_ID = "tier1_fin_us_gbm_monotone_platt_v2"
+MODEL_ID = "tier1_fin_us_gbm_monotone_platt_v4"
 
 
 def main():

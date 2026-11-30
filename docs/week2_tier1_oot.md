@@ -1,5 +1,7 @@
 # Week 2 (part 1): Tier-1 Financial PD on the US panel, out-of-time
 
+> **Superseded numbers.** This is the week-2 record for feature set v2. Production now runs feature set v4 (market value units normalised): OOT AUC 0.886 [0.852, 0.915], LR 0.865. Current numbers are in [validation_report.md](validation_report.md) and [v4_market_value.md](v4_market_value.md).
+
 Run date: 2026-11-29 · Numbers: `reports/week2_oot.json` · Code: `eval/model_eval_us.py` (protocol in its docstring, fixed before results were read).
 
 **Target:** "PD (bankruptcy proxy)": Chapter 7/11 filing in the next fiscal year, US listed companies. It is not a Basel PD and does not represent Vietnamese borrowers.

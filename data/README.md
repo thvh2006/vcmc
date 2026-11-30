@@ -45,7 +45,7 @@ Known limitations, checked in week 1:
 | X5 | dep_amort | X11 | net_income | X17 | net_sales (= X14 in every row, dropped) |
 | X6 | ebit | X12 | retained_earnings | X18 | operating_expenses |
 
-**Market value units.** In 56% of rows, market value / total assets is below 0.005, and 86% of market values carry decimals. This looks like millions mixed with thousands. Not corrected; see docs/limitations.md item 3.
+**Market value units.** In 56% of rows, market value / total assets is below 0.005, and 86% of market values carry decimals. This looks like millions mixed with thousands. Since feature set v4 it is normalised per row at load time (`repair.normalize_market_value`); see docs/v4_market_value.md.
 
 **Label problem and fix.** `status_label` is constant per company: **all 5,220 rows** of the 609 companies that ever
 failed say "failed", some up to 19 years before the filing. The README describes a one-year-ahead label instead. We

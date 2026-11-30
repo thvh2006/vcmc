@@ -18,13 +18,13 @@ case → tools (PD models, decision rules, debt classification, provisioning, SH
      → writer (Claude or template, placeholders only) → VERIFIER → renderer → memo + hash-chained audit log
 ```
 
-## Results (all from one `make all` run, 173 tests passing)
+## Results (all from one `make all` run, 176 tests passing)
 
 | Area | Result |
 |---|---|
-| Financial PD, **real data, out-of-time 2015–2018** | AUC **0.872** [0.836, 0.904] vs 0.789 for logistic regression; slope 0.97; with sector calibration AUC 0.880 |
-| Two-tier stacking (SYNTHETIC, true PD known) | AUC 0.856 vs oracle 0.890; leaky stacking spotted by calibration (slope 0.79), not by AUC |
-| Decision bands | default rate rises by band: real 0.3% / 3.8% / 13.8% (approve / refer / decline) |
+| Financial PD, **real data, out-of-time 2015–2018** | AUC **0.886** [0.852, 0.915] vs 0.865 for logistic regression; slope 1.05; with sector calibration AUC 0.895 |
+| Two-tier stacking (SYNTHETIC, true PD known) | AUC 0.854 vs oracle 0.891; leaky stacking spotted by calibration (slope 0.77), not by AUC |
+| Decision bands | default rate rises by band: real 0.2% / 4.0% / 16.8% (approve / refer / decline) |
 | Policy RAG (64-question gold set, English) | Recall@3 0.86; citation accuracy 87% when answered; **100% abstention** on out-of-scope and injection questions |
 | Verifier red-team | **276 corrupted memos, 100% caught** across all 16 error types; **0 false rejects** on 126 clean memos |
 | Lying-LLM simulation | memo contamination **76% → 0%** after the verifier |
@@ -35,7 +35,8 @@ Details: [validation report](docs/validation_report.md) · [model card](docs/mod
 ### Things the evaluation found (kept, not hidden)
 - The public US dataset's label is **company-level** (every year of an eventually-bankrupt firm is marked "failed"). A one-year label was derived.
 - **40% of US firm-years break accounting identities:** a thousands separator was read as a decimal point. A point-in-time repair fixed 96% of them but *lowered* the tree model's validation AUC, so it was not adopted ([experiment](docs/v3_repair_experiment.md)).
-- **Mining bankruptcies in 2015–16 were under-predicted about 3×.** A sector calibration fitted on 2012–14 was adopted (AUC 0.872 → 0.880) but closes only part of that gap ([validation report §2.1](docs/validation_report.md)).
+- **Market value was recorded in millions in about 77% of rows** (other items in thousands). Normalising it per row was adopted as feature set v4: out-of-time AUC 0.872 → 0.886, and logistic regression 0.789 → 0.865 ([experiment](docs/v4_market_value.md)).
+- **Mining bankruptcies in 2015–16 were under-predicted about 3×.** A sector calibration fitted on 2012–14 was adopted (AUC 0.886 → 0.895) but closes only part of that gap ([validation report §2.1](docs/validation_report.md)).
 - **Circular 37/2025 leaves the debt-group rules (Art. 10) unchanged.** The amended clauses are replaced automatically in answers.
 - The plan assumed the Polish "1-year" file was `1year.arff`; it is actually `5year.arff`.
 - **Leaky stacking does not raise test AUC.** It shows up in calibration.

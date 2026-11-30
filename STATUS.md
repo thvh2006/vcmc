@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **173 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **176 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -15,10 +15,10 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | Plan week / item | Status | Evidence |
 |---|---|---|
 | **W1** repo, CI, data loaders, checksums, go/no-go gate | ✅ | [week1_gate.md](docs/week1_gate.md) |
-| **W2** Tier-1 financial PD, real data, **true out-of-time** | ✅ AUC **0.872** [0.836, 0.904] vs LR 0.789 | [week2_tier1_oot.md](docs/week2_tier1_oot.md), [model_card.md](docs/model_card.md) |
-| W2 calibration comparison (Platt, isotonic, prior-shift, scaled-PD) | ✅ Platt, slope 0.97 | same |
+| **W2** Tier-1 financial PD, real data, **true out-of-time** | ✅ AUC **0.886** [0.852, 0.915] vs LR 0.865 (feature set v4) | [week2_tier1_oot.md](docs/week2_tier1_oot.md), [model_card.md](docs/model_card.md) |
+| W2 calibration comparison (Platt, isotonic, prior-shift, scaled-PD) | ✅ Platt, slope 1.05 | same |
 | W2 SHAP reason codes (by concept group, stability-tested) | ✅ | same §6 |
-| W2 simulator + Tier-1 non-financial + Tier-2 stacking (SYNTHETIC) | ✅ AUC 0.856 vs oracle 0.890 | [simulator.md](docs/simulator.md) |
+| W2 simulator + Tier-1 non-financial + Tier-2 stacking (SYNTHETIC) | ✅ AUC 0.854 vs oracle 0.891 | [simulator.md](docs/simulator.md) |
 | **W3** cost-based bands, PD interval rule, strict rules, hard stops, override matrix, audit log | ✅ | [week3_decision.md](docs/week3_decision.md) |
 | W3 tools: debt group (Circular 31/2024 Art. 10), provisioning (Decree 86/2024 Art. 4, 6, 7) | ✅ clause-level citations | same §4 |
 | **W4** policy RAG: clause parser, BM25 (with and without diacritics), abstention, gold set | ✅ English Recall@3 0.86; 100% abstention on off-topic and injection | [validation_report §2.4](docs/validation_report.md) |
@@ -35,15 +35,18 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | Everything in English | ✅ except the two official Vietnamese legal texts, quoted as "original Vietnamese" | — |
 | Git repository, pushed to GitHub (public) | ✅ | https://github.com/thvh2006/vcmc |
 | **Circular 37/2025** fetched from the Official Gazette, ingested, compared | ✅ Art. 8 and 10 unchanged; superseded clauses auto-replaced | [limitations #13](docs/limitations.md) |
-| **Sector calibration** | ✅ adopted (AUC 0.872 → 0.880) | [validation_report §2.1](docs/validation_report.md) |
+| **Sector calibration** | ✅ adopted (AUC 0.886 → 0.895) | [validation_report §2.1](docs/validation_report.md) |
 | **Verifier V12** (citation topic relevance) | ✅ 16/16 error types caught | [validation_report §2.5](docs/validation_report.md) |
 | **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
+| **Market value units normalised** (feature set v4) and model retrained | ✅ adopted (OOT AUC 0.872 → 0.886; LR 0.789 → 0.865) | [v4_market_value.md](docs/v4_market_value.md) |
+| Demo borrowers re-picked: prior-year statement must also be clean | ✅ | `eval/make_sample_cases.py` |
 
 ### Findings worth knowing (all documented)
 - **US dataset label bug:** the source label is company-level, not one-year-ahead. A correct one-year label was derived.
 - **Data errors:** 40% of US rows have thousands-separator errors. Repair works, but the tree model scores *lower* on clean data, so the reported AUC may be somewhat optimistic.
+- **Market value units:** about 77% of rows held market value in millions. Normalised since v4; it lifted every model, logistic regression most.
 - **Polish data:** the plan named the wrong file for the 1-year horizon (`5year.arff`, not `1year.arff`), and the dataset cannot support out-of-time testing.
-- **Stacking leakage** shows up in calibration (slope 0.79), not in AUC.
+- **Stacking leakage** shows up in calibration (slope 0.77), not in AUC.
 - **Monitoring:** score PSI alone missed an injected leverage shock, so feature-PSI and mean-PD triggers were added.
 - **Sectors:** ranking holds across them; calibration does not (Mining 5.0% observed vs 1.6% predicted).
 
@@ -61,11 +64,11 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |
 
 ### Known weak spots
-- **Market value units are inconsistent in the source** (about half the rows look like millions vs thousands). The top model features are affected; a normalisation + retrain experiment is the next modelling step.
+- **Model choice deviation:** on v4 the selection ladder would pick the unconstrained GBM (+0.012 val AUC); production keeps GBM-monotone for sign consistency. The in-time vs out-of-time gap is 0.053, narrowly over the 0.05 criterion (out-of-time is higher).
 - **RAG:** numeric (58%) and definitional (62%) questions; English questions on amended provisions abstain.
 - **V12** checks citation *topic*, not meaning.
 - **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic).
-- **Workload:** the conservative scenario refers about 62% of synthetic cases.
+- **Workload:** the conservative scenario refers about 61% of synthetic cases.
 - **Sector calibration** fixes only part of the 2015–16 Mining shock.
 - **Self-graded evaluation:** red-team operators and gold questions were written by the same author.
 

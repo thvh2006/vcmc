@@ -5,10 +5,10 @@
 ## Data and target
 1. **The PD is a bankruptcy proxy for US listed companies,** not a Basel PD and not Vietnamese SMEs. The target is a Chapter 7/11 filing in the next fiscal year. It is derived by us because the source label is company-level (every year of an eventually-failed firm was marked "failed"). Where a failed firm's data ends early, the true horizon is longer than one year.
 2. **About 40% of US firm-years break at least one accounting identity** (demo cases are drawn only from rows with no suspect cell) (diagnosed: a thousands separator read as a decimal point) (e.g. current assets above total assets). Most of it looks like shifted decimal points in single cells. These rows are flagged but **not repaired**, so many ratios are noisy. The bankruptcy rate is similar with or without a violation (0.84% vs 0.73%), so this is noise, not leakage. Demo cases use only clean rows. A point-in-time-safe repair (v3) cut violations to 1.4%. It was **not adopted** because the chosen model's val AUC fell 0.030; the tree model appears to draw on the corruption itself. See [v3_repair_experiment.md](v3_repair_experiment.md). The real fix is clean source data.
-3. **Market-value features dominate** the financial model, so it cannot be applied to unlisted firms without retraining on different features. **Market value units are also inconsistent in the source** (found 2026-11-30): 86% of values carry decimals, and in 56% of rows market value / total assets is below 0.005, as if recorded in millions while other items are in thousands. The model's top features (market equity / liabilities, log market value, market-value growth) therefore partly encode unit noise. This is the most likely reason the v3 repair lowered validation AUC. A unit-normalisation + retrain experiment is the recommended next step.
+3. **Market-value features dominate** the financial model, so it cannot be applied to unlisted firms without retraining on different features. **Market value units were inconsistent in the source** (about 77% of rows recorded in millions while other items are in thousands). Since feature set v4 (2026-11-30) each row's market value is normalised against the same statement's size items; this passed the pre-set validation rule and was adopted ([v4_market_value.md](v4_market_value.md)). It is a heuristic without ground truth, so rows with genuinely extreme market-to-book values can be mis-scaled.
 4. **No interest-expense or cash-flow items** exist in the data, so interest coverage and CFO-based ratios are missing.
 5. **Few defaults:** 403 / 87 / 119 in train / val / test, so confidence intervals are wide. Differences below about 0.03 AUC mean nothing.
-6. **The test set was scored for two candidates** (feature set v1 and v2). The v2 change was decided on validation data and is documented, but the test is no longer strictly untouched.
+6. **The test set has been scored for several candidates** (feature sets v1, v2, v3, v4a, v4b). Every adoption was decided on validation data under a rule written before results, and each is documented, but the test is no longer untouched. Treat test AUC as mildly optimistic.
 7. The Polish dataset (secondary benchmark) has no dates or company IDs: **not out-of-time**. Bankrupt and surviving firms were also sampled from different periods.
 
 ## SYNTHETIC components
@@ -16,7 +16,7 @@
 9. The simulator has one facility per firm (firm and facility default coincide), is logit-additive (favouring a logistic Tier 2) and has no interactions.
 
 ## Decision layer
-10. **Margin, LGD and approve ratio are illustrative assumptions.** The conservative scenario refers about 62% of synthetic cases to human review.
+10. **Margin, LGD and approve ratio are illustrative assumptions.** The conservative scenario refers about 61% of synthetic cases to human review.
 11. **The PD interval (30 bootstrap refits) measures estimation noise only.** It covered the true PD in only 44% of synthetic cases (nominal 80%). Do not read it as a confidence interval for the true PD.
 12. The model **under-declines**: 3% declined vs 10% under the true PD (synthetic). 4.4% of true declines were approved.
 

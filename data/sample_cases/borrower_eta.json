@@ -1,7 +1,7 @@
 {
   "case_id": "borrower_eta",
   "borrower_name": "Borrower Eta",
-  "fiscal_year": 2016,
+  "fiscal_year": 2017,
   "sic_division": "G",
   "scenario_label": "highest financial risk + tax enforcement, tax arrears, bad related parties (decline)",
   "data_provenance": {
@@ -12,6 +12,25 @@
   },
   "financials": {
     "current": {
+      "current_assets": 3812.0,
+      "total_assets": 7262.0,
+      "cogs": 13175.0,
+      "lt_debt": 2496.0,
+      "dep_amort": 332.0,
+      "ebit": -2006.0,
+      "ebitda": -1674.0,
+      "gross_profit": 3527.0,
+      "inventory": 2798.0,
+      "current_liabilities": 4915.0,
+      "net_income": -383.0,
+      "retained_earnings": -6967.0,
+      "receivables": 343.0,
+      "revenue": 16702.0,
+      "market_value": 277.046,
+      "total_liabilities": 10985.0,
+      "operating_expenses": 18376.0
+    },
+    "prior": {
       "current_assets": 4996.0,
       "total_assets": 9362.0,
       "cogs": 17485.0,
@@ -29,25 +48,6 @@
       "market_value": 746.86,
       "total_liabilities": 13186.0,
       "operating_expenses": 23640.0
-    },
-    "prior": {
-      "current_assets": 6045.0,
-      "total_assets": 11337.0,
-      "cogs": 19190.0,
-      "lt_debt": 2272.0,
-      "dep_amort": 422.0,
-      "ebit": -1417.0,
-      "ebitda": -995.0,
-      "gross_profit": 5956.0,
-      "inventory": 5172.0,
-      "current_liabilities": 5438.0,
-      "net_income": -1129.0,
-      "retained_earnings": -5209.0,
-      "receivables": 419.0,
-      "revenue": 25146.0,
-      "market_value": 1808565.0,
-      "total_liabilities": 13293.0,
-      "operating_expenses": 26141.0
     }
   },
   "nonfinancial": {
