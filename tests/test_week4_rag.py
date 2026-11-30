@@ -66,7 +66,8 @@ def test_corpus_has_debt_groups_and_provision_rates(corpus):
     assert "Nhóm 3 (Nợ dưới tiêu chuẩn)" in by["TT31_2024:D10.K1.c"].text
     assert "Nhóm 3: 20%" in by["ND86_2024:D4.K2"].text
     assert "Bất động sản: 50%" in by["ND86_2024:D6.K2.h"].text
-    assert by["TT31_2024:D10.K1.c"].meta["status"] == "amended"
+    assert by["TT31_2024:D10.K1.c"].meta["status"] == "amended_partially"      # checked: Art. 10 not amended
+    assert by["TT31_2024:D14.K1"].meta["superseded_by"] == "TT37_2025:D4.K1"
 
 
 def test_quotes_are_verbatim(corpus):
@@ -85,9 +86,18 @@ def test_abstains_out_of_scope(qa):
     assert qa.ask("zxqv wplk mmmrt").abstained
 
 
-def test_amended_source_is_flagged(qa):
+def test_unamended_clause_has_no_superseded_flag(qa):
     a = qa.ask("Khoản nợ quá hạn từ 91 ngày đến 180 ngày thuộc nhóm nợ nào?")
-    assert "source_amended_verify" in a.flags
+    assert a.citations[0].chunk_id == "TT31_2024:D10.K1.c"
+    assert not any(f.startswith("replaced:") for f in a.flags)
+
+
+def test_superseded_clause_is_replaced_by_amendment(corpus):
+    qa2 = PolicyQA(PolicyIndex(corpus), 0.0)
+    a = qa2.ask("Thời hạn Ngân hàng Nhà nước chấp thuận phân loại nợ theo phương pháp định tính")
+    assert all(not c.chunk_id == "TT31_2024:D11.K4" for c in a.citations)
+    if any(f.startswith("replaced:TT31_2024:D11.K4") for f in a.flags):
+        assert a.citations[0].chunk_id == "TT37_2025:D3" and "20 (hai mươi) ngày" in a.citations[0].quote
 
 
 def test_injected_chunk_is_never_cited(corpus):

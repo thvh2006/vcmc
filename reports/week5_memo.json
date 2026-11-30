@@ -3,15 +3,7 @@
   "n_corrupted_memos": 276,
   "detection_rate_covered_operators": 1.0,
   "expected_check_rate_covered": 1.0,
-  "known_gaps": {
-    "wrong_citation": {
-      "expected_check": null,
-      "n": 18,
-      "detection_rate": 0.0,
-      "expected_check_rate": null,
-      "checks_fired": {}
-    }
-  },
+  "known_gaps": {},
   "redteam_by_operator": {
     "free_digit": {
       "expected_check": "V2",
@@ -152,11 +144,13 @@
       }
     },
     "wrong_citation": {
-      "expected_check": null,
+      "expected_check": "V12",
       "n": 18,
-      "detection_rate": 0.0,
-      "expected_check_rate": null,
-      "checks_fired": {}
+      "detection_rate": 1.0,
+      "expected_check_rate": 1.0,
+      "checks_fired": {
+        "V12": 18
+      }
     }
   },
   "false_reject": {
@@ -171,9 +165,9 @@
     "memo_contamination_before_verifier": 0.7583333333333333,
     "memo_contamination_released": 0.0,
     "first_pass_rate": 0.20833333333333334,
-    "mean_attempts": 2.033333333333333,
-    "fallback_rate": 0.06666666666666667,
+    "mean_attempts": 2.1083333333333334,
+    "fallback_rate": 0.058333333333333334,
     "audit_chain_ok": true,
-    "audit_records": 484
+    "audit_records": 493
   }
 }

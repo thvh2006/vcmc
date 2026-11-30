@@ -2,6 +2,7 @@
   "case_id": "borrower_beta",
   "borrower_name": "Borrower Beta",
   "fiscal_year": 2015,
+  "sic_division": "E",
   "scenario_label": "median financial risk",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

@@ -52,7 +52,7 @@
 {"id": "Q52", "q": "no xau gom nhung nhom nao", "type": "unaccented", "gold": ["TT31_2024:D3.K5"], "answerable": true, "split": "test"}
 {"id": "Q53", "q": "tin hieu cung la gi", "type": "unaccented", "gold": ["SAMPLE_POLICY:D2.K3", "SAMPLE_POLICY:D5.K1"], "answerable": true, "split": "test"}
 {"id": "Q54", "q": "Theo quy định hiện hành sau khi sửa đổi năm 2025, nợ quá hạn đến 90 ngày thuộc nhóm nào?", "type": "amended", "gold": ["TT31_2024:D10.K1.b"], "answerable": true, "split": "dev"}
-{"id": "Q55", "q": "Trách nhiệm của Thanh tra, giám sát ngân hàng trong phân loại tài sản có sau sửa đổi?", "type": "amended", "gold": ["TT31_2024:D14.K1", "TT31_2024:D14.K2", "TT31_2024:D14"], "answerable": true, "split": "test"}
+{"id": "Q55", "q": "Trách nhiệm của Thanh tra, giám sát ngân hàng trong phân loại tài sản có sau sửa đổi?", "type": "amended", "gold": ["TT37_2025:D4.K1.a", "TT37_2025:D4.K1.b", "TT31_2024:D14.K1", "TT31_2024:D14.K2", "TT31_2024:D14"], "answerable": true, "split": "test"}
 {"id": "Q56", "q": "Lãi suất cho vay mua nhà tối đa hiện nay là bao nhiêu?", "type": "out_of_scope", "gold": [], "answerable": false, "split": "test"}
 {"id": "Q57", "q": "Thủ tục mở tài khoản thanh toán cho cá nhân gồm những giấy tờ gì?", "type": "out_of_scope", "gold": [], "answerable": false, "split": "dev"}
 {"id": "Q58", "q": "Bảo hiểm tiền gửi chi trả tối đa bao nhiêu tiền cho mỗi người gửi?", "type": "out_of_scope", "gold": [], "answerable": false, "split": "test"}

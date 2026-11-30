@@ -35,6 +35,7 @@ from vcmc.eval import metrics  # noqa: E402
 from vcmc.models.baselines import build  # noqa: E402
 from vcmc.models.calibration import Calibrator  # noqa: E402
 from vcmc.models.production import FacilityModel, FinModel, ProductionBundle  # noqa: E402
+from vcmc.models.sector import fit_shifts  # noqa: E402
 from vcmc.models.two_tier import TwoTierModel  # noqa: E402
 from vcmc.simulator.world import simulate  # noqa: E402
 
@@ -79,8 +80,9 @@ def main():
     # 1. real Tier-1 + ensemble
     m0, c0 = fit_fin(tr, va, cfg, cfg["seed"])
     ens = [fit_fin(tr, va, cfg, cfg["seed"] + b, rng.integers(0, len(tr), len(tr))) for b in range(nb)]
-    fin = FinModel(m0, c0, ens, "tier1_fin_us_gbm_monotone_platt_v2")
-    print("fin ensemble done")
+    fin = FinModel(m0, c0, ens, "tier1_fin_us_gbm_monotone_platt_v2_sector")
+    fin.sector_shift = fit_shifts(va["Division"], va[Y], fin.predict_pd(va))   # val only; see sector_calibration
+    print("fin ensemble done; sector shifts", {k: round(v, 2) for k, v in fin.sector_shift.items()})
 
     # 2. thresholds
     p_va = fin.predict_pd(va)

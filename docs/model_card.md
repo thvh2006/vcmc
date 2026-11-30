@@ -11,7 +11,7 @@ Model-risk pillar: **Development** (SR 11-7 style). Validation details: `docs/we
 | Card version / date | v1 · 2026-11-29 |
 | Feature set | `feature_set_us_v2-26131944e547`. Loading fails if the code's feature set differs |
 | Data | US public companies 1999–2018 (Lombardo et al. 2022, CC BY 4.0), SHA-256 `d64ed85a…` |
-| Algorithm | scikit-learn `HistGradientBoostingClassifier` (depth 3, lr 0.05, ≤ 400 iterations, early stopping), 10 monotone constraints, then Platt calibration |
+| Algorithm | scikit-learn `HistGradientBoostingClassifier` (depth 3, lr 0.05, ≤ 400 iterations, early stopping), 10 monotone constraints, then Platt calibration, then an optional SIC-division log-odds shift (fitted on val; applied when the case carries `sic_division`) |
 | Role in the system | Tier-1 **signal**. It feeds Tier 2 as `logit(PD_fin)` and the strict "financially weak → refer" rule. It never declines a facility on its own |
 
 ## 1. Intended use and out-of-scope use

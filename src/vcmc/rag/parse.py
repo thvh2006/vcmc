@@ -133,7 +133,14 @@ def load_corpus(root: Path | None = None) -> list[Chunk]:
     for d in spec["documents"]:
         meta = {k: d.get(k) for k in ("short", "title", "status", "status_note", "effective", "source_url", "kind",
                                       "language")}
-        out += parse_document((root / d["file"]).read_text(encoding="utf-8"), d["id"], meta)
+        chunks = parse_document((root / d["file"]).read_text(encoding="utf-8"), d["id"], meta)
+        for prefix, by in (d.get("amended_clauses") or {}).items():
+            for c in chunks:
+                if c.id == prefix or c.id.startswith(prefix + "."):
+                    c.meta = {**c.meta, "status": "superseded", "superseded_by": by,
+                              "status_note": f"Replaced by Circular 37/2025 ({by}), in force from 1 Nov 2025. "
+                                             "Cite the amending provision instead."}
+        out += chunks
     return out
 
 

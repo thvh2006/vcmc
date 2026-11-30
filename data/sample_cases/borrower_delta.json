@@ -2,6 +2,7 @@
   "case_id": "borrower_delta",
   "borrower_name": "Borrower Delta",
   "fiscal_year": 2015,
+  "sic_division": "D",
   "scenario_label": "tax enforcement in last 36 months (hard stop)",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

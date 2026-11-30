@@ -87,6 +87,7 @@ def group_reason_codes(contrib_row: pd.Series, raw_row: pd.Series, k: int = 3, d
     """Reason codes at concept-group level (signed sum of contributions within a group), with the group's leading
     feature as detail. Groups are about twice as stable across refits as single ratios (see model card)."""
     cat = {f["name"]: f for f in load_catalog(dataset)["features"]}
+    cat["sector_adjustment"] = {"concept_group": "sector", "definition": "sector calibration shift (SIC division)"}
     grp = pd.Series({f: cat.get(f.replace("__missing", ""), {}).get("concept_group", "other")
                      for f in contrib_row.index})
     sums = contrib_row.groupby(grp).sum()

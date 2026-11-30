@@ -1,9 +1,9 @@
 {
   "meta": {
-    "created_at": "2026-11-29T12:20:26+00:00",
+    "created_at": "2026-11-30T06:22:43+00:00",
     "feature_set": "feature_set_us_v2-26131944e547",
-    "config_hash": "6a1d912d0c91",
-    "fin_model_id": "tier1_fin_us_gbm_monotone_platt_v2",
+    "config_hash": "e9d9877d85cb",
+    "fin_model_id": "tier1_fin_us_gbm_monotone_platt_v2_sector",
     "facility_model_id": "tier2_facility_SYNTHETIC_v1",
     "thresholds": {
       "fin_weak_pd": 0.007970222698281595,

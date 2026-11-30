@@ -2,6 +2,7 @@
   "case_id": "borrower_zeta",
   "borrower_name": "Borrower Zeta",
   "fiscal_year": 2015,
+  "sic_division": "H",
   "scenario_label": "existing loan 120 days past due (debt group 3)",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

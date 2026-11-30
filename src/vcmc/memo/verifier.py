@@ -10,6 +10,8 @@ V7   band words never appear in prose; `recommendation` sentences must reference
 V8   all required sections present, in order
 V9   no orphan claims: every non-connector sentence references a fact or citation; connectors stay neutral
 V10  format limits; no leaked internal ids, raw chunk ids, URLs, or instruction-like text
+V12  citation relevance: a tool-made citation must match the topic of the facts in its sentence
+     (added 2026-11-30 to close the documented `wrong_citation` gap; topic-based, not semantic)
 V11  term-fact alignment: a sentence that names a quantity ("financial PD") must reference that quantity's fact,
      and each placeholder must match the nearest quantity phrase before it (catches a correct-looking number
      attached to the wrong meaning). V11b was added after the first red-team run missed meaning swaps.
@@ -52,6 +54,17 @@ TERMS = {
     r"\btotal assets\b": {"total_assets"},
     r"\brevenue\b": {"revenue", "ratio_revenue_growth"},
 }
+# V12: which citation purposes may support a sentence about each fact family (tool-made citations carry a purpose)
+TOPIC = {
+    "decision_band": {"decision band"}, "model_band": {"decision band"},
+    "debt_group": {"debt group"}, "debt_group_name": {"debt group"}, "debt_group_is_bad_debt": {"debt group"},
+    "provision_specific_rate": {"specific provision rate", "collateral deduction"},
+    "provision_specific": {"specific provision rate", "collateral deduction"},
+    "collateral_deduction": {"collateral deduction", "specific provision rate"},
+    "provision_general": {"general provision"}, "provision_total": {"general provision", "specific provision rate"},
+    "hard_stop_list": {"hard stops"}, "strict_rule_list": {"strict rule"},
+}
+GENERIC_PURPOSES = {"", "policy lookup"}
 MAX_SENTENCES, MAX_CHARS = 60, 400
 
 
@@ -166,6 +179,14 @@ def verify(memo: Memo, ledger: FactLedger, required_sections: list | None = SECT
         for pat in LEAK:
             if pat.search(prose):
                 bad("V10", sid, f"leaked identifier or markup: '{pat.search(prose).group(0)}'")
+        # V12 citation relevance: a cited source must match the topic of the facts in the same sentence
+        allowed_topics = set().union(*[TOPIC.get(base(k), set()) for k in fph]) if fph else set()
+        if allowed_topics:
+            for cid in cph:
+                c = ledger.citations.get(cid)
+                if c is not None and c.purpose not in GENERIC_PURPOSES and c.purpose not in allowed_topics:
+                    bad("V12", sid, f"citation {cid} ({c.purpose}) does not support a claim about "
+                                    f"{sorted(allowed_topics)}")
         # V11b local binding: a placeholder of a known quantity must match the nearest quantity term before it
         family = set().union(*TERMS.values())
         for m in PH.finditer(t):

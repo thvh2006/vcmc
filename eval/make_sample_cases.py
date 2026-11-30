@@ -42,6 +42,7 @@ def make(df, te, i, name, label, nf=None, fac=None, debt=None, coll=None):
     if len(prev):
         fin["prior"] = {k: float(prev.iloc[0][k]) for k in RAW_ITEMS}
     return {"case_id": name.lower().replace(" ", "_"), "borrower_name": name, "fiscal_year": int(r[us.TIME]),
+            "sic_division": str(r["Division"]),
             "scenario_label": label,
             "data_provenance": {"financials": "REAL (US listed company, anonymized; USD thousand)",
                                 "nonfinancial": "SYNTHETIC", "facility": "SYNTHETIC", "debt_status": "SYNTHETIC"},

@@ -64,7 +64,7 @@ def summarize(rows: list[dict]) -> dict:
          "abstain_precision": (sum(r["abstained"] for r in un) / max(1, sum(r["abstained"] for r in rows)))}
     amended = [r for r in rows if r["type"] == "amended"]
     if amended:
-        s["amended_flag_rate"] = float(np.mean(["source_amended_verify" in r["flags"] for r in amended]))
+        s["amended_correct_clause_rate"] = float(np.mean([bool(r["citation_ok"]) for r in amended]))
     return s
 
 
@@ -108,7 +108,8 @@ def main():
               "test": summarize(run(qa, vi_test, by_id))}
     out = {"gold_sha256": hashlib.sha256(GOLD.read_bytes()).hexdigest(), "n_chunks": len(chunks),
            "gold_note": "v2 = English translation of the frozen v1 Vietnamese set (same ids, gold chunks, splits); "
-                        "threshold re-tuned on the English dev split only",
+                        "threshold re-tuned on the English dev split only. v2.1 (2026-11-30): Circular 37/2025 "
+                        "ingested; Q55 gold extended with its amending clauses (the true answer now exists).",
            "vietnamese_regulation_questions": out_vi,
            "threshold": tau, "threshold_vi": tau_vi, "dev_balanced_accuracy_by_threshold": scores,
            "dev_balanced_accuracy_by_threshold_vi": scores_vi,

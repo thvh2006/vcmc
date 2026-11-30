@@ -1,0 +1,162 @@
+{
+  "method": "per-division log-odds shift fitted on val, credibility weight k/(k+20)",
+  "shifts": {
+    "A": {
+      "val_n": 61,
+      "val_bankruptcies": 0,
+      "weight": 0.0,
+      "delta_logit": 0.0
+    },
+    "B": {
+      "val_n": 682,
+      "val_bankruptcies": 24,
+      "weight": 0.5454545454545454,
+      "delta_logit": 0.5895158619665413
+    },
+    "C": {
+      "val_n": 104,
+      "val_bankruptcies": 0,
+      "weight": 0.0,
+      "delta_logit": -0.0
+    },
+    "D": {
+      "val_n": 5143,
+      "val_bankruptcies": 32,
+      "weight": 0.6153846153846154,
+      "delta_logit": -0.16269948473894075
+    },
+    "E": {
+      "val_n": 899,
+      "val_bankruptcies": 6,
+      "weight": 0.23076923076923078,
+      "delta_logit": -0.058710508456739696
+    },
+    "F": {
+      "val_n": 364,
+      "val_bankruptcies": 2,
+      "weight": 0.09090909090909091,
+      "delta_logit": -0.03416616340348912
+    },
+    "G": {
+      "val_n": 761,
+      "val_bankruptcies": 8,
+      "weight": 0.2857142857142857,
+      "delta_logit": 0.11477510916363162
+    },
+    "H": {
+      "val_n": 267,
+      "val_bankruptcies": 3,
+      "weight": 0.13043478260869565,
+      "delta_logit": 0.07899103448471972
+    },
+    "I": {
+      "val_n": 2190,
+      "val_bankruptcies": 11,
+      "weight": 0.3548387096774194,
+      "delta_logit": -0.11225453034777808
+    },
+    "J": {
+      "val_n": 2,
+      "val_bankruptcies": 1,
+      "weight": 0.047619047619047616,
+      "delta_logit": 0.20170247720770762
+    }
+  },
+  "test_before": {
+    "auc": 0.8724517184987948,
+    "brier": 0.009048105595705213,
+    "logloss": 0.04274297326434596,
+    "ece": 0.0013625286767396216
+  },
+  "test_after": {
+    "auc": 0.8804854507781902,
+    "brier": 0.008893531146205454,
+    "logloss": 0.04164972811006404,
+    "ece": 0.0016275245274816822
+  },
+  "by_division_test": {
+    "A": {
+      "n": 74,
+      "bankruptcies": 0,
+      "observed": 0.0,
+      "mean_pd_before": 0.012305582389859274,
+      "mean_pd_after": 0.012305582389859274,
+      "abs_error_before": 0.012305582389859274,
+      "abs_error_after": 0.012305582389859274
+    },
+    "B": {
+      "n": 658,
+      "bankruptcies": 33,
+      "observed": 0.05015197568389058,
+      "mean_pd_before": 0.01605089143090774,
+      "mean_pd_after": 0.02692895492093949,
+      "abs_error_before": 0.03410108425298283,
+      "abs_error_after": 0.023223020762951088
+    },
+    "C": {
+      "n": 120,
+      "bankruptcies": 0,
+      "observed": 0.0,
+      "mean_pd_before": 0.006706248822783339,
+      "mean_pd_after": 0.006706248822783339,
+      "abs_error_before": 0.006706248822783339,
+      "abs_error_after": 0.006706248822783339
+    },
+    "D": {
+      "n": 6236,
+      "bankruptcies": 41,
+      "observed": 0.0065747273893521484,
+      "mean_pd_before": 0.008593046215864195,
+      "mean_pd_after": 0.007379667251894893,
+      "abs_error_before": 0.002018318826512046,
+      "abs_error_after": 0.0008049398625427449
+    },
+    "E": {
+      "n": 1025,
+      "bankruptcies": 14,
+      "observed": 0.013658536585365854,
+      "mean_pd_before": 0.008744092406492968,
+      "mean_pd_after": 0.008282235927648075,
+      "abs_error_before": 0.004914444178872886,
+      "abs_error_after": 0.005376300657717778
+    },
+    "F": {
+      "n": 448,
+      "bankruptcies": 6,
+      "observed": 0.013392857142857142,
+      "mean_pd_before": 0.008307403529060302,
+      "mean_pd_after": 0.00804078358060783,
+      "abs_error_before": 0.00508545361379684,
+      "abs_error_after": 0.005352073562249312
+    },
+    "G": {
+      "n": 904,
+      "bankruptcies": 14,
+      "observed": 0.015486725663716814,
+      "mean_pd_before": 0.011269367471650285,
+      "mean_pd_after": 0.012520327117313015,
+      "abs_error_before": 0.0042173581920665285,
+      "abs_error_after": 0.0029663985464037992
+    },
+    "H": {
+      "n": 285,
+      "bankruptcies": 0,
+      "observed": 0.0,
+      "mean_pd_before": 0.006938672858390988,
+      "mean_pd_after": 0.007454409901419243,
+      "abs_error_before": 0.006938672858390988,
+      "abs_error_after": 0.007454409901419243
+    },
+    "I": {
+      "n": 2532,
+      "bankruptcies": 11,
+      "observed": 0.004344391785150079,
+      "mean_pd_before": 0.007937412244135071,
+      "mean_pd_after": 0.007149229843984826,
+      "abs_error_before": 0.003593020458984992,
+      "abs_error_after": 0.0028048380588347466
+    }
+  },
+  "divisions_worse_by_more_than_0.5pp": [],
+  "adopted": true
+}

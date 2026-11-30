@@ -42,6 +42,12 @@ GLOSSARY = {
     "member": "thành viên", "members": "thành viên", "conditions": "điều kiện", "condition": "điều kiện",
     "repaid": "trả đầy đủ", "repay": "trả nợ", "months": "tháng", "short-term": "ngắn hạn",
     "medium-term": "trung hạn", "long-term": "dài hạn", "overdue debt": "nợ quá hạn", "defined": "là",
+    # added 2026-11-30 from DEV-split misses only
+    "up to": "đến", "percentage": "tỷ lệ", "percent": "tỷ lệ", "required": "phải", "components": "gồm",
+    "system": "hệ thống", "internal": "nội bộ", "taken as zero": "coi bằng 0", "as zero": "bằng 0",
+    "interest waived": "miễn giảm lãi", "lower than": "thấp hơn", "provided by": "do cung cấp",
+    "make up": "gồm", "consist of": "gồm", "includes": "bao gồm", "include": "bao gồm",
+    "general provision rate": "dự phòng chung", "specific provision rate": "tỷ lệ trích lập dự phòng cụ thể",
 }
 EN_STOP = set("""what which is are the a an of for to in on by how does do can be it that this with from at as
 much many long when who whose there any according per its their must should into after before under than

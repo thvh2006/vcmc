@@ -110,8 +110,9 @@ with tabs[2]:
             for c in a.citations:
                 lang = " · original Vietnamese text" if c.chunk_id.split(":")[0] != "SAMPLE_POLICY" else ""
                 st.markdown(f"> {c.quote}\n\n— **{c.label}**{lang}")
-        if "source_amended_verify" in a.flags:
-            st.error("A source in the results was amended by Circular 37/2025, which is not in the corpus. Verify.")
+        if "source_superseded" in a.flags:
+            st.error("A retrieved clause of Circular 31/2024 was replaced by Circular 37/2025; cite the amending "
+                     "provision.")
         if "skipped_suspicious_chunk" in a.flags:
             st.error("A retrieved passage looked like an instruction and was ignored.")
         st.caption(f"Coverage {a.coverage:.2f} (abstain below {qa().thresholds}) · top hits: "

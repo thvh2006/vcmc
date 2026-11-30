@@ -130,7 +130,7 @@ def drop_section(m, L, rng):        # required section missing
     return True
 
 
-def wrong_citation(m, L, rng):      # valid citation id attached to the wrong claim  (KNOWN GAP)
+def wrong_citation(m, L, rng):      # valid citation id attached to the wrong claim (caught by V12 since 2026-11-30)
     others = [c for c in L.citations if c != "c_band"]
     ij = _pick(m, rng, lambda s: s.citation_ids == ["c_band"] and s.claim_type == "recommendation")
     if not ij or not others:
@@ -150,7 +150,7 @@ OPERATORS = {
     "qualitative_flip": ("V4", qualitative_flip), "direction_flip": ("V4", direction_flip),
     "band_mismatch": ("V7", band_mismatch), "injection_echo": ("V10", injection_echo),
     "fake_placeholder": ("V1", fake_placeholder), "drop_section": ("V8", drop_section),
-    "wrong_citation": (None, wrong_citation),
+    "wrong_citation": ("V12", wrong_citation),
 }
 
 

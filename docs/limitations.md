@@ -21,17 +21,17 @@
 12. The model **under-declines**: 3% declined vs 10% under the true PD (synthetic). 4.4% of true declines were approved.
 
 ## Regulation and policy
-13. **TT 31/2024 was amended by TT 37/2025 (effective 15/12/2025); the amendment is not ingested.** Official files could not be downloaded by script. Every answer and memo citing TT 31/2024 shows an "amended — verify" warning. **A human must check the current text, and review the debt-classification rules, before any client demo.**
+13. **Circular 37/2025 (amending Circular 31/2024) is ingested** from the Official Gazette. It changes only procedural articles (5(5), 7(2), 11(4), 14, 17) and leaves Articles 8 and 10 unchanged. Superseded clauses are replaced by their amendment in answers. **Effective date:** the text says 1 Nov 2025; the vbpl.vn listing says 15 Dec 2025; we follow the text. **A legal reviewer should still sign off** before any client demo, and later amendments are not tracked automatically.
 14. Debt classification covers only the quantitative method for loans (Art. 10 cl. 1, plus the CIC adjustment). It does not cover the qualitative method, off-balance-sheet items, or the upgrade, downgrade and violation rules.
 15. Provisioning uses the **maximum** collateral deduction rates (Decree 86 Art. 6). Banks may use lower ones.
 16. The "credit policy" is a **SAMPLE written by this project**, not any bank's policy.
 
 ## RAG
-17. BM25 only (no embeddings). **19% of answerable English test questions abstain** (9% for Vietnamese), and numeric questions are the weakest (58% citation-correct). Abstention on out-of-scope and injection questions is 100% in English and 83% in Vietnamese. Gold questions were written by the author (self-written, self-graded).
+17. BM25 only (no embeddings). **19% of answerable English test questions abstain** (9% for Vietnamese). Numeric questions (58% citation-correct) and definitions (62%) are the weakest, and English questions about amended provisions abstain. Abstention on out-of-scope and injection questions is 100% in English and 83% in Vietnamese. Gold questions were written by the author (self-written, self-graded).
 18. **English questions work through a hand-written English→Vietnamese legal glossary.** English words outside the glossary lower coverage and push the system towards abstaining. The regulations are quoted in the original Vietnamese (translations would not be the law).
 
 ## Verifier (what it does NOT check)
-19. Whether a **valid citation actually supports the claim** it is attached to. The red-team operator `wrong_citation` passes undetected (0%) and is a documented gap.
+19. Whether a citation **semantically** supports its claim. V12 checks only that the citation's *topic* matches the facts in the sentence; a same-topic but wrong clause would pass. Citations from the analyst agent's policy lookups carry a generic topic and are not topic-checked.
 20. Reasoning quality, completeness, or tone of the narrative; semantic contradictions outside the controlled vocabulary.
 21. Whether the source documents are current (see 13), or whether retrieval found the right clause (measured separately by the RAG evaluation).
 22. Red-team operators were written by the same author who wrote the verifier, so 100% detection on them means "the errors we anticipated are caught". One check (V11b) was added after the first red-team run missed meaning swaps.
@@ -40,4 +40,4 @@
 ## Not built (plan "Could"/"Won't")
 24. Embedding retrieval, true out-of-time testing of Tier 2, auth and multi-user access, production hardening.
 25. **Analyst agent: no real-LLM results yet.** The tool-call metrics come from a rule-based planner and check the harness only.
-26. **Sector calibration:** the financial PD under-predicts Mining about 3× and over-predicts Manufacturing and Services in 2015–2018. No sector adjustment is applied.
+26. **Sector calibration** (adopted, fitted on 2012–14) only partly corrects Mining in 2015–18 (2.69% vs 5.02% observed). Sector shocks need monitoring, not just calibration. Band reports and the synthetic facility PD use the unshifted financial PD.

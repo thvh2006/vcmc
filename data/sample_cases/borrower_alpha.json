@@ -2,6 +2,7 @@
   "case_id": "borrower_alpha",
   "borrower_name": "Borrower Alpha",
   "fiscal_year": 2018,
+  "sic_division": "B",
   "scenario_label": "low financial risk, clean profile",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

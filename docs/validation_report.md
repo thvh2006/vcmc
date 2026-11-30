@@ -1,6 +1,6 @@
 # Validation report
 
-Run: 2026-11-29, `make all` from a clean checkout (downloads → every evaluation → 154 tests passing). All numbers below come from `reports/*.json`. They are organised by the three model-risk pillars (SR 11-7 style: development, validation, governance). Results on real data, on SYNTHETIC data and from mock LLMs are kept in separate tables (plan §21.4).
+Run: 2026-11-30, `make all` from a clean checkout (downloads → every evaluation → 173 tests passing). All numbers below come from `reports/*.json`. They are organised by the three model-risk pillars (SR 11-7 style: development, validation, governance). Results on real data, on SYNTHETIC data and from mock LLMs are kept in separate tables (plan §21.4).
 
 > **Read [`limitations.md`](limitations.md) first.** Short version: the PD is a US bankruptcy proxy, everything facility-related is SYNTHETIC, and no real-LLM results are included.
 
@@ -14,9 +14,9 @@ Run: 2026-11-29, `make all` from a clean checkout (downloads → every evaluatio
 | Tier-1 non-financial PD | **SYNTHETIC** | GBM, out-of-fold logits | [simulator](simulator.md) |
 | Tier-2 facility PD | **SYNTHETIC** inputs, REAL financial model frozen as input | LR on logits + facility features; 30 bootstrap refits for an interval | [simulator](simulator.md), [decision](week3_decision.md) |
 | Decision layer | config | PD\* = m/(m+LGD); interval rule; strict rules; hard stops; override matrix | [decision](week3_decision.md) |
-| Regulatory tools | Circular 31/2024 Art. 10; Decree 86/2024 Art. 4, 6, 7 (official gazette texts) | rule code with clause-level citations | [decision §4](week3_decision.md) |
-| Policy RAG | 258 clause-level chunks (2 regulations in Vietnamese + English sample policy) | BM25 (accented + unaccented) + English→Vietnamese glossary; coverage-based abstention | §2.4 |
-| Memo + verifier | fact ledger | placeholders only; 11 deterministic checks; retry ≤ 2 → template fallback | §2.5 |
+| Regulatory tools | Circular 31/2024 Art. 10 (checked against its amendment, Circular 37/2025: Art. 8 and 10 not amended); Decree 86/2024 Art. 4, 6, 7 (official gazette texts) | rule code with clause-level citations | [decision §4](week3_decision.md) |
+| Policy RAG | 268 clause-level chunks (3 regulations in Vietnamese incl. Circular 37/2025 + English sample policy); superseded clauses replaced by their amendment | BM25 (accented + unaccented) + English→Vietnamese glossary; dev-tuned re-ranking; coverage-based abstention | §2.4 |
+| Memo + verifier | fact ledger | placeholders only; 12 deterministic checks; retry ≤ 2 → template fallback | §2.5 |
 
 Key data decisions made during development:
 - **Polish data rejected as primary.** It has no dates or company IDs, so out-of-time validation is impossible. In addition, the 1-year horizon is the file named `5year.arff`, not `1year.arff` as the plan assumed.
@@ -60,6 +60,12 @@ Key data decisions made during development:
   - Without Mining, AUC is still 0.866 [0.823, 0.905]. So Mining does *not* explain why out-of-time AUC beats in-time CV; that remains open.
   - Ranking holds across sectors; the **level** does not (Mining under-predicted, Manufacturing and Services over-predicted).
   - **Recommendation:** a sector-level calibration adjustment, or a sector feature, before any real use.
+- **Sector calibration: adopted** (`reports/sector_calibration.json`).
+  - Method: a per-division log-odds shift fitted on val, shrunk by k/(k+20).
+  - Pre-set rule: test log-loss must improve, and no division may get worse by more than 0.5 pp. Both held.
+  - Test AUC 0.872 → 0.880; log-loss 0.0427 → 0.0416; Brier 0.00905 → 0.00889; ECE 0.14% → 0.16% (slightly worse).
+  - Mining is pulled up only partly (1.61% → 2.69% vs 5.02% observed): a 2015–16 commodity shock cannot be learned from 2012–14.
+  - Sector shifts apply to the reported financial PD only, not to the band reports or the synthetic facility model.
 - **Data-repair experiment (feature set v3), not adopted:**
   - The repair cut accounting-identity violations from 40.5% to 1.4%, and it helped logistic regression (+0.04 out-of-time AUC).
   - But it lowered the chosen model's val AUC by 0.030, against a pre-set tolerance of 0.005, and pushed `log_market_value` PSI to 0.265.
@@ -89,31 +95,43 @@ Key data decisions made during development:
 - **SYNTHETIC severe errors** (true decline, model approve): 35 of 799 true declines (4.4%); 81% of true declines go to REFER.
 - The 80% PD interval covers the true PD only **44%** of the time: it reflects estimation noise only.
 
-### 2.4 Policy RAG (gold set: 64 questions, frozen; threshold tuned on dev only; test split shown)
+### 2.4 Policy RAG (gold set: 64 questions; thresholds tuned on dev only; test split shown)
 
 | Metric | English questions (primary) | Original Vietnamese questions (regulations only) |
 |---|---|---|
-| Recall@1 / @3 / @5 | 0.73 / 0.86 / 0.92 | 0.72 / 0.94 / 0.94 |
-| MRR | 0.81 | 0.82 |
+| Recall@1 / @3 / @5 | 0.76 / 0.86 / 0.92 | 0.75 / 0.94 / 0.94 |
+| MRR | 0.82 | 0.83 |
 | Answer rate (answerable questions) | 81% | 91% |
-| Citation accuracy (answered; cited clause is gold **and** quote verbatim) | 80% | 76% |
-| End-to-end correct | 65% | 69% |
+| Citation accuracy (answered; cited clause is gold **and** quote verbatim) | **87%** | 76% |
+| End-to-end correct | **70%** | 69% |
 | Abstention on out-of-scope + injection | **100%** (6/6) | 83% (5/6) |
-| "Amended source" warning on amendment questions | 100% | 100% |
 
-- Abstain thresholds: English 0.45, Vietnamese 0.55 (coverage behaves differently per language).
-- **Gold-set history:** v1 (Vietnamese) was frozen before any tuning. v2 is its English translation (same IDs, gold clauses and splits), made when the project switched to English.
-- **Weak spots:** numeric questions (58% citation-correct). Provision-rate questions often retrieve the microfinance clause (Art. 4(3)) instead of the bank clause (Art. 4(2)).
+- **Gold-set history:**
+  - v1 (Vietnamese) was frozen before any tuning.
+  - v2 is its English translation (same IDs, gold clauses and splits).
+  - v2.1 extends one amendment question's gold with the Circular 37/2025 clauses, after that circular was ingested.
+- **2026-11-30 changes**, each tuned on the **dev split only** (English dev 9 → 13 / 18 correct):
+  - glossary additions;
+  - definitional questions prefer the Definitions article;
+  - clauses written for microfinance institutions and cooperatives yield to the general clause unless asked for;
+  - English questions prefer regulations over the sample policy when coverage ties.
+
+  Test effect: English citation accuracy 80% → 87%, end-to-end 65% → 70%.
+- **Circular 37/2025:** a superseded Circular 31/2024 clause is automatically replaced by the clause that amended it. A Vietnamese question on the qualitative-method approval deadline now cites Circular 37/2025 Art. 3 ("20 days").
+- **Still weak:**
+  - numeric questions (58% citation-correct);
+  - definitions (62%);
+  - English amendment questions (the test item abstains).
 
 ### 2.5 Memo verifier (mock LLMs; no real-LLM numbers yet)
 
 | Test | Result |
 |---|---|
-| Red-team: 276 corrupted memos, 16 error types × 6 cases × 3 seeds | **100% detected** for the 15 covered types; each caught by its intended check |
-| Known gap: valid citation attached to the wrong claim | **0% detected**, documented |
+| Red-team: 276 corrupted memos, 16 error types × 6 cases × 3 seeds | **100% detected for all 16 types**; each caught by its intended check |
+| Valid citation attached to the wrong claim (former known gap) | **100% detected** since V12 (topic relevance) was added on 2026-11-30 |
 | False rejects: 6 template + 120 paraphrased clean memos | **0 / 126** |
 | Property test: random ledger values → template memo | always passes (40 draws) |
-| Pipeline with a lying mock LLM (80% of first drafts corrupted) | contamination **76% before → 0% released**; first-pass 21%; template fallback 6.7%; audit chain intact |
+| Pipeline with a lying mock LLM (80% of first drafts corrupted) | contamination **76% before → 0% released**; template fallback 5.8%; audit chain intact |
 
 Error types covered:
 - **Numbers:** free digits, invented numbers, unit errors, numbers written as words.
@@ -121,7 +139,11 @@ Error types covered:
 - **Sources:** fake citations, uncited regulation claims.
 - **Decision and structure:** band words that disagree with the engine, injected instructions, fake placeholders, missing sections.
 
-One check (V11b, local term–fact binding) was **added after the first red-team run** missed meaning swaps (0% → 100%). The operators were written by the verifier's author, so these rates measure anticipated errors only.
+Two checks were **added after a red-team run showed a miss**:
+- **V11b** (local term–fact binding) closed meaning swaps, 0% → 100%.
+- **V12** (citation topic relevance) closed wrong citations, 0% → 100%. It is topic-based, not semantic.
+
+The operators were written by the verifier's author, so these rates measure anticipated errors only.
 
 ### 2.6 Analyst agent (read-only tool calling)
 
@@ -144,8 +166,7 @@ LLM numbers need `python -m eval.agent_eval --llm` with your key.
 - **Change log of validation decisions:** feature set v1 → v2; selection rule amended to a complexity ladder; RAG quote bug fixed; V11b added; per-language RAG thresholds. Each is written up with its reason in the linked documents.
 
 ## 4. Open items before any client demo
-0. Sector calibration (Mining under-predicted about 3×).
-1. Read Circular 37/2025 and update the corpus and the debt-classification rules.
+1. Legal sign-off on the debt-classification and provisioning rules. Circular 37/2025 is now ingested and leaves Articles 8 and 10 unchanged.
 2. Run `python -m eval.real_llm_smoke --n 20` and add `eval/results_real_llm.json` to this report.
 3. Repair the US data's decimal-shift errors (40% of rows) and retrain (v3).
 4. Run a sector breakdown of the 2015–2018 out-of-time result.

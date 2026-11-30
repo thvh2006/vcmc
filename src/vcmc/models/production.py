@@ -32,16 +32,25 @@ class FinModel:
     calibrator: Calibrator
     ensemble: list = field(default_factory=list)   # [(model, calibrator)]
     model_id: str = ""
+    sector_shift: dict = field(default_factory=dict)   # SIC division -> log-odds shift (fitted on val)
+
+    def _shift(self, X: pd.DataFrame) -> np.ndarray:
+        shifts = getattr(self, "sector_shift", {}) or {}
+        if "sic_division" not in X or not shifts:
+            return np.zeros(len(X))
+        return X["sic_division"].map(shifts).fillna(0.0).to_numpy(float)
 
     def predict_pd(self, X: pd.DataFrame) -> np.ndarray:
-        return self.calibrator.transform(self.model.predict_proba(X[FEATURES_US])[:, 1])
+        p = self.calibrator.transform(self.model.predict_proba(X[FEATURES_US])[:, 1])
+        s = self._shift(X)
+        return sigmoid(logit(p) + s) if s.any() else p
 
     def predict_interval(self, X: pd.DataFrame, q=(0.1, 0.9)) -> tuple[np.ndarray, np.ndarray]:
         if not self.ensemble:
             p = self.predict_pd(X)
             return p, p
         P = np.column_stack([c.transform(m.predict_proba(X[FEATURES_US])[:, 1]) for m, c in self.ensemble])
-        return centred_interval(self.predict_pd(X), P, q)
+        return centred_interval(self.predict_pd(X), P, q)   # spread is unchanged by a constant shift
 
 
 @dataclass

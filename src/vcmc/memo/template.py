@@ -73,7 +73,7 @@ def template_memo(L: FactLedger) -> Memo:
                                                         "human review and sign-off are required in every band "
                                                         "{{C:c_band}}."))
     o = sec["open_items"]
-    if "c_debt" in C and C["c_debt"].doc_status == "amended":
+    if "c_debt" in C and C["c_debt"].doc_status == "superseded":
         o.append(_s("o1", "regulatory", "The cited circular {{C:c_debt}} was later amended and the amendment is not "
                                         "in the corpus, so a person must check the classification."))
     o.append(_s("o2", "connector", "Facility, non-financial and debt-status inputs are synthetic demonstration "

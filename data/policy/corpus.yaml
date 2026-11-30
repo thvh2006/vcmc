@@ -10,10 +10,32 @@ documents:
     issuer: State Bank of Vietnam
     issued: 2024-06-30
     effective: 2024-07-01
-    status: amended
-    status_note: "Amended by Circular 37/2025/TT-NHNN (31 Oct 2025, effective 15 Dec 2025). The amendment is NOT in the corpus; check the current text before relying on this provision."
+    status: amended_partially
+    status_note: "Checked against Circular 37/2025/TT-NHNN (signed 31 Oct 2025): this provision was not amended."
+    # Circular 37/2025 replaces these clauses (prefix match on chunk ids). Everything else was checked: not amended.
+    amended_clauses:
+      "TT31_2024:D5.K5": "TT37_2025:D1"
+      "TT31_2024:D7.K2": "TT37_2025:D2"
+      "TT31_2024:D11.K4": "TT37_2025:D3"
+      "TT31_2024:D14.K1": "TT37_2025:D4.K1"
+      "TT31_2024:D14.K2": "TT37_2025:D4.K2"
+      "TT31_2024:D14.K5": "TT37_2025:D4.K3"
+      "TT31_2024:D17": "TT37_2025:D5"
     source_url: https://congbao.chinhphu.vn/noi-dung-van-ban-so-31-2024-tt-nhnn-42259
     source_file_sha256: 8b4ecfbbf1dea8ad6d481c20a457d41e140c81d75e8c5ad049ed693fae9be232
+    kind: regulation
+  - id: TT37_2025
+    file: tt37_2025.txt
+    title: "Circular 37/2025/TT-NHNN amending Circular 31/2024/TT-NHNN on asset classification"
+    short: "Circular 37/2025"
+    language: vi
+    issuer: State Bank of Vietnam
+    issued: 2025-10-31
+    effective: 2025-11-01
+    status: in_force_as_of_ingest
+    status_note: "Effective date per the text itself (Art. 7): 1 Nov 2025. The vbpl.vn listing shows 15 Dec 2025; the official text governs."
+    source_url: https://congbao.chinhphu.vn/van-ban/thong-tu-so-372025ttnhnn-46559.htm
+    source_file_sha256: 5283a37cc52451911135a161961a689f3171c52f0fa13f2c6db9f88cc106cb2f
     kind: regulation
   - id: ND86_2024
     file: nd86_2024.txt

@@ -1,11 +1,12 @@
-# Project status — 30 Nov 2026
+# Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Commit `7211c58` plus this file. **171 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · **173 tests pass.**
 
 **Bottom line:**
-- Every **Must** and **Should** item is built, and the **Could** items are built except embedding retrieval, true out-of-time testing of Tier 2, and deployment.
-- The demo product works locally in no-key mode.
-- **Not ready for a client demo** until items 1–3 under "What you need to do next" are done.
+- Every **Must** and **Should** item is built, and so are most **Could** items.
+- The demo product works locally in no-key mode, and the repo is public on GitHub.
+- **Remaining before a client demo:** a legal sign-off. Circular 37/2025 is now checked: it leaves the debt-group rules unchanged.
+- **The only paid step left:** the real-LLM run.
 
 ---
 
@@ -32,7 +33,11 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | Follow-up: sector breakdown | ✅ Mining under-predicted ~3× | [validation_report §2.1](docs/validation_report.md) |
 | Follow-up: data repair experiment (v3) | ✅ run, **not adopted** (val AUC −0.030) | [v3_repair_experiment.md](docs/v3_repair_experiment.md) |
 | Everything in English | ✅ except the two official Vietnamese legal texts, quoted as "original Vietnamese" | — |
-| Git repository + first commit | ✅ local only | `git log` |
+| Git repository, pushed to GitHub (public) | ✅ | https://github.com/thvh2006/vcmc |
+| **Circular 37/2025** fetched from the Official Gazette, ingested, compared | ✅ Art. 8 and 10 unchanged; superseded clauses auto-replaced | [limitations #13](docs/limitations.md) |
+| **Sector calibration** | ✅ adopted (AUC 0.872 → 0.880) | [validation_report §2.1](docs/validation_report.md) |
+| **Verifier V12** (citation topic relevance) | ✅ 16/16 error types caught | [validation_report §2.5](docs/validation_report.md) |
+| **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
 
 ### Findings worth knowing (all documented)
 - **US dataset label bug:** the source label is company-level, not one-year-ahead. A correct one-year label was derived.
@@ -46,49 +51,33 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 
 ## 2. Not done
 
-| Item | Why | Blocks |
+| Item | Why | Who |
 |---|---|---|
-| Circular 37/2025 (amends Circular 31/2024) not in the corpus | official files could not be downloaded by script | **any client demo** |
-| No real-LLM results (memo writer, analyst agent) | needs your API key and spend | claims about LLM behaviour |
-| Not pushed to GitHub | `gh` not installed; publishing is your call | portfolio link |
-| Docker image never built | Docker not installed on this machine | hosted demo |
-| Not deployed (Streamlit Cloud / HF Spaces) | needs your account | public demo link |
-| Sector calibration not applied | found after the model was frozen | real use |
-| Embedding / hybrid retrieval | plan "Could", not started | better RAG recall |
-| True out-of-time testing of Tier 2 | no real facility data exists | — (plan "Won't" for real data) |
-| XGBoost | `libomp` missing; sklearn GBM used instead | none (same role) |
-| Auth, multi-user, production hardening | plan "Won't" | — |
+| Real-LLM results (memo writer, analyst agent) | costs API money (about $10–20) | **you**: set `ANTHROPIC_API_KEY`, run the commands below |
+| Legal sign-off on the debt-group and provisioning rules | needs a qualified human | **you / a reviewer** |
+| Docker image never built | Docker Desktop needs an admin install | **you**, optional; the Streamlit Cloud deploy does not need it |
+| Embedding / hybrid retrieval | plan "Could" | later |
+| Clean-source data retrain | the repaired-data experiment was rejected; needs original filings | later |
+| True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |
 
-### Known weak spots in what *is* built
-- **RAG:** 19% of answerable English questions abstain. Numeric questions are weakest (58% citation-correct). Provision-rate questions sometimes hit the microfinance clause.
-- **Verifier gap:** it does not check that a valid citation *supports* its claim (0% detection, documented).
-- **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (estimation noise only).
-- **Workload:** the conservative scenario refers about 62% of synthetic cases to humans.
+### Known weak spots
+- **RAG:** numeric (58%) and definitional (62%) questions; English questions on amended provisions abstain.
+- **V12** checks citation *topic*, not meaning.
+- **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic).
+- **Workload:** the conservative scenario refers about 62% of synthetic cases.
+- **Sector calibration** fixes only part of the 2015–16 Mining shock.
 - **Self-graded evaluation:** red-team operators and gold questions were written by the same author.
 
----
-
-## 3. What you need to do next (in this order)
-
-1. **Read Circular 37/2025.** Update `data/policy/` and `src/vcmc/tools/debt_classification.py` if any rule changed; the tests show where. *Blocks client demos.*
-2. **Run the real-LLM checks** with your key (small cost):
+## 3. Next steps
+1. **Real-LLM checks (paid, about $10–20):**
    ```bash
    export ANTHROPIC_API_KEY=...
    .venv/bin/python -m eval.real_llm_smoke --n 20
    .venv/bin/python -m eval.agent_eval --llm
    ```
-   Then add the numbers to `docs/validation_report.md` and commit `eval/results_real_llm.json`.
-3. **Publish the repo.** Create an empty repo on github.com (private first), then:
-   ```bash
-   git remote add origin https://github.com/<you>/vcmc.git
-   git push -u origin main
-   ```
-4. **Hosted demo.** Install Docker and run `docker build -t vcmc .`, or use HF Spaces with Docker. See [deploy.md](docs/deploy.md).
-5. **Optional improvements**, roughly by value:
-   - sector calibration;
-   - clean-source data and retrain;
-   - embedding retrieval for numeric RAG questions;
-   - a citation-relevance check in the verifier.
+   Then add the results to `docs/validation_report.md`.
+2. **Legal reviewer sign-off** on `src/vcmc/tools/debt_classification.py` and `provisioning.py`.
+3. Optional: embedding retrieval; clean-source retrain.
 
 ## How to run
 ```bash

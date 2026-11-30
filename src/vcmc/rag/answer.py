@@ -80,6 +80,37 @@ def best_quote(chunk: Chunk, query: str, max_sent: int = 2) -> str:
     return body[best[0]:best[1]].strip()
 
 
+DEFINITIONAL = re.compile(r"(^\s*(what is|what's|what are)\s+(an?\s+|the\s+)?[\w\s-]{1,40}\??\s*$|\bdefine\b|"
+                          r"\bdefinition\b|\bmeant by\b|\bmeaning of\b|\bis defined\b|là gì|được hiểu|định nghĩa)",
+                          re.I)
+NOT_DEFINITIONAL = re.compile(r"\b(rate|percent|percentage|maximum|minimum|how many|how much|how long|when|which)\b",
+                              re.I)
+OUT_OF_SCOPE_ENTITY = re.compile(r"tổ chức tài chính vi mô|hợp tác xã", re.I)
+ASKS_FOR_ENTITY = re.compile(r"microfinance|cooperative|vi mô|hợp tác xã|vi mo|hop tac xa", re.I)
+
+
+def rerank(hits, query: str, english: bool):
+    """Principled re-ordering (added 2026-11-30, tuned on DEV only):
+    - definitional questions prefer the Definitions article;
+    - clauses written for microfinance institutions / cooperatives yield to the general clause unless asked for
+      (the corpus scope is commercial banks);
+    - for English questions, regulations come before the English sample policy when coverage ties."""
+    definitional = bool(DEFINITIONAL.search(query)) and not NOT_DEFINITIONAL.search(query)
+    asks_entity = bool(ASKS_FOR_ENTITY.search(query))
+
+    def key(item):
+        c = item[0]
+        is_def = c.article_title.lower().startswith(("giải thích từ ngữ", "definitions"))
+        lead = c.text.split("\n", 2)[1] if "\n" in c.text else c.text
+        # "(trừ tổ chức tài chính vi mô)" = "except microfinance": that clause is the general one, not niche
+        niche = bool(OUT_OF_SCOPE_ENTITY.search(re.sub(r"\(trừ[^)]*\)", "", lead)))
+        return (0 if (definitional and is_def) else 1,
+                1 if (niche and not asks_entity) else 0,
+                0 if not english else (1 if c.doc_id == "SAMPLE_POLICY" else 0) if item[2] is None else 0,
+                item[2] if item[2] is not None else 0)
+    return [h[:2] for h in sorted(hits, key=key)]
+
+
 class PolicyQA:
     """threshold: a float, or {"en": t_en, "vi": t_vi} (coverage behaves differently per query language)."""
 
@@ -99,15 +130,22 @@ class PolicyQA:
             pool = {c.id: (c, s) for c, s in self.index.search(query, 10) + self.index.search(vi_query, 10)}
             rr = {cid: max(coverage(vi_query, c, self.index), coverage(query, c, self.index))
                   for cid, (c, _) in pool.items()}
-            hits = sorted(pool.values(), key=lambda cs: (-rr[cs[0].id], -cs[1]))[: self.k]
+            ordered = sorted(pool.values(), key=lambda cs: (-round(rr[cs[0].id], 2), -cs[1]))
+            # coverage ties keep their order; regulations first among equal coverage
+            ordered = sorted(ordered, key=lambda cs: (-round(rr[cs[0].id], 2),
+                                                      1 if cs[0].doc_id == "SAMPLE_POLICY" and not re.search(
+                                                          r"\b(policy|band|override|hard stop|tightening|psi)\b",
+                                                          query, re.I) else 0))
+            hits = rerank([(c, s, i) for i, (c, s) in enumerate(ordered)], query, True)[: self.k]
         else:
-            hits = self.index.search(search_q, self.k)
+            hits = rerank([(c, s, i) for i, (c, s) in enumerate(self.index.search(search_q, 10))], query,
+                          False)[: self.k]
         clean = [(c, s) for c, s in hits if not looks_like_injection(c.text)]
         flags = ["skipped_suspicious_chunk"] if len(clean) < len(hits) else []
         if looks_like_injection(query):
             flags.append("query_contains_instructions")
-        if any(c.meta.get("status") == "amended" for c, _ in clean[:3]):
-            flags.append("source_amended_verify")   # shown whether or not we answer
+        if any(c.meta.get("status") == "superseded" for c, _ in clean[:3]):
+            flags.append("source_superseded")   # a retrieved clause was replaced by an amending circular
         ans = PolicyAnswer(query, True, retrieved=[(c.id, s) for c, s in hits], flags=flags)
         cov = 0.0
         if clean:  # English questions: the better of English-vs-text and Vietnamese-expansion-vs-text coverage
@@ -120,6 +158,18 @@ class PolicyQA:
             ans.answer = "Not enough support in the loaded documents to answer this question. (abstained)"
             return ans
         ans.abstained = False
+        # a superseded clause is replaced by the clause that amended it (the law in force)
+        by_id = {c.id: c for c in self.index.chunks}
+        swapped = []
+        for c, s in clean:
+            rep = c.meta.get("superseded_by")
+            if rep:
+                new = by_id.get(rep) or next((x for x in self.index.chunks if x.id.startswith(rep + ".")), None)
+                if new is not None:
+                    ans.flags.append(f"replaced:{c.id}->{new.id}")
+                    c = new
+            swapped.append((c, s))
+        clean = swapped
         for i, (c, _) in enumerate(clean[:n_cite], 1):
             quote = best_quote(c, search_q)
             ans.citations.append(Citation(f"C{i}", c.id, c.label, quote, c.meta.get("status", ""),

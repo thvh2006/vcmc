@@ -6,6 +6,7 @@ __pycache__/
 *.egg-info/
 .env
 data/raw/
-artifacts/
+artifacts/*
+!artifacts/production/
 reports/*.log
 .claude/

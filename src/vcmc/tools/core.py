@@ -102,6 +102,9 @@ def explain_case(case: dict, cfg: dict | None = None, bundle=None, k: int = 3) -
     X = feature_row(case)
     c, base = contributions(b.fin.model, X[FEATURES_US])
     c, base = calibrate_contributions(c, base, b.fin.calibrator.params)
+    shift = float(b.fin._shift(X)[0]) if hasattr(b.fin, "_shift") else 0.0
+    if shift:   # sector calibration is part of the final financial log-odds, so it is a driver too
+        c["sector_adjustment"] = shift
     codes = group_reason_codes(c.iloc[0], X[FEATURES_US].iloc[0], k=k)
     facts = []
     for r in codes:

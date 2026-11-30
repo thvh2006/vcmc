@@ -32,7 +32,7 @@ def render_memo(memo: Memo, ledger: FactLedger) -> str:
         out.append("## Sources")
         for cid in sorted(used):
             c = ledger.citations[cid]
-            note = f" — {c.status_note}" if c.doc_status in ("amended", "sample") else ""
+            note = f" — {c.status_note}" if c.doc_status in ("superseded", "sample", "amended_partially") else ""
             lang = " (original Vietnamese text)" if c.language == "vi" else ""
             quote = " ".join(c.quote.split())
             out.append(f"- [{c.label}] “{quote}”{lang}{note}")

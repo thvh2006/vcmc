@@ -54,4 +54,5 @@ def feature_row(case: dict) -> pd.DataFrame:
     out["n_prior_facilities"] = float(fac.get("n_prior_facilities", 0))
     for k in FACILITY_CAT:
         out[k] = fac.get(k, "unknown")
-    return out[FEATURES_US + NONFIN_NUM + NONFIN_CAT + FACILITY_NUM + FACILITY_CAT]
+    out["sic_division"] = case.get("sic_division")      # optional; enables the sector calibration shift
+    return out[FEATURES_US + NONFIN_NUM + NONFIN_CAT + FACILITY_NUM + FACILITY_CAT + ["sic_division"]]

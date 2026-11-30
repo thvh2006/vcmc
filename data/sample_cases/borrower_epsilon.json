@@ -2,6 +2,7 @@
   "case_id": "borrower_epsilon",
   "borrower_name": "Borrower Epsilon",
   "fiscal_year": 2015,
+  "sic_division": "D",
   "scenario_label": "filed for bankruptcy the next fiscal year (real outcome)",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

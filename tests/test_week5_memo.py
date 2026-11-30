@@ -62,11 +62,11 @@ def test_every_covered_operator_is_caught_by_its_check(built, op):
     assert caught > 0
 
 
-def test_known_gap_is_still_a_gap(built):
-    """wrong_citation is documented as undetected; if this starts failing, update the docs."""
+def test_wrong_citation_now_caught_by_v12(built):
+    """Former known gap: a valid citation attached to the wrong claim. V12 (topic relevance) closes it."""
     _, L, _ = built[0]
     bad = mutate(template_memo(L), L, "wrong_citation", seed=0)
-    assert bad is not None and verify(bad, L).passed
+    assert bad is not None and "V12" in verify(bad, L).checks_failed()
 
 
 def test_mock_good_never_false_rejected(built):

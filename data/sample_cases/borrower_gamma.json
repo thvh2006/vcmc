@@ -2,6 +2,7 @@
   "case_id": "borrower_gamma",
   "borrower_name": "Borrower Gamma",
   "fiscal_year": 2017,
+  "sic_division": "B",
   "scenario_label": "financially weak + large facility (strict rule)",
   "data_provenance": {
     "financials": "REAL (US listed company, anonymized; USD thousand)",

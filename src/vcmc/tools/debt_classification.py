@@ -3,8 +3,9 @@
 Scope: on-balance-sheet loans, quantitative method only. Not implemented: qualitative method (Art. 11), off-balance
 commitments (Art. 10 clause 4), downgrades for violations / inspection conclusions (Art. 10 c(iv)-(vi) etc.),
 upgrades (Art. 10 clause 2), and the "higher risk" triggers of Art. 10 clause 3.
-NOTE: TT 31/2024 was amended by TT 37/2025/TT-NHNN (effective 15/12/2025). The amendment text is not ingested;
-a human must check whether it changes any rule below.  REVIEW REQUIRED before any non-demo use.
+Checked 2026-11-30 against Circular 37/2025/TT-NHNN (the only amendment found): it amends Articles 5(5), 7(2), 11(4),
+14 and 17 and leaves Articles 8 and 10 unchanged, so the rules below are current as of that date. A legal reviewer
+should still sign off before any non-demo use.
 """
 from __future__ import annotations
 
@@ -76,4 +77,4 @@ def classify_debt_group(days_past_due: int = 0, assessed_fully_collectible: bool
     ]
     return ToolResult("classify_debt_group", facts, citations,
                       {"rule_hits": hits, "deciding_rule": rule, "cic_adjusted": cic_applied,
-                       "review_required": "TT 37/2025 amendment not ingested"})
+                       "checked_against": "Circular 37/2025 (Arts 8, 10 not amended)"})
