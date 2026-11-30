@@ -16,7 +16,11 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
+import importlib  # noqa: E402
+
 import ui  # noqa: E402
+
+ui = importlib.reload(ui)   # hosted Streamlit keeps imported modules across redeploys; always use the current ui.py
 
 from vcmc.agent.analyst import AnthropicAnalyst, RuleBasedAnalyst, ToolBox  # noqa: E402
 from vcmc.audit.log import AuditLog  # noqa: E402
