@@ -72,6 +72,14 @@ def build_ledger(case: dict, cfg: dict | None = None, bundle=None) -> tuple[Fact
             g = res.fact("debt_group").value
             pt = {1: "a", 2: "b", 3: "c", 4: "d", 5: "đ"}[g]
             L.cite_tool("c_debt", f"TT31_2024:D10.K1.{pt}", by_id, f"Nhóm {g} nợ quá hạn ngày", "debt group")
+            rule = res.details.get("deciding_clause", "")
+            if rule and ".D10.K1." not in rule.replace(":", "."):   # the group was decided by another clause
+                q = {"D10.K2": "phân loại lại vào nhóm nợ có rủi ro thấp hơn trả đầy đủ",
+                     "D10.K3": "phân loại vào nhóm nợ có rủi ro cao hơn",
+                     "D8.K3": "điều chỉnh nhóm nợ theo danh sách khách hàng do CIC cung cấp"}
+                key = next((k for k in q if k in rule), None)
+                if key:
+                    L.cite_tool("c_debt_rule", rule, by_id, q[key], "debt group")
             extra["debt"] = res.details
         else:
             g = int(L.facts["debt_group"].value)

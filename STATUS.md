@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **192 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **220 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -40,6 +40,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
 | **Market value units normalised** (feature set v4) and model retrained | ✅ adopted (OOT AUC 0.872 → 0.886; LR 0.789 → 0.865) | [v4_market_value.md](docs/v4_market_value.md) |
 | Demo borrowers re-picked: prior-year statement must also be clean | ✅ | `eval/make_sample_cases.py` |
+| **Debt classification v2.0**: recovery cases, the Art. 10(2) track record to move down, the Art. 10(3) triggers to move up, off-balance items, customer level, qualitative method | ✅ clause-cited, 28 new tests; memo cites the deciding clause | [legal_review_checklist.md](docs/legal_review_checklist.md) |
 | **Hybrid retrieval** (local multilingual embeddings, v7) | ✅ run, **not adopted** (worse at every weight; small model weak on English→Vietnamese legal text) | [v7_hybrid_retrieval.md](docs/v7_hybrid_retrieval.md) |
 | **Audit log export + verification**; CI on Python 3.9 and 3.11 | ✅ | Audit page, `GET /audit/export.jsonl` |
 | **Macro features + stress tests** (v6) | ✅ macro features **not adopted** (no gain in a rolling backtest through 2008); stress tests and an overlay rule added | [v6_macro_and_stress.md](docs/v6_macro_and_stress.md) |
@@ -87,7 +88,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
    .venv/bin/python -m eval.agent_eval --llm
    ```
    Then add the results to `docs/validation_report.md`.
-2. **Legal reviewer sign-off** on `src/vcmc/tools/debt_classification.py` and `provisioning.py`.
+2. **Legal reviewer sign-off**: work through [docs/legal_review_checklist.md](docs/legal_review_checklist.md) (one row per rule, with the two interpretations flagged).
 3. Optional: embedding retrieval; clean-source retrain.
 
 ## How to run

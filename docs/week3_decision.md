@@ -63,25 +63,19 @@ The PD interval comes from 30 bootstrap refits. Their spread is applied around t
 | `compute_ratios` | key ratios as facts | feature catalog |
 | `score_case` | PD_fin (real) + interval, PD_nonfin / PD_facility (SYNTHETIC) + interval, PD\*, bands, rule hits, controlled risk label | config + models |
 | `explain_case` | top-3 concept-group drivers (direction, leading ratio, contribution) | TreeSHAP × Platt slope |
-| `classify_debt_group` | group 1–5, name, bad-debt flag, **clause-level citations** | **TT 31/2024 Art. 10 cl. 1, Art. 8 cl. 3** |
+| `classify_debt_group` | group 1–5, name, bad-debt flag, **clause-level citations** | **TT 31/2024 Arts 8(3), 9(1), 10(1)–(4), 11** |
 | `estimate_provision` | specific and general provision, collateral deduction | **Decree 86/2024 Art. 4 cl. 1–2, Art. 6 cl. 2, Art. 7 cl. 1** |
 | `what_if` | before / after for changed inputs (read-only) | `score_case` |
 
 Every tool is a pure function: the same input gives identical facts (tested on all sample cases), and no tool writes state. Facts carry `id, value, unit, source_tool, tool_version (with config hash), synthetic flag`.
 
-**Debt classification: review required.** It implements the quantitative method of TT 31/2024 Art. 10 cl. 1 for loans:
-- days past due: < 10 days and assessed collectible → group 1; up to 90 → 2; 91–180 → 3; 181–360 → 4; > 360 → 5;
-- first term adjustment / first extension / rescheduling counts and post-rescheduling arrears;
-- interest waived for inability to pay;
-- the CIC upward adjustment.
+**Debt classification: review required.** Version 2.0 (2026-11-30) implements Circular 31/2024 as amended by Circular 37/2025, which leaves these articles unchanged:
+- **Art. 10(1):** days past due, rescheduling, interest relief, recovery cases (Law on Credit Institutions violations, inspection conclusions, early recall), borrowers under special control, State Bank-required groups;
+- **Art. 10(2):** a loan keeps its previous group until the repayment track record is met (3 months medium/long-term, 1 month short-term, documented, assessed);
+- **Art. 10(3):** higher-risk triggers (one group per trigger: an interpretation);
+- **Art. 10(4)** off-balance items, **Art. 9(1)** customer-level group, **Art. 8(3)** CIC adjustment, and the **Art. 11** qualitative method with its transition rules.
 
-Not implemented:
-- qualitative method (Art. 11);
-- off-balance-sheet items;
-- clause 2 upgrades and clause 3 downgrades;
-- violation-based recall rules.
-
-**TT 37/2025 (effective 15/12/2025) amends TT 31/2024 and was not ingested** (the official files could not be downloaded by script). A human must check it before relying on these rules.
+Not implemented: the Covid-19 cure (Art. 10(2)(c)) and the product-specific rules of Art. 9(2)–(16). The memo cites the clause that decided the group. Each rule is listed for a reviewer in [legal_review_checklist.md](legal_review_checklist.md).
 
 **Provisioning simplification:** the collateral deduction uses the **maximum** rates of Decree 86 Art. 6 cl. 2; banks may use lower internal rates.
 

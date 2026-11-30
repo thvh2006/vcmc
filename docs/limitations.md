@@ -23,7 +23,12 @@
 
 ## Regulation and policy
 13. **Circular 37/2025 (amending Circular 31/2024) is ingested** from the Official Gazette. It changes only procedural articles (5(5), 7(2), 11(4), 14, 17) and leaves Articles 8 and 10 unchanged. Superseded clauses are replaced by their amendment in answers. **Effective date:** the text says 1 Nov 2025; the vbpl.vn listing says 15 Dec 2025; we follow the text. **A legal reviewer should still sign off** before any client demo, and later amendments are not tracked automatically.
-14. Debt classification covers only the quantitative method for loans (Art. 10 cl. 1, plus the CIC adjustment). It does not cover the qualitative method, off-balance-sheet items, or the upgrade, downgrade and violation rules.
+14. Debt classification (v2.0) covers:
+    - Art. 10(1) in full: days past due, rescheduling, interest relief, recovery cases, special control, State Bank-required groups;
+    - the Art. 10(2) track record needed to move to a lower group, and the Art. 10(3) triggers for a higher one;
+    - off-balance commitments (Art. 10(4)), customer-level grouping (Art. 9(1)), CIC adjustment (Art. 8(3)), and the qualitative method with its transition rules (Art. 11).
+
+    Two points are **interpretations**: Art. 10(3) raises one group per trigger, and "group 2 or higher" uses the minimum. Not covered: the Covid-19 cure (10(2)(c)) and the product-specific rules of Art. 9(2)–(16). **Not legally reviewed**; see [legal_review_checklist.md](legal_review_checklist.md).
 15. Provisioning uses the **maximum** collateral deduction rates (Decree 86 Art. 6). Banks may use lower ones.
 16. The "credit policy" is a **SAMPLE written by this project**, not any bank's policy.
 

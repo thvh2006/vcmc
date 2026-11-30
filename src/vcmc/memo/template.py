@@ -48,7 +48,8 @@ def template_memo(L: FactLedger) -> Memo:
     d.append(_s("d5", "qualitative", "Overall risk label: {{F:risk_level}}."))
     pc = sec["policy_checks"]
     if "c_debt" in C:
-        pc.append(_s("c1", "regulatory", "Under {{C:c_debt}}, the existing exposure is classified as "
+        rule = " and {{C:c_debt_rule}}" if "c_debt_rule" in C else ""
+        pc.append(_s("c1", "regulatory", f"Under {{{{C:c_debt}}}}{rule}, the existing exposure is classified as "
                                          "{{F:debt_group_name}}."))
     if "c_prov" in C:
         coll = " {{C:c_collateral}}" if "c_collateral" in C else ""
