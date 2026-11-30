@@ -1,11 +1,12 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check eval app api all
+.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress eval app api all
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 data:                    ## download public data, verify SHA-256
 	$(PY) -m vcmc.data.polish
 	$(PY) -m vcmc.data.us
+	$(PY) -m vcmc.data.macro
 lint:
 	$(PY) -m ruff check src tests eval app
 baselines:               ## week 1: Polish baselines (not out-of-time)
@@ -30,11 +31,15 @@ sector:
 	$(PY) -m eval.sector_eval
 agent:
 	$(PY) -m eval.agent_eval
+macro:                   ## v6: macro features rolling backtest (decision experiment)
+	$(PY) -m eval.macro_backtest
+stress:                  ## v6: stress test on the latest portfolio
+	$(PY) -m eval.stress_test
 clean_check:             ## measurement: AUC on rows without accounting errors
 	$(PY) -m eval.clean_subset_eval
 tuning:                  ## v5: interval calibration + band re-tuning (SYNTHETIC)
 	$(PY) -m eval.decision_tuning
-eval: baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check
+eval: baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress
 test:
 	$(PY) -m pytest
 app:

@@ -73,6 +73,7 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
   - The repair cut accounting-identity violations from 40.5% to 1.4%, and it helped logistic regression (+0.04 out-of-time AUC).
   - But it lowered the chosen model's val AUC by 0.030, against a pre-set tolerance of 0.005, and pushed `log_market_value` PSI to 0.265.
   - Not adopted. See [v3_repair_experiment.md](v3_repair_experiment.md).
+- **Macro features and stress tests (v6, [v6_macro_and_stress.md](v6_macro_and_stress.md)):** a rolling backtest on 2004–2014 (test years untouched) found no gain from market or oil features (best: −0.1% log-loss, 1% required), so none was adopted. The backtest shows recalibration lags the cycle by about two years. Stress test on fiscal 2018: mean PD ×1.3 (mild), ×2.1 (severe); Mining PD 1.9% → 4.3% under a commodity crash.
 - **Clean-row check (measurement only, [clean_subset_check.md](clean_subset_check.md)):** on test rows without accounting-identity violations, production AUC is 0.876 [0.817, 0.927] vs 0.886 overall. A model trained only on clean rows scores 0.885 on the same rows (difference −0.010 [−0.051, +0.029]). No measurable optimism from gross errors. The pre-registered stricter definition left only 6 clean test bankruptcies and was inconclusive.
 - **Market-value normalisation (feature set v4), adopted:**
   - About 77% of rows held market value in millions; each row is rescaled against the same statement's size items (no labels, no other years).

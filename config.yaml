@@ -44,6 +44,14 @@ models:
     l2_regularization: 1.0
     min_samples_leaf: 40
 
+macro:   # v6 (docs/v6_macro_and_stress.md); FRED refuses scripted downloads, so oil comes from the EIA mirror below
+  oil:
+    url: https://raw.githubusercontent.com/datasets/oil-prices/main/data/wti-monthly.csv
+    file: macro/wti-monthly.csv
+    sha256: 439f4f5c5fc9723fb81be4f467e15ecff0bbb06f35163fe2e31df81409659f48
+  sector_min_firms: 30
+  use_in_production: []   # filled only if the v6 backtest adopts a variant
+
 us:
   url: https://raw.githubusercontent.com/sowide/bankruptcy_dataset/main/american_bankruptcy_dataset.csv
   file: us/american_bankruptcy_dataset.csv
