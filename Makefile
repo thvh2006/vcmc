@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning eval app api all
+.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check eval app api all
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 data:                    ## download public data, verify SHA-256
@@ -30,9 +30,11 @@ sector:
 	$(PY) -m eval.sector_eval
 agent:
 	$(PY) -m eval.agent_eval
+clean_check:             ## measurement: AUC on rows without accounting errors
+	$(PY) -m eval.clean_subset_eval
 tuning:                  ## v5: interval calibration + band re-tuning (SYNTHETIC)
 	$(PY) -m eval.decision_tuning
-eval: baselines oot explain sim models samples rag memo monitor sector agent tuning
+eval: baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check
 test:
 	$(PY) -m pytest
 app:

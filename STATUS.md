@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **179 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **182 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -40,11 +40,12 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
 | **Market value units normalised** (feature set v4) and model retrained | ✅ adopted (OOT AUC 0.872 → 0.886; LR 0.789 → 0.865) | [v4_market_value.md](docs/v4_market_value.md) |
 | Demo borrowers re-picked: prior-year statement must also be clean | ✅ | `eval/make_sample_cases.py` |
+| **Clean-row check** (is the AUC inflated by data errors?) | ✅ no measurable inflation (0.886 all rows vs 0.876 clean; clean-trained model 0.885) | [clean_subset_check.md](docs/clean_subset_check.md) |
 | **PD interval calibration + band re-tuning** (v5, SYNTHETIC) | ✅ run, **not adopted**: interval needs 2.5× widening; no thresholds meet the workload and safety limits together | [v5_interval_and_bands.md](docs/v5_interval_and_bands.md) |
 
 ### Findings worth knowing (all documented)
 - **US dataset label bug:** the source label is company-level, not one-year-ahead. A correct one-year label was derived.
-- **Data errors:** 40% of US rows have thousands-separator errors. Repair works, but the tree model scores *lower* on clean data, so the reported AUC may be somewhat optimistic.
+- **Data errors:** 40% of US rows have thousands-separator errors. Repair lowers the tree model's validation AUC, but a clean-row check found no measurable inflation of the test AUC (0.876 on clean rows vs 0.886 overall).
 - **Market value units:** about 77% of rows held market value in millions. Normalised since v4; it lifted every model, logistic regression most.
 - **Polish data:** the plan named the wrong file for the 1-year horizon (`5year.arff`, not `1year.arff`), and the dataset cannot support out-of-time testing.
 - **Stacking leakage** shows up in calibration (slope 0.77), not in AUC.

@@ -1,0 +1,173 @@
+{
+  "protocol": "docs/clean_subset_check.md",
+  "model_id": "tier1_fin_us_gbm_monotone_platt_v4_sector",
+  "preregistered": {
+    "definition": "preregistered",
+    "shares": {
+      "train": {
+        "suspect": 0.9292112932930428,
+        "clean": 0.04716863053623473,
+        "clean_bads": 18
+      },
+      "val": {
+        "suspect": 0.9036570228205862,
+        "clean": 0.07237658741525828,
+        "clean_bads": 0
+      },
+      "test": {
+        "suspect": 0.8884546490799544,
+        "clean": 0.08483960267057483,
+        "clean_bads": 6
+      }
+    },
+    "A_production_on_test": {
+      "all": {
+        "n": 12282,
+        "n_bad": 119,
+        "bad_rate": 0.009688975736850675,
+        "auc": 0.8860478500369975,
+        "auc_ci": [
+          0.8549179319841066,
+          0.9157853892194056
+        ]
+      },
+      "clean": {
+        "n": 1042,
+        "n_bad": 6,
+        "bad_rate": 0.005758157389635317,
+        "auc": 0.9821428571428572,
+        "auc_ci": [
+          0.9647643178893178,
+          0.9946911196911197
+        ]
+      },
+      "suspect": {
+        "n": 10912,
+        "n_bad": 107,
+        "bad_rate": 0.009805718475073314,
+        "auc": 0.8848508175948311,
+        "auc_ci": [
+          0.8504873782041025,
+          0.915479053051763
+        ]
+      }
+    },
+    "B_corruption_as_signal": {
+      "train": {
+        "bad_rate_suspect": 0.0071582512315270935,
+        "bad_rate_not_suspect": 0.007830260166708765,
+        "auc_of_suspect_flag": 0.49691055288634717
+      },
+      "test": {
+        "bad_rate_suspect": 0.009805718475073314,
+        "bad_rate_not_suspect": 0.008759124087591242,
+        "auc_of_suspect_flag": 0.5054048750964663
+      }
+    },
+    "C_clean_world": {
+      "skipped": "fewer than 20 clean bankruptcies in val or test"
+    }
+  },
+  "violation_only_deviation": {
+    "definition": "violation_only",
+    "shares": {
+      "train": {
+        "suspect": 0.4130026641872441,
+        "clean": 0.4000035760902605,
+        "clean_bads": 143
+      },
+      "val": {
+        "suspect": 0.3977847799102454,
+        "clean": 0.4123937744676788,
+        "clean_bads": 29
+      },
+      "test": {
+        "suspect": 0.3760788145253216,
+        "clean": 0.4264777723497802,
+        "clean_bads": 39
+      }
+    },
+    "A_production_on_test": {
+      "all": {
+        "n": 12282,
+        "n_bad": 119,
+        "bad_rate": 0.009688975736850675,
+        "auc": 0.8860478500369975,
+        "auc_ci": [
+          0.8549179319841066,
+          0.9157853892194056
+        ]
+      },
+      "clean": {
+        "n": 5238,
+        "n_bad": 39,
+        "bad_rate": 0.0074455899198167235,
+        "auc": 0.875651629258092,
+        "auc_ci": [
+          0.8170273129447971,
+          0.9272106075625983
+        ]
+      },
+      "suspect": {
+        "n": 4619,
+        "n_bad": 54,
+        "bad_rate": 0.011690842173630657,
+        "auc": 0.8921909861668899,
+        "auc_ci": [
+          0.8395600584154801,
+          0.9335259218692954
+        ]
+      }
+    },
+    "B_corruption_as_signal": {
+      "train": {
+        "bad_rate_suspect": 0.007576413542298034,
+        "bad_rate_not_suspect": 0.006945079045965457,
+        "auc_of_suspect_flag": 0.5106973391159131
+      },
+      "test": {
+        "bad_rate_suspect": 0.011690842173630657,
+        "bad_rate_not_suspect": 0.008482317630170952,
+        "auc_of_suspect_flag": 0.5392314617205922
+      }
+    },
+    "C_clean_world": {
+      "train_rows": 22371,
+      "train_bads": 143,
+      "val_auc_clean_model": 0.9020657503416124,
+      "test_clean_rows": {
+        "clean_model": {
+          "n": 5238,
+          "n_bad": 39,
+          "bad_rate": 0.0074455899198167235,
+          "auc": 0.8852688633415696,
+          "auc_ci": [
+            0.8329998125872332,
+            0.9327062403519413
+          ]
+        },
+        "production": {
+          "n": 5238,
+          "n_bad": 39,
+          "bad_rate": 0.0074455899198167235,
+          "auc": 0.875651629258092,
+          "auc_ci": [
+            0.8170273129447971,
+            0.9272106075625983
+          ]
+        },
+        "production_minus_clean_model": {
+          "diff": -0.009617234083477588,
+          "ci": [
+            -0.05089810170594941,
+            0.028618052781353404
+          ]
+        }
+      },
+      "clean_model_calibration": {
+        "mean_pd": 0.0073159257506336586,
+        "observed": 0.0074455899198167235
+      }
+    }
+  }
+}
