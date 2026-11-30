@@ -1,0 +1,365 @@
+version: feature_set_us_v2
+dataset: us_bankruptcy_lombardo2022
+dropped:
+  years_of_history: 'label-construction artifact: positives are the last row of each failed series'
+  has_prev_fy: same artifact
+  net_sales: identical to revenue in every row
+  _ever_failed_hindsight: company-level hindsight label in the raw CSV; never a feature
+not_available:
+  interest_expense / cost of capital: no interest item in the 18 raw variables
+  cfo_to_avg_assets: no cash-flow statement items
+features:
+- name: log_total_assets
+  tier: financial
+  definition: log(total_assets)
+  concept_group: size
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: log_revenue
+  tier: financial
+  definition: log(revenue)
+  concept_group: size
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+  note: sign constrained in v2, see changelog
+- name: log_market_value
+  tier: financial
+  definition: log(market_value)
+  concept_group: size
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: liab_to_assets
+  tier: financial
+  definition: total_liabilities / total_assets
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: lt_debt_to_assets
+  tier: financial
+  definition: lt_debt / total_assets
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: cur_liab_to_liab
+  tier: financial
+  definition: current_liabilities / total_liabilities
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: mv_equity_to_liab
+  tier: financial
+  definition: market_value / total_liabilities (Altman X4)
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: re_to_assets
+  tier: financial
+  definition: retained_earnings / total_assets (Altman X2)
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: neg_book_equity
+  tier: financial
+  definition: 1 if total_assets - total_liabilities <= 0
+  concept_group: structure
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: current_ratio
+  tier: financial
+  definition: current_assets / current_liabilities
+  concept_group: liquidity
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: quick_ratio
+  tier: financial
+  definition: (current_assets - inventory) / current_liabilities
+  concept_group: liquidity
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: wc_to_assets
+  tier: financial
+  definition: (current_assets - current_liabilities) / total_assets (Altman X1)
+  concept_group: liquidity
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: roa
+  tier: financial
+  definition: net_income / total_assets
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: ebit_to_assets
+  tier: financial
+  definition: ebit / total_assets (Altman X3)
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: ebitda_to_liab
+  tier: financial
+  definition: ebitda / total_liabilities
+  concept_group: coverage
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: roe
+  tier: financial
+  definition: net_income / book equity; NaN when book equity <= 0
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: gross_margin
+  tier: financial
+  definition: gross_profit / revenue
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: ebitda_margin
+  tier: financial
+  definition: ebitda / revenue
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: net_margin
+  tier: financial
+  definition: net_income / revenue
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: opex_to_revenue
+  tier: financial
+  definition: operating_expenses / revenue
+  concept_group: profitability
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: asset_turnover
+  tier: financial
+  definition: revenue / total_assets (Altman X5)
+  concept_group: efficiency
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: inventory_to_revenue
+  tier: financial
+  definition: inventory / revenue
+  concept_group: efficiency
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: receivables_to_revenue
+  tier: financial
+  definition: receivables / revenue
+  concept_group: efficiency
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: dep_amort_to_assets
+  tier: financial
+  definition: dep_amort / total_assets
+  concept_group: efficiency
+  point_in_time: same fiscal year or earlier, same company
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: revenue_growth
+  tier: financial
+  definition: revenue / revenue(fy-1) - 1; NaN if fy-1 row missing
+  concept_group: growth
+  point_in_time: same fiscal year or earlier, same company; lag only if exactly fy-1
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: assets_growth
+  tier: financial
+  definition: total_assets / total_assets(fy-1) - 1
+  concept_group: growth
+  point_in_time: same fiscal year or earlier, same company; lag only if exactly fy-1
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: mv_growth
+  tier: financial
+  definition: market_value / market_value(fy-1) - 1
+  concept_group: growth
+  point_in_time: same fiscal year or earlier, same company; lag only if exactly fy-1
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: d_roa
+  tier: financial
+  definition: roa - roa(fy-1)
+  concept_group: growth
+  point_in_time: same fiscal year or earlier, same company; lag only if exactly fy-1
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: d_liab_to_assets
+  tier: financial
+  definition: liab_to_assets - liab_to_assets(fy-1)
+  concept_group: growth
+  point_in_time: same fiscal year or earlier, same company; lag only if exactly fy-1
+  missing_policy: keep NaN; is-missing flag + median impute for LR
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: true
+  leakage_risk: low
+  availability: derived
+  status: kept
+  note: sign constrained in v2, see changelog
+changelog:
+- 'v2 (2026-11-29): monotone constraint added to log_revenue (-1) and d_liab_to_assets (+1). Unconstrained GBM learned the
+  opposite sign (Spearman of value vs SHAP +0.54 / -0.41), most likely a collinearity sign flip with log_total_assets / log_market_value
+  and liab_to_assets. Cost on val AUC: 0.9004 -> 0.8997 (3 seeds, sd 0.006), i.e. within noise. Decision made on val only.'

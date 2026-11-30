@@ -1,0 +1,88 @@
+{
+  "case_id": "borrower_zeta",
+  "borrower_name": "Borrower Zeta",
+  "fiscal_year": 2015,
+  "scenario_label": "existing loan 120 days past due (debt group 3)",
+  "data_provenance": {
+    "financials": "REAL (US listed company, anonymized; USD thousand)",
+    "nonfinancial": "SYNTHETIC",
+    "facility": "SYNTHETIC",
+    "debt_status": "SYNTHETIC"
+  },
+  "financials": {
+    "current": {
+      "current_assets": 3283.0,
+      "total_assets": 9926.0,
+      "cogs": 1139.0,
+      "lt_debt": 0.0,
+      "dep_amort": 1461.0,
+      "ebit": -1.4,
+      "ebitda": 61.0,
+      "gross_profit": 0.6809999999999999,
+      "inventory": 0.0,
+      "current_liabilities": 0.3989999999999999,
+      "net_income": 1419.0,
+      "retained_earnings": -45154.0,
+      "receivables": 201.0,
+      "revenue": 1.82,
+      "market_value": 24.91,
+      "total_liabilities": 399.0,
+      "operating_expenses": 1759.0
+    },
+    "prior": {
+      "current_assets": 7.468999999999999,
+      "total_assets": 13.93,
+      "cogs": 1.21,
+      "lt_debt": 0.0,
+      "dep_amort": 1217.0,
+      "ebit": -386.0,
+      "ebitda": 831.0,
+      "gross_profit": 1.6969999999999998,
+      "inventory": 0.0,
+      "current_liabilities": 0.4379999999999999,
+      "net_income": 6.57,
+      "retained_earnings": -41331.0,
+      "receivables": 374.0,
+      "revenue": 2907.0,
+      "market_value": 30.74,
+      "total_liabilities": 438.0,
+      "operating_expenses": 2076.0
+    }
+  },
+  "nonfinancial": {
+    "firm_age_years": 18,
+    "employee_count_log": 5.2,
+    "tax_enforcement_36m": 0,
+    "tax_arrears_36m": 0,
+    "tax_events_12m": 0,
+    "related_party_bad_count": 0,
+    "business_outlook_score": 4,
+    "repayment_source_score": 4,
+    "industry_cycle_flag": 0,
+    "legal_form": "jsc",
+    "industry_l1": "manufacturing",
+    "audit_opinion": "unqualified"
+  },
+  "facility": {
+    "amount": 5000,
+    "existing_debt_at_bank": 12000,
+    "product_group": "working_capital",
+    "purpose": "working_capital",
+    "collateral_type": "real_estate",
+    "revolving_flag": 1,
+    "n_prior_facilities": 1
+  },
+  "debt_status": {
+    "days_past_due": 120
+  },
+  "collateral": [
+    {
+      "type": "deposit_vnd_same_bank",
+      "value": 2000
+    },
+    {
+      "type": "real_estate",
+      "value": 6000
+    }
+  ]
+}

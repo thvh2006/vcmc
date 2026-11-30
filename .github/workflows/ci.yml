@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: make PY=python lint
+      - name: Download data (CC BY 4.0, verified by checksum)
+        run: make PY=python data
+      - name: Build artifacts the tests need
+        run: make PY=python models samples rag
+      - run: make PY=python test

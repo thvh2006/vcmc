@@ -1,0 +1,44 @@
+# Policy corpus metadata. The two regulations are official Vietnamese legal texts and are kept in the original
+# Vietnamese (a translation would not be the law). Vietnamese legal normative documents are not subject to copyright
+# (Law on Intellectual Property, Art. 15). A human must verify current validity before any client demo.
+documents:
+  - id: TT31_2024
+    file: tt31_2024.txt
+    title: "Circular 31/2024/TT-NHNN on the classification of assets of commercial banks, non-bank credit institutions and foreign bank branches"
+    short: "Circular 31/2024"
+    language: vi
+    issuer: State Bank of Vietnam
+    issued: 2024-06-30
+    effective: 2024-07-01
+    status: amended
+    status_note: "Amended by Circular 37/2025/TT-NHNN (31 Oct 2025, effective 15 Dec 2025). The amendment is NOT in the corpus; check the current text before relying on this provision."
+    source_url: https://congbao.chinhphu.vn/noi-dung-van-ban-so-31-2024-tt-nhnn-42259
+    source_file_sha256: 8b4ecfbbf1dea8ad6d481c20a457d41e140c81d75e8c5ad049ed693fae9be232
+    kind: regulation
+  - id: ND86_2024
+    file: nd86_2024.txt
+    title: "Decree 86/2024/ND-CP on risk provisioning rates and methods and the use of provisions by credit institutions and foreign bank branches"
+    short: "Decree 86/2024"
+    language: vi
+    issuer: Government of Vietnam
+    issued: 2024-07-11
+    effective: 2024-07-11
+    status: in_force_as_of_ingest
+    status_note: "Listed as in force by VCCI at ingest; a draft amendment was circulated by VNBA in Aug 2026. Check before use."
+    source_url: https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-86-2024-nd-cp-42322.htm
+    source_file_sha256: 5d642bef9ee23999c9645756837363ffda6e0c84192e8eb04e2c17861fa1e608
+    kind: regulation
+  - id: SAMPLE_POLICY
+    file: sample_credit_policy.txt
+    title: "Sample credit policy (SAMPLE) – corporate customers"
+    short: "Sample policy"
+    language: en
+    issuer: "This project (illustration only)"
+    issued: 2026-11-29
+    effective: 2026-11-29
+    status: sample
+    status_note: "SAMPLE written by this project; not the policy of any bank."
+    source_url: null
+    source_file_sha256: null
+    kind: sample_policy
+ingested_at: 2026-11-29

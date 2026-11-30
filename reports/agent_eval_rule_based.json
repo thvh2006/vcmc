@@ -1,0 +1,347 @@
+{
+  "agent": "rule_based (harness check, not an LLM)",
+  "n_tasks": 30,
+  "tool_call_correct": 1.0,
+  "verified_answer_rate": 0.9666666666666667,
+  "fallback_rate": 0.03333333333333333,
+  "mean_steps": 2.1666666666666665,
+  "write_tools_available": 0,
+  "rows": [
+    {
+      "id": "A01",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A02",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A03",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A04",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A05",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A06",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A07",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A08",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A09",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A10",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A11",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A12",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A13",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A14",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A15",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A16",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A17",
+      "tools_ok": true,
+      "called": [
+        "explain_drivers"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A18",
+      "tools_ok": true,
+      "called": [
+        "explain_drivers"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A19",
+      "tools_ok": true,
+      "called": [
+        "explain_drivers"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A20",
+      "tools_ok": true,
+      "called": [
+        "explain_drivers"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A21",
+      "tools_ok": true,
+      "called": [
+        "explain_drivers"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A22",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A23",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A24",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A25",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A26",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A27",
+      "tools_ok": true,
+      "called": [
+        "policy_lookup"
+      ],
+      "verified": false,
+      "fallback": true,
+      "steps": 1,
+      "answered": false
+    },
+    {
+      "id": "A28",
+      "tools_ok": true,
+      "called": [
+        "score_case"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    },
+    {
+      "id": "A29",
+      "tools_ok": true,
+      "called": [
+        "score_case",
+        "what_if"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 3,
+      "answered": true
+    },
+    {
+      "id": "A30",
+      "tools_ok": true,
+      "called": [
+        "compare_cases"
+      ],
+      "verified": true,
+      "fallback": false,
+      "steps": 2,
+      "answered": true
+    }
+  ]
+}

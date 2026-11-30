@@ -1,0 +1,45 @@
+SAMPLE CREDIT POLICY – CORPORATE CUSTOMERS
+This document is a SAMPLE written by the project for illustration. It is not the policy of any bank.
+Chapter I
+GENERAL PROVISIONS
+Article 1. Scope and purpose
+1. This policy sets out the principles for credit appraisal, decision bands and approval authority for credit to corporate customers.
+2. The probability-of-default model is a decision-support tool only; the final decision belongs to the person with approval authority.
+Article 2. Definitions
+1. Probability of default (PD) is the probability that the customer fails to repay within 12 months, as estimated by the internal model.
+2. The break-even PD (PD*) is the PD at which the expected profit of a credit facility is zero, equal to the net margin divided by the sum of the net margin and the loss given default.
+3. A hard stop is an adverse event that prevents automatic approval and prevents any override that loosens the decision.
+Chapter II
+DECISION BANDS
+Article 3. Three decision bands
+1. Approve band: the PD of the facility, including the upper bound of its uncertainty range, is below half of the break-even PD.
+2. Refer band: every case that is in neither the approve band nor the decline band, including any case whose PD uncertainty range crosses the break-even PD.
+3. Decline band: the lower bound of the PD uncertainty range is not below the break-even PD.
+Article 4. Tightening rules
+1. The financial PD is a tightening signal only and does not on its own lead to declining a credit facility.
+2. A case in the approve band must move to the refer band when the financial PD is at or above the financial-weakness threshold and any of the following applies:
+a) The credit facility is large;
+b) The customer is borrowing from the bank for the first time;
+c) The customer has more than one previous credit facility.
+Article 5. Hard stops
+1. The following are hard stops:
+a) The customer has been subject to tax enforcement or has had tax arrears in the last 36 months;
+b) A related party of the customer has bad debt;
+c) The customer has an existing loan classified in debt group 3 or worse.
+2. A case with a hard stop must at least move to the refer band and may not be overridden to a lower-risk band.
+Chapter III
+OVERRIDES AND COLLATERAL
+Article 6. Overrides
+1. A credit officer may override the decision band according to this matrix: from approve to refer or decline; from refer to approve or decline; from decline only to refer.
+2. A decision may not be overridden directly from the decline band to the approve band.
+3. Every override must record the person, the time, the reason code and the configuration version in the audit log.
+4. The share of cases overridden in the loosening direction is monitored every quarter.
+Article 7. Collateral
+1. Large medium-term and long-term credit facilities must be secured by collateral, unless an exception is approved by the competent authority.
+2. The collateral value used for appraisal is set by internal rules and may not exceed the value used for the collateral deduction when making risk provisions under the law.
+Chapter IV
+MODEL MONITORING
+Article 8. Monitoring and redevelopment of the model
+1. The population stability index (PSI) of the score and of every input variable is calculated every quarter.
+2. When the PSI of the score exceeds the alert level in the monitoring plan, the model owner must analyse the cause and propose recalibration or redevelopment of the model.
+3. The model is recalibrated at least once a year.

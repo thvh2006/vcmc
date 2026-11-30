@@ -1,0 +1,84 @@
+{
+  "case_id": "borrower_epsilon",
+  "borrower_name": "Borrower Epsilon",
+  "fiscal_year": 2015,
+  "scenario_label": "filed for bankruptcy the next fiscal year (real outcome)",
+  "data_provenance": {
+    "financials": "REAL (US listed company, anonymized; USD thousand)",
+    "nonfinancial": "SYNTHETIC",
+    "facility": "SYNTHETIC",
+    "debt_status": "SYNTHETIC"
+  },
+  "financials": {
+    "current": {
+      "current_assets": 97458.0,
+      "total_assets": 112847.0,
+      "cogs": 19314.0,
+      "lt_debt": 117464.0,
+      "dep_amort": 9267.0,
+      "ebit": -92198.0,
+      "ebitda": -82931.0,
+      "gross_profit": 31553.0,
+      "inventory": 12001.0,
+      "current_liabilities": 43721.0,
+      "net_income": -99067.0,
+      "retained_earnings": -560136.0,
+      "receivables": 5308.0,
+      "revenue": 50867.0,
+      "market_value": 87.7905,
+      "total_liabilities": 167699.0,
+      "operating_expenses": 133798.0
+    },
+    "prior": {
+      "current_assets": 187566.0,
+      "total_assets": 208235.0,
+      "cogs": 28249.0,
+      "lt_debt": 120.0,
+      "dep_amort": 11061.0,
+      "ebit": -94942.0,
+      "ebitda": -83881.0,
+      "gross_profit": 50.726000000000006,
+      "inventory": 10322.0,
+      "current_liabilities": 54724.0,
+      "net_income": -108903.0,
+      "retained_earnings": -461277.0,
+      "receivables": 15.08,
+      "revenue": 78975.0,
+      "market_value": 360.4685,
+      "total_liabilities": 186829.0,
+      "operating_expenses": 162856.0
+    }
+  },
+  "nonfinancial": {
+    "firm_age_years": 18,
+    "employee_count_log": 5.2,
+    "tax_enforcement_36m": 0,
+    "tax_arrears_36m": 0,
+    "tax_events_12m": 0,
+    "related_party_bad_count": 0,
+    "business_outlook_score": 2,
+    "repayment_source_score": 2,
+    "industry_cycle_flag": 0,
+    "legal_form": "jsc",
+    "industry_l1": "manufacturing",
+    "audit_opinion": "unqualified"
+  },
+  "facility": {
+    "amount": 5000,
+    "existing_debt_at_bank": 12000,
+    "product_group": "working_capital",
+    "purpose": "working_capital",
+    "collateral_type": "real_estate",
+    "revolving_flag": 1,
+    "n_prior_facilities": 1
+  },
+  "debt_status": {
+    "days_past_due": 0
+  },
+  "collateral": [
+    {
+      "type": "real_estate",
+      "value": 8000
+    }
+  ]
+}

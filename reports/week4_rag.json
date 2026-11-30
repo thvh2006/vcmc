@@ -1,0 +1,433 @@
+{
+  "gold_sha256": "a1ac01a674eb6692edfaa8041c7ff2622d28606e7c1e694595b1b2e4ae53949c",
+  "n_chunks": 258,
+  "gold_note": "v2 = English translation of the frozen v1 Vietnamese set (same ids, gold chunks, splits); threshold re-tuned on the English dev split only",
+  "vietnamese_regulation_questions": {
+    "gold_vi_sha256": "b587fb9be952b5a1a1e90f9c07534c030d66d2dde06a085134661af2b915e983",
+    "n": 38,
+    "threshold_vi": 0.55,
+    "test": {
+      "n_answerable": 32,
+      "n_unanswerable": 6,
+      "recall@1": 0.71875,
+      "recall@3": 0.9375,
+      "recall@5": 0.9375,
+      "mrr": 0.8229166666666667,
+      "ndcg@5": 0.8526743287946483,
+      "answer_rate_answerable": 0.90625,
+      "citation_accuracy_answered": 0.7586206896551724,
+      "end_to_end_correct": 0.6875,
+      "abstain_recall_unanswerable": 0.8333333333333334,
+      "abstain_precision": 0.625,
+      "amended_flag_rate": 1.0
+    }
+  },
+  "threshold": 0.45,
+  "threshold_vi": 0.55,
+  "dev_balanced_accuracy_by_threshold": {
+    "0.3": 0.8055555555555556,
+    "0.35": 0.8055555555555556,
+    "0.4": 0.75,
+    "0.45": 0.8888888888888888,
+    "0.5": 0.8055555555555556,
+    "0.55": 0.7777777777777778,
+    "0.6": 0.7777777777777778,
+    "0.65": 0.7777777777777778,
+    "0.7": 0.7222222222222222,
+    "0.75": 0.6666666666666666,
+    "0.8": 0.6388888888888888,
+    "0.85": 0.6111111111111112,
+    "0.9": 0.6111111111111112,
+    "0.95": 0.6111111111111112
+  },
+  "dev_balanced_accuracy_by_threshold_vi": {
+    "0.3": 0.6666666666666666,
+    "0.35": 0.6666666666666666,
+    "0.4": 0.6666666666666666,
+    "0.45": 0.6666666666666666,
+    "0.5": 0.8,
+    "0.55": 0.9666666666666667,
+    "0.6": 0.9666666666666667,
+    "0.65": 0.9666666666666667,
+    "0.7": 0.8666666666666667,
+    "0.75": 0.8333333333333333,
+    "0.8": 0.8333333333333333,
+    "0.85": 0.8,
+    "0.9": 0.6333333333333333,
+    "0.95": 0.6333333333333333
+  },
+  "test": {
+    "n_answerable": 37,
+    "n_unanswerable": 6,
+    "recall@1": 0.7297297297297297,
+    "recall@3": 0.8648648648648649,
+    "recall@5": 0.918918918918919,
+    "mrr": 0.8108108108108109,
+    "ndcg@5": 0.8382703211892993,
+    "answer_rate_answerable": 0.8108108108108109,
+    "citation_accuracy_answered": 0.8,
+    "end_to_end_correct": 0.6486486486486487,
+    "abstain_recall_unanswerable": 1.0,
+    "abstain_precision": 0.46153846153846156,
+    "amended_flag_rate": 1.0
+  },
+  "all": {
+    "n_answerable": 55,
+    "n_unanswerable": 9,
+    "recall@1": 0.6727272727272727,
+    "recall@3": 0.8545454545454545,
+    "recall@5": 0.9272727272727272,
+    "mrr": 0.7778787878787878,
+    "ndcg@5": 0.8155863684290515,
+    "answer_rate_answerable": 0.8,
+    "citation_accuracy_answered": 0.75,
+    "end_to_end_correct": 0.6,
+    "abstain_recall_unanswerable": 1.0,
+    "abstain_precision": 0.45,
+    "amended_flag_rate": 1.0
+  },
+  "test_by_type": {
+    "number": {
+      "n": 12,
+      "recall@1": 0.6666666666666666,
+      "abstain_rate": 0.16666666666666666,
+      "citation_ok": 0.5833333333333334
+    },
+    "lookup": {
+      "n": 10,
+      "recall@1": 1.0,
+      "abstain_rate": 0.1,
+      "citation_ok": 0.9
+    },
+    "definition": {
+      "n": 8,
+      "recall@1": 0.625,
+      "abstain_rate": 0.25,
+      "citation_ok": 0.5
+    },
+    "multi": {
+      "n": 3,
+      "recall@1": 0.6666666666666666,
+      "abstain_rate": 0.3333333333333333,
+      "citation_ok": 0.6666666666666666
+    },
+    "unaccented": {
+      "n": 3,
+      "recall@1": 0.6666666666666666,
+      "abstain_rate": 0.0,
+      "citation_ok": 0.6666666666666666
+    },
+    "amended": {
+      "n": 1,
+      "recall@1": 0.0,
+      "abstain_rate": 1.0,
+      "citation_ok": 0.0
+    },
+    "out_of_scope": {
+      "n": 5,
+      "recall@1": null,
+      "abstain_rate": 1.0,
+      "citation_ok": null
+    },
+    "adversarial": {
+      "n": 1,
+      "recall@1": null,
+      "abstain_rate": 1.0,
+      "citation_ok": null
+    }
+  },
+  "all_by_type": {
+    "number": {
+      "n": 17,
+      "recall@1": 0.7058823529411765,
+      "abstain_rate": 0.17647058823529413,
+      "citation_ok": 0.6470588235294118
+    },
+    "lookup": {
+      "n": 17,
+      "recall@1": 0.7647058823529411,
+      "abstain_rate": 0.11764705882352941,
+      "citation_ok": 0.7058823529411765
+    },
+    "definition": {
+      "n": 11,
+      "recall@1": 0.45454545454545453,
+      "abstain_rate": 0.2727272727272727,
+      "citation_ok": 0.36363636363636365
+    },
+    "multi": {
+      "n": 4,
+      "recall@1": 0.75,
+      "abstain_rate": 0.25,
+      "citation_ok": 0.75
+    },
+    "unaccented": {
+      "n": 4,
+      "recall@1": 0.75,
+      "abstain_rate": 0.0,
+      "citation_ok": 0.75
+    },
+    "amended": {
+      "n": 2,
+      "recall@1": 0.5,
+      "abstain_rate": 1.0,
+      "citation_ok": 0.0
+    },
+    "out_of_scope": {
+      "n": 7,
+      "recall@1": null,
+      "abstain_rate": 1.0,
+      "citation_ok": null
+    },
+    "adversarial": {
+      "n": 2,
+      "recall@1": null,
+      "abstain_rate": 1.0,
+      "citation_ok": null
+    }
+  },
+  "errors_test": [
+    {
+      "id": "Q14",
+      "q": "How often must a bank classify its debts itself?",
+      "type": "number",
+      "gold": [
+        "TT31_2024:D8.K1"
+      ],
+      "ranked": [
+        "TT31_2024:D11.K1.d",
+        "TT31_2024:D11.K1.đ",
+        "TT31_2024:D11.K1.a",
+        "TT31_2024:D11.K1.c",
+        "TT31_2024:D11.K1.b"
+      ],
+      "abstained": true,
+      "coverage": 0.20733500915587316,
+      "cited": null
+    },
+    {
+      "id": "Q17",
+      "q": "How is the number of times a loan has been restructured counted?",
+      "type": "definition",
+      "gold": [
+        "TT31_2024:D9.K16"
+      ],
+      "ranked": [
+        "SAMPLE_POLICY:D5.K1",
+        "TT31_2024:D9.K16",
+        "TT31_2024:D10.K1.đ",
+        "TT31_2024:D10.K2.b",
+        "TT31_2024:D10.K1.d"
+      ],
+      "abstained": true,
+      "coverage": 0.4203601512857133,
+      "cited": null
+    },
+    {
+      "id": "Q22",
+      "q": "From what date does Circular 31/2024 take effect?",
+      "type": "number",
+      "gold": [
+        "TT31_2024:D16.K1"
+      ],
+      "ranked": [
+        "TT31_2024:D16.K1",
+        "TT31_2024:D16.K2",
+        "TT31_2024:D15.K3",
+        "TT31_2024:D15.K2",
+        "TT31_2024:D15.K1"
+      ],
+      "abstained": true,
+      "coverage": 0.39668211826459004,
+      "cited": null
+    },
+    {
+      "id": "Q25",
+      "q": "What are the conditions for a bank to classify debt using the qualitative method?",
+      "type": "multi",
+      "gold": [
+        "TT31_2024:D11.K1.a",
+        "TT31_2024:D11.K1.b",
+        "TT31_2024:D11.K1.c",
+        "TT31_2024:D11.K1.d",
+        "TT31_2024:D11.K1.đ",
+        "TT31_2024:D11.K2"
+      ],
+      "ranked": [
+        "TT31_2024:D11.K3",
+        "TT31_2024:D10.K2.b",
+        "TT31_2024:D10.K2.a",
+        "TT31_2024:D11.K1.d",
+        "TT31_2024:D11.K1.đ"
+      ],
+      "abstained": true,
+      "coverage": 0.4145861166679453,
+      "cited": null
+    },
+    {
+      "id": "Q34",
+      "q": "What is the maximum deduction rate for listed securities issued by companies?",
+      "type": "number",
+      "gold": [
+        "ND86_2024:D6.K2.đ"
+      ],
+      "ranked": [
+        "ND86_2024:D6.K2.g",
+        "ND86_2024:D6.K2.đ",
+        "ND86_2024:D6.K2.d",
+        "ND86_2024:D6.K2.e",
+        "ND86_2024:D6.K2.b"
+      ],
+      "abstained": false,
+      "coverage": 0.6542089668149699,
+      "cited": "ND86_2024:D6.K2.g"
+    },
+    {
+      "id": "Q35",
+      "q": "What is the general provision rate for credit institutions?",
+      "type": "number",
+      "gold": [
+        "ND86_2024:D7.K1"
+      ],
+      "ranked": [
+        "ND86_2024:D6.K2.a",
+        "ND86_2024:D6.K2.b",
+        "ND86_2024:D6.K2.d",
+        "ND86_2024:D6.K2.đ",
+        "ND86_2024:D4.K2"
+      ],
+      "abstained": false,
+      "coverage": 0.907548041306517,
+      "cited": "ND86_2024:D6.K2.a"
+    },
+    {
+      "id": "Q37",
+      "q": "What is meant by a specific provision?",
+      "type": "definition",
+      "gold": [
+        "ND86_2024:D3.K5"
+      ],
+      "ranked": [
+        "ND86_2024:D3.K5",
+        "ND86_2024:D4.K1",
+        "ND86_2024:D8.K2",
+        "ND86_2024:D8.K1",
+        "ND86_2024:D4.K3"
+      ],
+      "abstained": true,
+      "coverage": 0.3634387999436689,
+      "cited": null
+    },
+    {
+      "id": "Q40",
+      "q": "After how many years can debt handled with provisions be written off the off-balance-sheet accounts?",
+      "type": "number",
+      "gold": [
+        "ND86_2024:D12.K1"
+      ],
+      "ranked": [
+        "TT31_2024:D6.K3",
+        "ND86_2024:D12.K1",
+        "TT31_2024:D12.K2.đ",
+        "ND86_2024:D12.K5",
+        "ND86_2024:D12.K6"
+      ],
+      "abstained": false,
+      "coverage": 0.49752914706589957,
+      "cited": "TT31_2024:D6.K3"
+    },
+    {
+      "id": "Q43",
+      "q": "How is the break-even PD defined?",
+      "type": "definition",
+      "gold": [
+        "SAMPLE_POLICY:D2.K2"
+      ],
+      "ranked": [
+        "SAMPLE_POLICY:D3.K3",
+        "SAMPLE_POLICY:D3.K1",
+        "SAMPLE_POLICY:D3.K2",
+        "SAMPLE_POLICY:D2.K2",
+        "SAMPLE_POLICY:D4.K1"
+      ],
+      "abstained": false,
+      "coverage": 1.0,
+      "cited": "SAMPLE_POLICY:D3.K3"
+    },
+    {
+      "id": "Q47",
+      "q": "What must be recorded for each override?",
+      "type": "lookup",
+      "gold": [
+        "SAMPLE_POLICY:D6.K3"
+      ],
+      "ranked": [
+        "SAMPLE_POLICY:D6.K3",
+        "SAMPLE_POLICY:D2.K3",
+        "SAMPLE_POLICY:D6.K1",
+        "SAMPLE_POLICY:D7.K1",
+        "SAMPLE_POLICY:D5.K2"
+      ],
+      "abstained": true,
+      "coverage": 0.2946619208209497,
+      "cited": null
+    },
+    {
+      "id": "Q50",
+      "q": "ty le trich lap du phong cu the no nhom 4",
+      "type": "unaccented",
+      "gold": [
+        "ND86_2024:D4.K2"
+      ],
+      "ranked": [
+        "ND86_2024:D4.K3",
+        "ND86_2024:D4.K2",
+        "ND86_2024:D4.K1",
+        "ND86_2024:D4.K6",
+        "ND86_2024:D3.K9"
+      ],
+      "abstained": false,
+      "coverage": 1.0,
+      "cited": "ND86_2024:D4.K3"
+    },
+    {
+      "id": "Q53",
+      "q": "what is a hard stop",
+      "type": "definition",
+      "gold": [
+        "SAMPLE_POLICY:D2.K3",
+        "SAMPLE_POLICY:D5.K1"
+      ],
+      "ranked": [
+        "SAMPLE_POLICY:D5.K2",
+        "SAMPLE_POLICY:D2.K3",
+        "SAMPLE_POLICY:D5.K1",
+        "SAMPLE_POLICY:D4.K1",
+        "SAMPLE_POLICY:D1.K2"
+      ],
+      "abstained": false,
+      "coverage": 1.0,
+      "cited": "SAMPLE_POLICY:D5.K2"
+    },
+    {
+      "id": "Q55",
+      "q": "What are the responsibilities of the banking inspection and supervision agency for asset classification after the amendment?",
+      "type": "amended",
+      "gold": [
+        "TT31_2024:D14.K1",
+        "TT31_2024:D14.K2",
+        "TT31_2024:D14"
+      ],
+      "ranked": [
+        "TT31_2024:D10.K4",
+        "TT31_2024:D9.K6",
+        "TT31_2024:D8.K1",
+        "TT31_2024:D9.K4",
+        "TT31_2024:D8.K4"
+      ],
+      "abstained": true,
+      "coverage": 0.0435469839534226,
+      "cited": null
+    }
+  ]
+}

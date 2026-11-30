@@ -1,0 +1,70 @@
+"""Production scorer: the objects the tools call. Built by `python -m eval.build_production`.
+
+- FinModel: the REAL Tier-1 (GBM-monotone + Platt) plus a bootstrap ensemble for a PD interval.
+- FacilityModel: SYNTHETIC Tier-1 non-financial + Tier-2, trained on the simulator, with the real financial model
+  frozen as an input. Its PD is labelled SYNTHETIC everywhere.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from vcmc.data.us_features import FEATURES_US
+from vcmc.models.calibration import Calibrator, logit, sigmoid
+
+
+def centred_interval(point: np.ndarray, members: np.ndarray, q) -> tuple[np.ndarray, np.ndarray]:
+    """Interval = point estimate shifted by the ensemble's spread around its own median, in log-odds.
+    Bootstrap refits are biased (duplicated rows inside OOF folds), so their raw quantiles need not bracket the
+    point estimate; only their SPREAD is used."""
+    L = logit(members)
+    med = np.median(L, axis=1)
+    lo = sigmoid(logit(point) + np.quantile(L, q[0], axis=1) - med)
+    hi = sigmoid(logit(point) + np.quantile(L, q[1], axis=1) - med)
+    return lo, hi
+
+
+@dataclass
+class FinModel:
+    model: object
+    calibrator: Calibrator
+    ensemble: list = field(default_factory=list)   # [(model, calibrator)]
+    model_id: str = ""
+
+    def predict_pd(self, X: pd.DataFrame) -> np.ndarray:
+        return self.calibrator.transform(self.model.predict_proba(X[FEATURES_US])[:, 1])
+
+    def predict_interval(self, X: pd.DataFrame, q=(0.1, 0.9)) -> tuple[np.ndarray, np.ndarray]:
+        if not self.ensemble:
+            p = self.predict_pd(X)
+            return p, p
+        P = np.column_stack([c.transform(m.predict_proba(X[FEATURES_US])[:, 1]) for m, c in self.ensemble])
+        return centred_interval(self.predict_pd(X), P, q)
+
+
+@dataclass
+class FacilityModel:
+    two_tier: object                                 # TwoTierModel with fin_model = FinModel
+    ensemble: list = field(default_factory=list)     # [TwoTierModel] refits on bootstrap samples
+    model_id: str = ""
+    synthetic: bool = True
+
+    def predict(self, df: pd.DataFrame) -> pd.DataFrame:
+        return self.two_tier.predict(df)
+
+    def predict_interval(self, df: pd.DataFrame, q=(0.1, 0.9)) -> tuple[np.ndarray, np.ndarray]:
+        if not self.ensemble:
+            p = self.predict(df)["pd_facility"].to_numpy()
+            return p, p
+        P = np.column_stack([m.predict(df)["pd_facility"].to_numpy() for m in self.ensemble])
+        return centred_interval(self.predict(df)["pd_facility"].to_numpy(), P, q)
+
+
+@dataclass
+class ProductionBundle:
+    fin: FinModel
+    facility: FacilityModel
+    thresholds: dict
+    meta: dict

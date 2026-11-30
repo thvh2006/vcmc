@@ -1,0 +1,17 @@
+# Pinned versions verified on Python 3.9 (local) — CI uses 3.11.
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.13.1
+pyyaml==6.0.3
+shap==0.49.1
+matplotlib==3.9.4
+streamlit==1.50.0
+fastapi==0.128.8
+uvicorn==0.39.0
+httpx==0.28.1
+anthropic==0.125.0
+pytest==8.4.2
+ruff==0.17.6
+# Optional, faster GBM. On macOS needs `brew install libomp`. Not used by default.
+# xgboost==2.1.3

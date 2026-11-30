@@ -1,0 +1,43 @@
+# Limitations (read this first)
+
+**This is a demo and portfolio project. Do not use it for real lending decisions.**
+
+## Data and target
+1. **The PD is a bankruptcy proxy for US listed companies,** not a Basel PD and not Vietnamese SMEs. The target is a Chapter 7/11 filing in the next fiscal year. It is derived by us because the source label is company-level (every year of an eventually-failed firm was marked "failed"). Where a failed firm's data ends early, the true horizon is longer than one year.
+2. **About 40% of US firm-years break at least one accounting identity** (diagnosed: a thousands separator read as a decimal point) (e.g. current assets above total assets). Most of it looks like shifted decimal points in single cells. These rows are flagged but **not repaired**, so many ratios are noisy. The bankruptcy rate is similar with or without a violation (0.84% vs 0.73%), so this is noise, not leakage. Demo cases use only clean rows. A point-in-time-safe repair (v3) cut violations to 1.4%. It was **not adopted** because the chosen model's val AUC fell 0.030; the tree model appears to draw on the corruption itself. See [v3_repair_experiment.md](v3_repair_experiment.md). The real fix is clean source data.
+3. **Market-value features dominate** the financial model, so it cannot be applied to unlisted firms without retraining on different features.
+4. **No interest-expense or cash-flow items** exist in the data, so interest coverage and CFO-based ratios are missing.
+5. **Few defaults:** 403 / 87 / 119 in train / val / test, so confidence intervals are wide. Differences below about 0.03 AUC mean nothing.
+6. **The test set was scored for two candidates** (feature set v1 and v2). The v2 change was decided on validation data and is documented, but the test is no longer strictly untouched.
+7. The Polish dataset (secondary benchmark) has no dates or company IDs: **not out-of-time**. Bankrupt and surviving firms were also sampled from different periods.
+
+## SYNTHETIC components
+8. **The non-financial model, the facility (Tier-2) model, all facility, non-financial and debt-status inputs, and the facility PD are SYNTHETIC.** Their metrics validate the pipeline mechanics only and claim nothing about real performance. Simulator coefficients are assumptions written in `config.yaml`.
+9. The simulator has one facility per firm (firm and facility default coincide), is logit-additive (favouring a logistic Tier 2) and has no interactions.
+
+## Decision layer
+10. **Margin, LGD and approve ratio are illustrative assumptions.** The conservative scenario refers about 62% of synthetic cases to human review.
+11. **The PD interval (30 bootstrap refits) measures estimation noise only.** It covered the true PD in only 44% of synthetic cases (nominal 80%). Do not read it as a confidence interval for the true PD.
+12. The model **under-declines**: 3% declined vs 10% under the true PD (synthetic). 4.4% of true declines were approved.
+
+## Regulation and policy
+13. **TT 31/2024 was amended by TT 37/2025 (effective 15/12/2025); the amendment is not ingested.** Official files could not be downloaded by script. Every answer and memo citing TT 31/2024 shows an "amended — verify" warning. **A human must check the current text, and review the debt-classification rules, before any client demo.**
+14. Debt classification covers only the quantitative method for loans (Art. 10 cl. 1, plus the CIC adjustment). It does not cover the qualitative method, off-balance-sheet items, or the upgrade, downgrade and violation rules.
+15. Provisioning uses the **maximum** collateral deduction rates (Decree 86 Art. 6). Banks may use lower ones.
+16. The "credit policy" is a **SAMPLE written by this project**, not any bank's policy.
+
+## RAG
+17. BM25 only (no embeddings). **19% of answerable English test questions abstain** (9% for Vietnamese), and numeric questions are the weakest (58% citation-correct). Abstention on out-of-scope and injection questions is 100% in English and 83% in Vietnamese. Gold questions were written by the author (self-written, self-graded).
+18. **English questions work through a hand-written English→Vietnamese legal glossary.** English words outside the glossary lower coverage and push the system towards abstaining. The regulations are quoted in the original Vietnamese (translations would not be the law).
+
+## Verifier (what it does NOT check)
+19. Whether a **valid citation actually supports the claim** it is attached to. The red-team operator `wrong_citation` passes undetected (0%) and is a documented gap.
+20. Reasoning quality, completeness, or tone of the narrative; semantic contradictions outside the controlled vocabulary.
+21. Whether the source documents are current (see 13), or whether retrieval found the right clause (measured separately by the RAG evaluation).
+22. Red-team operators were written by the same author who wrote the verifier, so 100% detection on them means "the errors we anticipated are caught". One check (V11b) was added after the first red-team run missed meaning swaps.
+23. **No real-LLM results are included.** Mock writers only; run `python -m eval.real_llm_smoke` with your own key.
+
+## Not built (plan "Could"/"Won't")
+24. Embedding retrieval, true out-of-time testing of Tier 2, auth and multi-user access, production hardening.
+25. **Analyst agent: no real-LLM results yet.** The tool-call metrics come from a rule-based planner and check the harness only.
+26. **Sector calibration:** the financial PD under-predicts Mining about 3× and over-predicts Manufacturing and Services in 2015–2018. No sector adjustment is applied.

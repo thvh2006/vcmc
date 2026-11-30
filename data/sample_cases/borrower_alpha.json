@@ -1,0 +1,84 @@
+{
+  "case_id": "borrower_alpha",
+  "borrower_name": "Borrower Alpha",
+  "fiscal_year": 2018,
+  "scenario_label": "low financial risk, clean profile",
+  "data_provenance": {
+    "financials": "REAL (US listed company, anonymized; USD thousand)",
+    "nonfinancial": "SYNTHETIC",
+    "facility": "SYNTHETIC",
+    "debt_status": "SYNTHETIC"
+  },
+  "financials": {
+    "current": {
+      "current_assets": 4347.0,
+      "total_assets": 9484.0,
+      "cogs": 3.45,
+      "lt_debt": 73.0,
+      "dep_amort": 936.0,
+      "ebit": 0.24,
+      "ebitda": 1176.0,
+      "gross_profit": 2421.0,
+      "inventory": 0.4639999999999999,
+      "current_liabilities": 0.5479999999999999,
+      "net_income": 1569.0,
+      "retained_earnings": -51.52,
+      "receivables": 0.5329999999999999,
+      "revenue": 5871.0,
+      "market_value": 10106.0,
+      "total_liabilities": 2717.0,
+      "operating_expenses": 4695.0
+    },
+    "prior": {
+      "current_assets": 1.4980000000000002,
+      "total_assets": 8105.0,
+      "cogs": 3792.0,
+      "lt_debt": 49.0,
+      "dep_amort": 1065.0,
+      "ebit": -765.0,
+      "ebitda": 0.3,
+      "gross_profit": 1471.0,
+      "inventory": 541.0,
+      "current_liabilities": 611.0,
+      "net_income": -574.0,
+      "retained_earnings": -53089.0,
+      "receivables": 608.0,
+      "revenue": 5263.0,
+      "market_value": 8496.0,
+      "total_liabilities": 2.93,
+      "operating_expenses": 4963.0
+    }
+  },
+  "nonfinancial": {
+    "firm_age_years": 18,
+    "employee_count_log": 5.2,
+    "tax_enforcement_36m": 0,
+    "tax_arrears_36m": 0,
+    "tax_events_12m": 0,
+    "related_party_bad_count": 0,
+    "business_outlook_score": 4,
+    "repayment_source_score": 4,
+    "industry_cycle_flag": 0,
+    "legal_form": "jsc",
+    "industry_l1": "manufacturing",
+    "audit_opinion": "unqualified"
+  },
+  "facility": {
+    "amount": 5000,
+    "existing_debt_at_bank": 12000,
+    "product_group": "working_capital",
+    "purpose": "working_capital",
+    "collateral_type": "real_estate",
+    "revolving_flag": 1,
+    "n_prior_facilities": 1
+  },
+  "debt_status": {
+    "days_past_due": 0
+  },
+  "collateral": [
+    {
+      "type": "real_estate",
+      "value": 8000
+    }
+  ]
+}

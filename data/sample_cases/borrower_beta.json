@@ -1,0 +1,84 @@
+{
+  "case_id": "borrower_beta",
+  "borrower_name": "Borrower Beta",
+  "fiscal_year": 2015,
+  "scenario_label": "median financial risk",
+  "data_provenance": {
+    "financials": "REAL (US listed company, anonymized; USD thousand)",
+    "nonfinancial": "SYNTHETIC",
+    "facility": "SYNTHETIC",
+    "debt_status": "SYNTHETIC"
+  },
+  "financials": {
+    "current": {
+      "current_assets": 39581.0,
+      "total_assets": 73061.0,
+      "cogs": 713.0,
+      "lt_debt": 0.0,
+      "dep_amort": 348.0,
+      "ebit": -1436.0,
+      "ebitda": -1088.0,
+      "gross_profit": 1611.0,
+      "inventory": 0.0,
+      "current_liabilities": 1499.0,
+      "net_income": -23128.0,
+      "retained_earnings": -102378.0,
+      "receivables": 2199.0,
+      "revenue": 2324.0,
+      "market_value": 120.27,
+      "total_liabilities": 2629.0,
+      "operating_expenses": 3412.0
+    },
+    "prior": {
+      "current_assets": 4463.0,
+      "total_assets": 108174.0,
+      "cogs": 0.7120000000000001,
+      "lt_debt": 4033.0,
+      "dep_amort": 0.1969999999999999,
+      "ebit": -1175.0,
+      "ebitda": -978.0,
+      "gross_profit": 2379.0,
+      "inventory": 0.0,
+      "current_liabilities": 3274.0,
+      "net_income": -311.0,
+      "retained_earnings": -77844.0,
+      "receivables": 1.6769999999999998,
+      "revenue": 3091.0,
+      "market_value": 156.7278,
+      "total_liabilities": 16789.0,
+      "operating_expenses": 4069.0
+    }
+  },
+  "nonfinancial": {
+    "firm_age_years": 18,
+    "employee_count_log": 5.2,
+    "tax_enforcement_36m": 0,
+    "tax_arrears_36m": 0,
+    "tax_events_12m": 0,
+    "related_party_bad_count": 0,
+    "business_outlook_score": 4,
+    "repayment_source_score": 4,
+    "industry_cycle_flag": 0,
+    "legal_form": "jsc",
+    "industry_l1": "manufacturing",
+    "audit_opinion": "unqualified"
+  },
+  "facility": {
+    "amount": 5000,
+    "existing_debt_at_bank": 12000,
+    "product_group": "working_capital",
+    "purpose": "working_capital",
+    "collateral_type": "real_estate",
+    "revolving_flag": 1,
+    "n_prior_facilities": 1
+  },
+  "debt_status": {
+    "days_past_due": 0
+  },
+  "collateral": [
+    {
+      "type": "real_estate",
+      "value": 8000
+    }
+  ]
+}

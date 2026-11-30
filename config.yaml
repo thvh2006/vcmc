@@ -1,0 +1,161 @@
+# All tunable parameters live here and are recorded with every run (plan §4b.4).
+seed: 42
+
+data:
+  raw_dir: data/raw
+  polish:
+    url: https://archive.ics.uci.edu/static/public/365/polish+companies+bankruptcy+data.zip
+    zip_sha256: 17377929aa0b204bbf957e56462cf827c19fe4e2ce89f27dfbc77f9ea2bb16c9
+    # UCI: "Nth year" file = ratios from year N of the forecasting period;
+    # label = bankruptcy status after (6 - N) years. So 5year.arff is the 1-year horizon.
+    files:
+      1year.arff: {sha256: 978ce71a4809e964dda43d46a368c27a1a36df1e0b6345f215473ec9c3b12add, horizon_years: 5}
+      2year.arff: {sha256: ec67460055735857b84a73d961193e2b7313147c1b93d900f08400e4071bdb7c, horizon_years: 4}
+      3year.arff: {sha256: 662617d2f90bfd17223595e50a0ac7007f9ee7915cfb519dee0422b31dd13ebc, horizon_years: 3}
+      4year.arff: {sha256: ae11434f0823d6208142ac5a4e83b4f3d7bcf4e827b330a798fdd6590bd9f5cb, horizon_years: 2}
+      5year.arff: {sha256: cb3f6f250ac46bd8d18e9a222f489fe8ee3e396fcec18959f5a0ef8e8169b2fc, horizon_years: 1}
+    primary_file: 5year.arff   # 1-year horizon, closest to a 12-month PD
+
+split:
+  test_size: 0.20       # held-out test, touched once per final candidate
+  cv_folds: 5
+  cv_repeats: 5         # "not OOT": no calendar time or company ID in the data
+
+preprocess:
+  winsor_lower: 0.01    # quantiles learned on train only
+  winsor_upper: 0.99
+  missing_flag_min_rate: 0.01   # add an is-missing flag when train missing rate >= this
+  max_missing_rate: 0.40        # drop feature above this (unless flag is informative)
+
+leakage:
+  univariate_auc_alarm: 0.95    # any single feature above this is treated as suspected leakage
+
+eval:
+  bootstrap_n: 1000
+  ece_bins: 10
+  sanity_auc_low: 0.65          # gate: below this -> pipeline bug suspected
+  sanity_auc_high: 0.985        # gate: above this -> leakage suspected
+
+models:
+  gbm:
+    max_depth: 3
+    learning_rate: 0.05
+    max_iter: 400
+    l2_regularization: 1.0
+    min_samples_leaf: 40
+
+us:
+  url: https://raw.githubusercontent.com/sowide/bankruptcy_dataset/main/american_bankruptcy_dataset.csv
+  file: us/american_bankruptcy_dataset.csv
+  sha256: d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a
+  # X1..X18 -> names: verified 2026-11-29 by value matching against the repo's dataset_paper/financial_train.csv
+  columns:
+    X1: current_assets
+    X2: total_assets
+    X3: cogs
+    X4: lt_debt
+    X5: dep_amort
+    X6: ebit
+    X7: ebitda
+    X8: gross_profit
+    X9: inventory
+    X10: current_liabilities
+    X11: net_income
+    X12: retained_earnings
+    X13: receivables
+    X14: revenue
+    X15: market_value
+    X16: total_liabilities
+    X17: net_sales          # identical to X14 in every row; dropped
+    X18: operating_expenses
+  # Label: the CSV's status_label is COMPANY-level (every year of an eventually-failed firm says "failed").
+  # We derive a 1-year label: 1 on the last observed fiscal year of a failed company, else 0.
+  oot:
+    train: [1999, 2011]
+    val: [2012, 2014]     # calibrators + model selection
+    test: [2015, 2018]    # touched once per final candidate
+  cv_folds: 5
+  cv_repeats: 2
+  repair_thousands_separator: false  # v3 experiment (repair.py): rejected on val AUC, see docs/v3_repair_experiment.md
+
+calibration:
+  methods: [none, platt, isotonic, prior_shift, scaled_pd]
+  target_default_rate: null   # prior-shift target; null = use observed val default rate
+
+# ---------------------------------------------------------------------------------------------------------------
+# SYNTHETIC simulator (plan §17.5-17.6, §18.6). Every coefficient below is an ASSUMPTION, not a finding.
+# Its only job: give a world with a KNOWN true PD so the two-tier pipeline can be validated.
+simulator:
+  seed: 7
+  n_firms: 20000              # one proposed facility per firm
+  target_bad_rate: 0.03       # intercept is solved so the overall true-PD mean hits this
+  cohort_years: [2019, 2023]  # train <= 2021, test 2022-2023
+  train_last_year: 2021
+  year_drift_logit: 0.10      # true intercept rises by this per year after the first (mild drift)
+  # Financial component: a fixed, known linear score on real US ratios (winsorized 1/99, standardized).
+  fin_truth:
+    roa: -0.6
+    re_to_assets: -0.4
+    liab_to_assets: 0.5
+    mv_equity_to_liab: -0.4
+    log_total_assets: -0.3
+    current_ratio: -0.2
+  gamma_fin: 1.0              # weight of the financial score in the true logit
+  gamma_latent: 0.8           # weight of unobserved non-financial quality z (only partly visible via features)
+  nonfin:
+    legal_forms: {jsc: 0.35, llc: 0.45, private: 0.15, soe: 0.05}
+    legal_form_logit: {jsc: 0.0, llc: 0.15, private: 0.35, soe: -0.20}
+    industries: {manufacturing: 0.22, trade: 0.25, construction: 0.12, real_estate: 0.08,
+                 agriculture: 0.10, services: 0.15, energy: 0.04, transport: 0.04}
+    industry_logit: {manufacturing: 0.0, trade: 0.1, construction: 0.45, real_estate: 0.55,
+                     agriculture: 0.25, services: -0.05, energy: 0.2, transport: 0.15}
+    cyclical_industries: [construction, real_estate, energy]
+    tax_enforcement_logit: 0.6        # per enforcement event in 36m (direct effect, also a hard-stop signal)
+    tax_arrears_logit: 0.4
+    related_party_bad_logit: 0.5
+  facility:
+    products: {term_loan: 0.35, working_capital: 0.40, overdraft: 0.15, trade_finance: 0.10}
+    product_logit: {term_loan: 0.2, working_capital: 0.0, overdraft: 0.1, trade_finance: -0.3}
+    purposes: {capex: 0.25, working_capital: 0.50, refinancing: 0.15, other: 0.10}
+    purpose_logit: {capex: 0.0, working_capital: 0.0, refinancing: 0.45, other: 0.25}
+    collaterals: {none: 0.30, real_estate: 0.40, receivables: 0.20, cash: 0.10}
+    collateral_logit: {none: 0.4, real_estate: 0.0, receivables: 0.15, cash: -0.8}
+    log_amount_to_debt_logit: 0.35    # per unit of log(amount / existing debt)
+    new_to_bank_logit: 0.35
+    revolving_logit: 0.0              # deliberately zero: a feature with no true effect (should get ~0 weight)
+
+# ---------------------------------------------------------------------------------------------------------------
+# Decision layer (plan §3.3, §18.8, §18.10). Parameters are ILLUSTRATIVE assumptions, not bank policy.
+decision:
+  scenario: conservative
+  scenarios:
+    conservative:
+      net_margin: 0.025      # m: annual net margin on a performing loan, as a fraction of EAD
+      lgd: 0.45              # loss given default
+      approve_ratio: 0.5     # approve if PD_high < approve_ratio * PD*
+    balanced:
+      net_margin: 0.035
+      lgd: 0.40
+      approve_ratio: 0.7
+  # PD* = m / (m + LGD)   (EAD cancels out per unit of exposure)
+  uncertainty:
+    n_bootstrap: 30          # refits of Tier-1 / Tier-2 on bootstrap samples -> per-case PD interval
+    interval: [0.1, 0.9]
+  strict_rules:
+    # Financial PD is a tightening signal only: it can move approve -> refer, never decline by itself.
+    fin_weak_quantile_of_ks: true   # threshold = PD_fin cut that maximizes KS on val (data-driven)
+    large_amount_quantile: 0.75     # "large facility" = log_amount above this train quantile
+  hard_stops:                       # cannot be overridden to a looser band
+    tax_enforcement_36m: 1          # >= 1 event
+    tax_arrears_36m: 1
+    related_party_bad_count: 1
+    debt_group_at_least: 3          # current debt group (TT 31/2024 Art. 10) >= 3 -> hard stop
+  override_matrix:                  # from -> allowed targets (plan §18.8)
+    approve: [refer, decline]
+    refer: [approve, decline]
+    decline: [refer]
+  override_reason_codes: [COLLATERAL_STRONGER_THAN_MODELLED, GROUP_SUPPORT, RECENT_FINANCIALS_IMPROVED,
+                          DATA_QUALITY_ISSUE, POLICY_EXCEPTION_APPROVED, RISK_NOT_CAPTURED]
+
+audit:
+  path: artifacts/audit/audit_log.jsonl

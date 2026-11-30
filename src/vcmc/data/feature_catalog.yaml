@@ -1,0 +1,937 @@
+version: feature_set_v1
+dataset: uci_polish_bankruptcy
+not_available:
+  log_net_revenue: dataset has ratios only (no absolute revenue)
+  cfo_to_avg_assets: no cash-flow statement items
+  multi_period_growth: each row is one statement with no company ID; only X21 sales growth exists
+features:
+- name: X1
+  tier: financial
+  definition: net profit / total assets
+  source_columns:
+  - X1
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X2
+  tier: financial
+  definition: total liabilities / total assets
+  source_columns:
+  - X2
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X3
+  tier: financial
+  definition: working capital / total assets
+  source_columns:
+  - X3
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X4
+  tier: financial
+  definition: current assets / short-term liabilities
+  source_columns:
+  - X4
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X5
+  tier: financial
+  definition: '[(cash + short-term securities + receivables - short-term liabilities) / (operating expenses - depreciation)]
+    * 365'
+  source_columns:
+  - X5
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X6
+  tier: financial
+  definition: retained earnings / total assets
+  source_columns:
+  - X6
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X7
+  tier: financial
+  definition: EBIT / total assets
+  source_columns:
+  - X7
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X8
+  tier: financial
+  definition: book value of equity / total liabilities
+  source_columns:
+  - X8
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X9
+  tier: financial
+  definition: sales / total assets
+  source_columns:
+  - X9
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X10
+  tier: financial
+  definition: equity / total assets
+  source_columns:
+  - X10
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X11
+  tier: financial
+  definition: (gross profit + extraordinary items + financial expenses) / total assets
+  source_columns:
+  - X11
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X12
+  tier: financial
+  definition: gross profit / short-term liabilities
+  source_columns:
+  - X12
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X13
+  tier: financial
+  definition: (gross profit + depreciation) / sales
+  source_columns:
+  - X13
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X14
+  tier: financial
+  definition: (gross profit + interest) / total assets
+  source_columns:
+  - X14
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X15
+  tier: financial
+  definition: (total liabilities * 365) / (gross profit + depreciation)
+  source_columns:
+  - X15
+  concept_group: coverage
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X16
+  tier: financial
+  definition: (gross profit + depreciation) / total liabilities
+  source_columns:
+  - X16
+  concept_group: coverage
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X17
+  tier: financial
+  definition: total assets / total liabilities
+  source_columns:
+  - X17
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X18
+  tier: financial
+  definition: gross profit / total assets
+  source_columns:
+  - X18
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X19
+  tier: financial
+  definition: gross profit / sales
+  source_columns:
+  - X19
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X20
+  tier: financial
+  definition: (inventory * 365) / sales
+  source_columns:
+  - X20
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X21
+  tier: financial
+  definition: sales (n) / sales (n-1)
+  source_columns:
+  - X21
+  concept_group: growth
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+  note: the only growth variable; corrects plan §17.4 which assumed growth was N/A
+- name: X22
+  tier: financial
+  definition: profit on operating activities / total assets
+  source_columns:
+  - X22
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X23
+  tier: financial
+  definition: net profit / sales
+  source_columns:
+  - X23
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X24
+  tier: financial
+  definition: gross profit (in 3 years) / total assets
+  source_columns:
+  - X24
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: medium
+  availability: direct
+  status: kept
+  leakage_note: UCI text '(in 3 years)' does not say whether the window is past or forward; investigate before relying on
+    it
+- name: X25
+  tier: financial
+  definition: (equity - share capital) / total assets
+  source_columns:
+  - X25
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X26
+  tier: financial
+  definition: (net profit + depreciation) / total liabilities
+  source_columns:
+  - X26
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X27
+  tier: financial
+  definition: profit on operating activities / financial expenses
+  source_columns:
+  - X27
+  concept_group: cost_of_capital
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X28
+  tier: financial
+  definition: working capital / fixed assets
+  source_columns:
+  - X28
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X29
+  tier: financial
+  definition: logarithm of total assets
+  source_columns:
+  - X29
+  concept_group: size
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X30
+  tier: financial
+  definition: (total liabilities - cash) / sales
+  source_columns:
+  - X30
+  concept_group: coverage
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X31
+  tier: financial
+  definition: (gross profit + interest) / sales
+  source_columns:
+  - X31
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X32
+  tier: financial
+  definition: (current liabilities * 365) / cost of products sold
+  source_columns:
+  - X32
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X33
+  tier: financial
+  definition: operating expenses / short-term liabilities
+  source_columns:
+  - X33
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X34
+  tier: financial
+  definition: operating expenses / total liabilities
+  source_columns:
+  - X34
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X35
+  tier: financial
+  definition: profit on sales / total assets
+  source_columns:
+  - X35
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X36
+  tier: financial
+  definition: total sales / total assets
+  source_columns:
+  - X36
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X37
+  tier: financial
+  definition: (current assets - inventories) / long-term liabilities
+  source_columns:
+  - X37
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X38
+  tier: financial
+  definition: constant capital / total assets
+  source_columns:
+  - X38
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X39
+  tier: financial
+  definition: profit on sales / sales
+  source_columns:
+  - X39
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X40
+  tier: financial
+  definition: (current assets - inventory - receivables) / short-term liabilities
+  source_columns:
+  - X40
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X41
+  tier: financial
+  definition: total liabilities / ((profit on operating activities + depreciation) * (12/365))
+  source_columns:
+  - X41
+  concept_group: coverage
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X42
+  tier: financial
+  definition: profit on operating activities / sales
+  source_columns:
+  - X42
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X43
+  tier: financial
+  definition: rotation receivables + inventory turnover in days
+  source_columns:
+  - X43
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X44
+  tier: financial
+  definition: (receivables * 365) / sales
+  source_columns:
+  - X44
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X45
+  tier: financial
+  definition: net profit / inventory
+  source_columns:
+  - X45
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X46
+  tier: financial
+  definition: (current assets - inventory) / short-term liabilities
+  source_columns:
+  - X46
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X47
+  tier: financial
+  definition: (inventory * 365) / cost of products sold
+  source_columns:
+  - X47
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X48
+  tier: financial
+  definition: EBITDA (profit on operating activities - depreciation) / total assets
+  source_columns:
+  - X48
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X49
+  tier: financial
+  definition: EBITDA (profit on operating activities - depreciation) / sales
+  source_columns:
+  - X49
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X50
+  tier: financial
+  definition: current assets / total liabilities
+  source_columns:
+  - X50
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X51
+  tier: financial
+  definition: short-term liabilities / total assets
+  source_columns:
+  - X51
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 1
+  monotone: true
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X52
+  tier: financial
+  definition: (short-term liabilities * 365) / cost of products sold
+  source_columns:
+  - X52
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X53
+  tier: financial
+  definition: equity / fixed assets
+  source_columns:
+  - X53
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X54
+  tier: financial
+  definition: constant capital / fixed assets
+  source_columns:
+  - X54
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X55
+  tier: financial
+  definition: working capital
+  source_columns:
+  - X55
+  concept_group: size
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+  note: only absolute-amount variable besides X29; heavy-tailed
+- name: X56
+  tier: financial
+  definition: (sales - cost of products sold) / sales
+  source_columns:
+  - X56
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X57
+  tier: financial
+  definition: (current assets - inventory - short-term liabilities) / (sales - gross profit - depreciation)
+  source_columns:
+  - X57
+  concept_group: liquidity
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X58
+  tier: financial
+  definition: total costs / total sales
+  source_columns:
+  - X58
+  concept_group: profitability
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X59
+  tier: financial
+  definition: long-term liabilities / equity
+  source_columns:
+  - X59
+  concept_group: structure
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X60
+  tier: financial
+  definition: sales / inventory
+  source_columns:
+  - X60
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X61
+  tier: financial
+  definition: sales / receivables
+  source_columns:
+  - X61
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X62
+  tier: financial
+  definition: (short-term liabilities * 365) / sales
+  source_columns:
+  - X62
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X63
+  tier: financial
+  definition: sales / short-term liabilities
+  source_columns:
+  - X63
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: X64
+  tier: financial
+  definition: sales / fixed assets
+  source_columns:
+  - X64
+  concept_group: efficiency
+  point_in_time: ratio from the statement at the observation point; label is status after horizon
+  missing_policy: keep NaN; add is-missing flag if train missing rate >= cfg; median impute for LR only
+  transform: winsorize at train quantiles; standardize (LR only)
+  expected_sign: 0
+  monotone: false
+  leakage_risk: low
+  availability: direct
+  status: kept
+- name: roe
+  tier: financial
+  definition: X1 / X10 (= net profit / equity)
+  source_columns:
+  - X1
+  - X10
+  concept_group: profitability
+  point_in_time: same as sources
+  missing_policy: NaN when X10 <= 0 (see neg_equity flag)
+  transform: winsorize at train quantiles
+  expected_sign: -1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
+- name: neg_equity
+  tier: financial
+  definition: 1 if X10 <= 0 else 0
+  source_columns:
+  - X10
+  concept_group: structure
+  point_in_time: same as source
+  missing_policy: 0 when X10 missing
+  transform: none
+  expected_sign: 1
+  monotone: false
+  leakage_risk: low
+  availability: derived
+  status: kept
