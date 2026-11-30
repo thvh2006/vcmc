@@ -105,7 +105,10 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
 - The 80% PD interval covers the true PD only **44%** of the time: it reflects estimation noise only. Scaling it 2.54× gives 80% on an independent calibration draw and 82% on test.
 - **v5 re-tuning, not adopted** ([v5_interval_and_bands.md](v5_interval_and_bands.md)): with an honest interval, no band thresholds kept refers ≤ 35% without more severe errors. Widening alone pushes refers to 93%. The limit is the model's information (correlation 0.55 with the true PD), not the thresholds.
 
-### 2.4 Policy RAG (gold set: 64 questions; thresholds tuned on dev only; test split shown)
+### 2.4 Policy RAG
+
+**Hybrid retrieval (v7), not adopted** ([v7_hybrid_retrieval.md](v7_hybrid_retrieval.md)): fusing BM25 with `multilingual-e5-small` embeddings lowered dev end-to-end accuracy at every weight (0.72 → 0.67 at w = 0.25, 0.33 at w = 2). Embeddings alone reach Recall@3 0.38 on English questions vs 0.82 for BM25 + glossary. Abstention stayed 100%.
+ (gold set: 64 questions; thresholds tuned on dev only; test split shown)
 
 | Metric | English questions (primary) | Original Vietnamese questions (regulations only) |
 |---|---|---|

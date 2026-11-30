@@ -44,6 +44,19 @@ models:
     l2_regularization: 1.0
     min_samples_leaf: 40
 
+embeddings:   # v7 hybrid retrieval (docs/v7_hybrid_retrieval.md); local ONNX, no API calls
+  model: intfloat/multilingual-e5-small
+  licence: MIT
+  dir: models/multilingual-e5-small
+  files:
+    model.onnx: {url: "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model.onnx",
+                 sha256: ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665}
+    tokenizer.json: {url: "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/tokenizer.json",
+                     sha256: 0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39}
+  max_tokens: 512
+  rrf_k: 60
+  hybrid_weight: 0.0   # 0 = BM25 only (current). Set by the v7 experiment only if adopted.
+
 macro:   # v6 (docs/v6_macro_and_stress.md); FRED refuses scripted downloads, so oil comes from the EIA mirror below
   oil:
     url: https://raw.githubusercontent.com/datasets/oil-prices/main/data/wti-monthly.csv

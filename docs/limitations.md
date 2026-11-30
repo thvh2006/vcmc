@@ -28,7 +28,7 @@
 16. The "credit policy" is a **SAMPLE written by this project**, not any bank's policy.
 
 ## RAG
-17. BM25 only (no embeddings). **19% of answerable English test questions abstain** (9% for Vietnamese). Numeric questions (58% citation-correct) and definitions (62%) are the weakest, and English questions about amended provisions abstain. Abstention on out-of-scope and injection questions is 100% in English and 83% in Vietnamese. Gold questions were written by the author (self-written, self-graded).
+17. BM25 only. Hybrid retrieval with a local multilingual embedding model (`multilingual-e5-small`) was tested and **not adopted**: it lowered dev end-to-end accuracy at every weight; its cross-lingual Recall@3 was 0.38 vs 0.82 for BM25 + glossary ([v7_hybrid_retrieval.md](v7_hybrid_retrieval.md)). **19% of answerable English test questions abstain** (9% for Vietnamese). Numeric questions (58% citation-correct) and definitions (62%) are the weakest, and English questions about amended provisions abstain. Abstention on out-of-scope and injection questions is 100% in English and 83% in Vietnamese. Gold questions were written by the author (self-written, self-graded).
 18. **English questions work through a hand-written English→Vietnamese legal glossary.** English words outside the glossary lower coverage and push the system towards abstaining. The regulations are quoted in the original Vietnamese (translations would not be the law).
 
 ## Verifier (what it does NOT check)

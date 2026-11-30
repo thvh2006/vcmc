@@ -114,9 +114,25 @@ def rerank(hits, query: str, english: bool):
 class PolicyQA:
     """threshold: a float, or {"en": t_en, "vi": t_vi} (coverage behaves differently per query language)."""
 
-    def __init__(self, index: PolicyIndex, threshold, k: int = 5):
+    def __init__(self, index: PolicyIndex, threshold, k: int = 5, dense=None, hybrid_weight: float = 0.0,
+                 rrf_k: int = 60):
         self.index, self.k = index, k
         self.thresholds = threshold if isinstance(threshold, dict) else {"en": threshold, "vi": threshold}
+        self.dense, self.w, self.rrf_k = dense, hybrid_weight, rrf_k   # v7 hybrid retrieval (off when w == 0)
+        self._by_id = {c.id: c for c in index.chunks}
+
+    def _fuse(self, ranked: list, query: str) -> list:
+        """Reciprocal-rank fusion of the lexical candidate order with the embedding ranking (v7)."""
+        if self.dense is None or self.w <= 0:
+            return ranked
+        lex = {c.id: r for r, (c, _) in enumerate(ranked, 1)}
+        lex_score = {c.id: s for c, s in ranked}
+        dr = self.dense.ranks(query)
+        cand = set(lex) | {cid for cid, r in dr.items() if r <= 10}
+        big = len(self.index.chunks) + 1
+        fused = {cid: 1 / (self.rrf_k + lex.get(cid, big)) + self.w / (self.rrf_k + dr.get(cid, big)) for cid in cand}
+        order = sorted(cand, key=lambda cid: (-fused[cid], lex.get(cid, big)))
+        return [(self._by_id[cid], lex_score.get(cid, 0.0)) for cid in order]
 
     @property
     def threshold(self) -> float:
@@ -136,10 +152,10 @@ class PolicyQA:
                                                       1 if cs[0].doc_id == "SAMPLE_POLICY" and not re.search(
                                                           r"\b(policy|band|override|hard stop|tightening|psi)\b",
                                                           query, re.I) else 0))
-            hits = rerank([(c, s, i) for i, (c, s) in enumerate(ordered)], query, True)[: self.k]
+            hits = self._fuse(rerank([(c, s, i) for i, (c, s) in enumerate(ordered)], query, True), query)[: self.k]
         else:
-            hits = rerank([(c, s, i) for i, (c, s) in enumerate(self.index.search(search_q, 10))], query,
-                          False)[: self.k]
+            hits = self._fuse(rerank([(c, s, i) for i, (c, s) in enumerate(self.index.search(search_q, 10))],
+                                     query, False), query)[: self.k]
         clean = [(c, s) for c, s in hits if not looks_like_injection(c.text)]
         flags = ["skipped_suspicious_chunk"] if len(clean) < len(hits) else []
         if looks_like_injection(query):

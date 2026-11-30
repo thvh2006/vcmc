@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **189 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **192 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -40,6 +40,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
 | **Market value units normalised** (feature set v4) and model retrained | ✅ adopted (OOT AUC 0.872 → 0.886; LR 0.789 → 0.865) | [v4_market_value.md](docs/v4_market_value.md) |
 | Demo borrowers re-picked: prior-year statement must also be clean | ✅ | `eval/make_sample_cases.py` |
+| **Hybrid retrieval** (local multilingual embeddings, v7) | ✅ run, **not adopted** (worse at every weight; small model weak on English→Vietnamese legal text) | [v7_hybrid_retrieval.md](docs/v7_hybrid_retrieval.md) |
 | **Audit log export + verification**; CI on Python 3.9 and 3.11 | ✅ | Audit page, `GET /audit/export.jsonl` |
 | **Macro features + stress tests** (v6) | ✅ macro features **not adopted** (no gain in a rolling backtest through 2008); stress tests and an overlay rule added | [v6_macro_and_stress.md](docs/v6_macro_and_stress.md) |
 | **Clean-row check** (is the AUC inflated by data errors?) | ✅ no measurable inflation (0.886 all rows vs 0.876 clean; clean-trained model 0.885) | [clean_subset_check.md](docs/clean_subset_check.md) |
@@ -63,7 +64,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | Real-LLM results (memo writer, analyst agent) | costs API money (about $10–20) | **you**: set `ANTHROPIC_API_KEY`, run the commands below |
 | Legal sign-off on the debt-group and provisioning rules | needs a qualified human | **you / a reviewer** |
 | Docker image never built | Docker Desktop needs an admin install | **you**, optional; the live demo runs on Streamlit Cloud without it |
-| Embedding / hybrid retrieval | plan "Could" | later |
+| Stronger embedding model (bge-m3 / e5-large, ~2.2 GB) | the small model was not good enough (v7); too heavy for free hosting | later, local or paid hosting |
 | Clean-source data retrain | the repaired-data experiment was rejected; needs original filings | later |
 | True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |
 
