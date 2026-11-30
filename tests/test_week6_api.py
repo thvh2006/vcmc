@@ -65,3 +65,14 @@ def test_all_sample_cases_exist():
 def test_analyst_endpoint(client):
     r = client.post("/analyst", json={"question": "Compare Alpha and Zeta"}).json()
     assert r["verified"] and r["tools"] == ["compare_cases"]
+
+
+def test_audit_summary_and_export(client):
+    client.post("/score", json={"case": case()})
+    s = client.get("/audit").json()
+    assert s["chain_ok"] and s["n_records"] >= 1 and len(s["head"]) == 64
+    r = client.get("/audit/export.jsonl")
+    assert r.status_code == 200
+    from vcmc.audit.log import verify_text
+    ok, _, n, head = verify_text(r.text)
+    assert ok and n == s["n_records"] and head == s["head"]

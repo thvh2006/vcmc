@@ -8,6 +8,7 @@ from functools import lru_cache
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 
 from vcmc.audit.log import AuditLog
@@ -121,6 +122,19 @@ def analyst(body: AskIn):
     r = agent.ask(body.question)
     return {"agent": agent.name, "answer": r.answer, "verified": r.verified, "fallback": r.fallback,
             "steps": r.steps, "tools": [c["tool"] for c in r.calls], "sources": r.sources}
+
+
+@app.get("/audit")
+def audit_summary():
+    log = _audit()
+    ok, msg = log.verify()
+    return {"chain_ok": ok, "chain_msg": msg, "n_records": len(log.records()), "head": log.head(),
+            "storage": "local file; temporary on hosted demos. Export with GET /audit/export.jsonl"}
+
+
+@app.get("/audit/export.jsonl", response_class=PlainTextResponse)
+def audit_export():
+    return PlainTextResponse(_audit().export_text(), media_type="application/x-ndjson")
 
 
 @app.get("/audit/{case_id}")

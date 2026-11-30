@@ -40,5 +40,6 @@
 
 ## Not built (plan "Could"/"Won't")
 24. Embedding retrieval, true out-of-time testing of Tier 2, auth and multi-user access, production hardening.
+24a. **The audit log on the hosted demo is temporary.** It is a file on the Streamlit Cloud server and is wiped on every restart or sleep. The app says so on the Audit page and offers a download plus an upload check (the hash chain proves an exported copy is complete and unaltered). The API has `GET /audit` (record count and head hash) and `GET /audit/export.jsonl`. Production would need append-only storage (a database without update/delete rights, or a WORM bucket) and access control.
 25. **Analyst agent: no real-LLM results yet.** The tool-call metrics come from a rule-based planner and check the harness only.
-26. **Sector calibration** (adopted, fitted on 2012–14) only partly corrects Mining in 2015–18 (2.69% vs 5.02% observed). Sector shocks need monitoring, not just calibration. Band reports and the synthetic facility PD use the unshifted financial PD.
+26. **Sector calibration** (adopted, fitted on 2012–14) only partly corrects Mining in 2015–18 (2.78% vs 5.02% observed on feature set v4). Sector shocks need monitoring, not just calibration. Band reports and the synthetic facility PD use the unshifted financial PD.

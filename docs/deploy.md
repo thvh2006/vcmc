@@ -3,7 +3,7 @@
 ## Local (one command after setup)
 
 ```bash
-make setup     # venv + pinned deps (Python 3.9+; CI uses 3.11)
+make setup     # venv + pinned deps (Python 3.9+; CI tests both 3.9 and 3.11; Streamlit Cloud runs 3.11)
 make all       # download data (SHA-256 checked), run every evaluation, build models, run tests (~15 min)
 make app       # Streamlit on http://localhost:8501
 make api       # FastAPI on http://localhost:8000/docs

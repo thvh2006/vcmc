@@ -147,3 +147,23 @@ def test_interval_scale_widens_symmetrically_in_logodds():
     lo2, hi2 = centred_interval(point, members, (0.1, 0.9), scale=2.0)
     assert lo2[0] < lo1[0] < point[0] < hi1[0] < hi2[0]
     assert np.isclose(logit(hi2)[0] - logit(point)[0], 2 * (logit(hi1)[0] - logit(point)[0]))
+
+
+def test_export_and_verify_text_roundtrip(tmp_path):
+    from vcmc.audit.log import verify_text
+    log = AuditLog(tmp_path / "a.jsonl")
+    for i in range(3):
+        log.append("e", {"i": i}, "c1")
+    ok, msg, n, head = verify_text(log.export_text())
+    assert ok and n == 3 and head == log.head()
+    tampered = log.export_text().replace('"i": 1', '"i": 7')
+    assert not verify_text(tampered)[0]
+    truncated = "\n".join(log.export_text().splitlines()[1:])
+    assert not verify_text(truncated)[0]
+
+
+def test_verify_text_rejects_garbage():
+    from vcmc.audit.log import verify_text
+    assert not verify_text("not json")[0]
+    assert not verify_text('{"a": 1}')[0]
+    assert verify_text("")[:3] == (True, "ok", 0)

@@ -49,7 +49,7 @@ flowchart LR
 | Tools | `src/vcmc/tools/` | Same input → identical facts (tested); no tool writes state |
 | RAG | `src/vcmc/rag/` | Chunk IDs = `DOC:D<art>.K<clause>[.<point>]`, shared with tool citations; injected-instruction chunks are never cited |
 | Memo | `src/vcmc/memo/` | Ledger is the only interface to the LLM; nothing reaches the user without `verify()` passing |
-| Audit | `src/vcmc/audit/` | Append-only JSONL with a hash chain; `verify()` detects edits and deletions |
+| Audit | `src/vcmc/audit/` | Append-only JSONL with a hash chain; `verify()` detects edits and deletions; `verify_text()` checks an exported copy against its head hash. Storage is a local file (temporary on the hosted demo) |
 | UI / API | `app/`, `src/vcmc/api/` | Thin layers over the same tools; no separate logic |
 
 ## Two LLM paths (plan §4b.6)

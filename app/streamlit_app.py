@@ -23,7 +23,7 @@ import ui  # noqa: E402
 ui = importlib.reload(ui)   # hosted Streamlit keeps imported modules across redeploys; always use the current ui.py
 
 from vcmc.agent.analyst import AnthropicAnalyst, RuleBasedAnalyst, ToolBox  # noqa: E402
-from vcmc.audit.log import AuditLog  # noqa: E402
+from vcmc.audit.log import AuditLog, verify_text  # noqa: E402
 from vcmc.config import ROOT, config_hash, load_config  # noqa: E402
 from vcmc.decision.overrides import Override, OverrideRejected, validate  # noqa: E402
 from vcmc.memo.llm import AnthropicLLM, MockLyingLLM  # noqa: E402
@@ -423,8 +423,27 @@ if PAGE == "Audit & overrides":
     with right:
         st.markdown(ui.section("Audit trail"), unsafe_allow_html=True)
         ok, msg = AUDIT.verify()
-        st.markdown(ui.pill("Hash chain intact" if ok else f"Chain broken: {msg}", "ok" if ok else "bad"),
+        n_all = len(AUDIT.records())
+        st.markdown(ui.pill("Hash chain intact" if ok else f"Chain broken: {msg}", "ok" if ok else "bad")
+                    + ui.pill(f"{n_all} records") + ui.pill(f"head {AUDIT.head()[:12]}"),
                     unsafe_allow_html=True)
+        st.warning("**Demo storage is temporary.** This log is a file on the demo server and is wiped whenever the "
+                   "app restarts or goes to sleep. Download it to keep a copy; the hash chain lets anyone check "
+                   "later that the copy is complete and unaltered. A production deployment would write to "
+                   "append-only storage (a database without update/delete rights, or a WORM bucket).")
+        dl, up = st.columns(2)
+        with dl:
+            st.download_button("Download full log (.jsonl)", AUDIT.export_text() or "",
+                               file_name="vcmc_audit_log.jsonl", mime="application/x-ndjson",
+                               use_container_width=True, disabled=n_all == 0)
+        with up:
+            f = st.file_uploader("Verify an exported log", type=["jsonl", "txt"])
+        if f is not None:
+            v_ok, v_msg, v_n, v_head = verify_text(f.getvalue().decode("utf-8", errors="replace"))
+            if v_ok:
+                st.success(f"Uploaded log verified: {v_n} records, chain intact, head {v_head[:12]}.")
+            else:
+                st.error(f"Uploaded log fails verification: {v_msg}.")
         recs = AUDIT.for_case(case["case_id"])
         if recs:
             st.dataframe(pd.DataFrame([{"#": x["seq"], "Time (UTC)": x["at"].replace("T", " ")[:19],

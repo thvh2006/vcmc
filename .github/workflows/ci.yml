@@ -4,10 +4,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11"]   # 3.9 = local dev venv, 3.11 = Streamlit Community Cloud
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
+        with: {python-version: "${{ matrix.python }}"}
       - run: pip install -r requirements.txt && pip install -e .
       - run: make PY=python lint
       - name: Download data (CC BY 4.0, verified by checksum)
