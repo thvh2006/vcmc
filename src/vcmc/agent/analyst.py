@@ -238,8 +238,10 @@ class RuleBasedAnalyst:
 
     def _ids(self, q: str) -> list[str]:
         ql = q.lower()
+        def has(word: str) -> bool:   # whole words only ("eta" must not match inside "beta")
+            return re.search(rf"\b{re.escape(word.lower())}\b", ql) is not None
         return [cid for cid, c in self.tb.cases.items()
-                if cid in ql or c["borrower_name"].lower() in ql or c["borrower_name"].split()[-1].lower() in ql]
+                if has(cid) or has(c["borrower_name"]) or has(c["borrower_name"].split()[-1])]
 
     def ask(self, question: str) -> AgentResult:
         ql, ids = question.lower(), self._ids(question)

@@ -59,7 +59,7 @@ def test_bad_case_is_422(client):
 
 
 def test_all_sample_cases_exist():
-    assert len(glob.glob("data/sample_cases/*.json")) == 6
+    assert len(glob.glob("data/sample_cases/*.json")) == 7
 
 
 def test_analyst_endpoint(client):

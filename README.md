@@ -57,7 +57,7 @@ make api      # FastAPI       → http://localhost:8000/docs
 No API key is needed: without one, the app writes memos with the deterministic template. For LLM mode, set `ANTHROPIC_API_KEY` (model `claude-opus-5-5`), then run the smoke test `python -m eval.real_llm_smoke --n 20`. Docker and hosting: [docs/deploy.md](docs/deploy.md).
 
 ### App tabs
-1. **Case input**: six sample cases (real financials + synthetic facility data), editable JSON.
+1. **Case input**: seven sample cases (two approve, four refer, one decline) (real financials + synthetic facility data), editable JSON.
 2. **Score & drivers**: PD with uncertainty range, decision band, rules hit, reason codes by concept group, what-if on amount.
 3. **Policy Q&A**: ask in English or Vietnamese. Answers quote the clause verbatim, abstain when unsupported, and warn on amended sources.
 4. **Memo**: template, a deliberately error-prone mock LLM (to watch the verifier work), or Claude.

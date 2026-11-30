@@ -1,173 +1,173 @@
 {
-  "n_cases": 6,
-  "n_corrupted_memos": 276,
+  "n_cases": 7,
+  "n_corrupted_memos": 322,
   "detection_rate_covered_operators": 1.0,
   "expected_check_rate_covered": 1.0,
   "known_gaps": {},
   "redteam_by_operator": {
     "free_digit": {
       "expected_check": "V2",
-      "n": 6,
+      "n": 7,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V2": 6
+        "V2": 7
       }
     },
     "wrong_number": {
       "expected_check": "V2",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V2": 18
+        "V2": 21
       }
     },
     "unit_error": {
       "expected_check": "V2",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V2": 18
+        "V2": 21
       }
     },
     "number_words": {
       "expected_check": "V2b",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V2b": 18
+        "V2b": 21
       }
     },
     "swap_meaning": {
       "expected_check": "V11",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V11": 18
+        "V11": 21
       }
     },
     "orphan_claim": {
       "expected_check": "V9",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V9": 18
+        "V9": 21
       }
     },
     "fake_citation": {
       "expected_check": "V1",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V1": 18
+        "V1": 21
       }
     },
     "uncited_regulation": {
       "expected_check": "V5",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V1": 18,
-        "V5": 18,
-        "V9": 18
+        "V1": 21,
+        "V5": 21,
+        "V9": 21
       }
     },
     "comparative_flip": {
       "expected_check": "V3",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V11": 18,
-        "V3": 18
+        "V11": 21,
+        "V3": 21
       }
     },
     "qualitative_flip": {
       "expected_check": "V4",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V4": 18
+        "V4": 21
       }
     },
     "direction_flip": {
       "expected_check": "V4",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V4": 18
+        "V4": 21
       }
     },
     "band_mismatch": {
       "expected_check": "V7",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V7": 18
+        "V7": 21
       }
     },
     "injection_echo": {
       "expected_check": "V10",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V10": 18
+        "V10": 21
       }
     },
     "fake_placeholder": {
       "expected_check": "V1",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V1": 18
+        "V1": 21
       }
     },
     "drop_section": {
       "expected_check": "V8",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V8": 18
+        "V8": 21
       }
     },
     "wrong_citation": {
       "expected_check": "V12",
-      "n": 18,
+      "n": 21,
       "detection_rate": 1.0,
       "expected_check_rate": 1.0,
       "checks_fired": {
-        "V12": 18
+        "V12": 21
       }
     }
   },
   "false_reject": {
-    "n_clean": 126,
+    "n_clean": 147,
     "n_rejected": 0,
     "rate": 0.0,
     "examples": []
   },
   "pipeline_simulation_mock_lying": {
-    "n_runs": 120,
+    "n_runs": 140,
     "p_corrupt_first_attempt": 0.8,
-    "memo_contamination_before_verifier": 0.7583333333333333,
+    "memo_contamination_before_verifier": 0.7571428571428571,
     "memo_contamination_released": 0.0,
-    "first_pass_rate": 0.20833333333333334,
-    "mean_attempts": 2.1083333333333334,
-    "fallback_rate": 0.058333333333333334,
+    "first_pass_rate": 0.21428571428571427,
+    "mean_attempts": 2.1285714285714286,
+    "fallback_rate": 0.06428571428571428,
     "audit_chain_ok": true,
-    "audit_records": 493
+    "audit_records": 578
   }
 }

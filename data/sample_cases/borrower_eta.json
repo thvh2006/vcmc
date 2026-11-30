@@ -1,0 +1,86 @@
+{
+  "case_id": "borrower_eta",
+  "borrower_name": "Borrower Eta",
+  "fiscal_year": 2016,
+  "sic_division": "G",
+  "scenario_label": "highest financial risk + tax enforcement, tax arrears, bad related parties (decline)",
+  "data_provenance": {
+    "financials": "REAL (US listed company, anonymized; USD thousand)",
+    "nonfinancial": "SYNTHETIC",
+    "facility": "SYNTHETIC",
+    "debt_status": "SYNTHETIC"
+  },
+  "financials": {
+    "current": {
+      "current_assets": 4996.0,
+      "total_assets": 9362.0,
+      "cogs": 17485.0,
+      "lt_debt": 3808.0,
+      "dep_amort": 375.0,
+      "ebit": -1877.0,
+      "ebitda": -1502.0,
+      "gross_profit": 4653.0,
+      "inventory": 3959.0,
+      "current_liabilities": 4681.0,
+      "net_income": -2221.0,
+      "retained_earnings": -7064.0,
+      "receivables": 466.0,
+      "revenue": 22138.0,
+      "market_value": 746.86,
+      "total_liabilities": 13186.0,
+      "operating_expenses": 23640.0
+    },
+    "prior": {
+      "current_assets": 6045.0,
+      "total_assets": 11337.0,
+      "cogs": 19190.0,
+      "lt_debt": 2272.0,
+      "dep_amort": 422.0,
+      "ebit": -1417.0,
+      "ebitda": -995.0,
+      "gross_profit": 5956.0,
+      "inventory": 5172.0,
+      "current_liabilities": 5438.0,
+      "net_income": -1129.0,
+      "retained_earnings": -5209.0,
+      "receivables": 419.0,
+      "revenue": 25146.0,
+      "market_value": 1808565.0,
+      "total_liabilities": 13293.0,
+      "operating_expenses": 26141.0
+    }
+  },
+  "nonfinancial": {
+    "firm_age_years": 2,
+    "employee_count_log": 5.2,
+    "tax_enforcement_36m": 3,
+    "tax_arrears_36m": 3,
+    "tax_events_12m": 1,
+    "related_party_bad_count": 3,
+    "business_outlook_score": 1,
+    "repayment_source_score": 1,
+    "industry_cycle_flag": 1,
+    "legal_form": "private",
+    "industry_l1": "real_estate",
+    "audit_opinion": "none_or_adverse"
+  },
+  "facility": {
+    "amount": 30000,
+    "existing_debt_at_bank": 0,
+    "product_group": "term_loan",
+    "purpose": "refinancing",
+    "collateral_type": "none",
+    "revolving_flag": 1,
+    "n_prior_facilities": 0,
+    "is_new_to_bank": 1
+  },
+  "debt_status": {
+    "days_past_due": 0
+  },
+  "collateral": [
+    {
+      "type": "real_estate",
+      "value": 8000
+    }
+  ]
+}

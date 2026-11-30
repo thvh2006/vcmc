@@ -167,7 +167,7 @@ def decision_card(band: str, model_band: str, reasons: list[str]) -> str:
 def pd_chart(pd_pt: float, lo: float, hi: float, approve_below: float, pd_star: float,
              fin_pd: float | None = None) -> alt.LayerChart:
     """PD range against the decision thresholds, with coloured zones."""
-    top = max(hi, pd_star) * 1.35
+    top = min(max(hi, pd_star) * 1.35, 1.0)
     zones = pd.DataFrame([
         {"x0": 0, "x1": approve_below, "zone": "Approve"},
         {"x0": approve_below, "x1": pd_star, "zone": "Refer"},
@@ -177,11 +177,12 @@ def pd_chart(pd_pt: float, lo: float, hi: float, approve_below: float, pd_star: 
     x = alt.X("x0:Q", title="Probability of default (%)", scale=alt.Scale(domain=[0, top * 100], nice=False))
     base_zones = alt.Chart(zones.assign(x0=zones.x0 * 100, x1=zones.x1 * 100)).mark_rect(opacity=1).encode(
         x=x, x2="x1:Q", color=alt.Color("zone:N", scale=scale, legend=alt.Legend(orient="top", title=None)))
-    rules = pd.DataFrame([{"x": approve_below * 100, "t": f"Approve below {approve_below:.2%}"},
-                          {"x": pd_star * 100, "t": f"Break-even PD* {pd_star:.2%}"}])
+    rules = pd.DataFrame([{"x": approve_below * 100, "t": f"Approve below {approve_below:.2%}", "row": 2},
+                          {"x": pd_star * 100, "t": f"Break-even PD* {pd_star:.2%}", "row": 16}])
     r = alt.Chart(rules).mark_rule(color="#7A8BA3", strokeDash=[4, 3]).encode(x="x:Q")
-    rt = alt.Chart(rules).mark_text(align="left", dx=4, baseline="top", fontSize=11, color="#41536B").encode(
-        x="x:Q", y=alt.value(2), text="t:N")
+    txt = dict(align="left", dx=4, baseline="top", fontSize=11, color="#41536B")
+    rt = (alt.Chart(rules.iloc[[0]]).mark_text(**txt).encode(x="x:Q", y=alt.value(2), text="t:N")
+          + alt.Chart(rules.iloc[[1]]).mark_text(**txt).encode(x="x:Q", y=alt.value(17), text="t:N"))
     rows = [{"lo": lo * 100, "hi": hi * 100, "pt": pd_pt * 100, "y": "Facility PD (SYNTHETIC)"}]
     if fin_pd is not None:
         rows.append({"lo": fin_pd * 100, "hi": fin_pd * 100, "pt": fin_pd * 100, "y": "Financial PD (real model)"})

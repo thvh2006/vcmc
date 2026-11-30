@@ -87,13 +87,40 @@ def band_of(case_json: str) -> str:
     return score_case(json.loads(case_json), CFG, bundle()).fact("decision_band").value
 
 
-DOT = {"approve": "🟢", "refer": "🟠", "decline": "🔴"}
+BAND_COLOURS = {"approve": ("#1B7F4B", "#E6F4EC"), "refer": ("#B76E00", "#FFF4E0"), "decline": ("#B42318", "#FDECEA")}
+
+
+def borrower_css(bands: dict, active: str) -> str:
+    rules = []
+    for cid_, band_ in bands.items():
+        fg, bg = BAND_COLOURS.get(band_, ("#41536B", "#F6F8FB"))
+        on = cid_ == active
+        rules.append(
+            f"div.st-key-case_{cid_} div.stButton > button {{border:1px solid {fg}55 !important;"
+            f" border-left:7px solid {fg} !important;"
+            f" background:{fg if on else bg} !important; justify-content:flex-start !important;"
+            f" box-shadow:{'0 6px 16px ' + fg + '55' if on else '0 1px 2px rgba(16,24,40,.06)'} !important;}}"
+            f"div.st-key-case_{cid_} div.stButton > button p {{color:{'#fff' if on else fg} !important;"
+            f" font-weight:700 !important; font-size:.88rem !important; text-align:left; white-space:nowrap;}}"
+            f"div.st-key-case_{cid_} div.stButton > button:hover {{filter:brightness(.96);"
+            f" transform:translateX(3px);}}")
+    return "<style>" + "".join(rules) + "</style>"
+
 
 with st.sidebar:
     st.markdown("### Borrowers")
-    cid = st.radio("Sample borrower", list(SAMPLES), label_visibility="collapsed",
-                   format_func=lambda k: f"{DOT.get(band_of(json.dumps(SAMPLES[k])), '⚪')}  "
-                                         f"{SAMPLES[k]['borrower_name']}")
+    bands = {k: band_of(json.dumps(v)) for k, v in SAMPLES.items()}
+    st.markdown("".join(f'<span class="vc-pill" style="background:{BAND_COLOURS[b_][1]}; color:{BAND_COLOURS[b_][0]};'
+                        f' border-color:{BAND_COLOURS[b_][0]}55">{b_.title()}</span>'
+                        for b_ in ("approve", "refer", "decline")), unsafe_allow_html=True)
+    if "cid" not in st.session_state:
+        st.session_state["cid"] = next(iter(SAMPLES))
+    for k in SAMPLES:
+        if st.button(f"{SAMPLES[k]['borrower_name']}  ·  {bands[k].title()}", key=f"case_{k}",
+                     use_container_width=True):
+            st.session_state["cid"] = k
+    cid = st.session_state["cid"]
+    st.markdown(borrower_css(bands, cid), unsafe_allow_html=True)
     st.caption(SAMPLES[cid]["scenario_label"].capitalize())
     if st.session_state.get("base_case") != cid:
         st.session_state.update(base_case=cid, case=SAMPLES[cid])

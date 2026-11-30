@@ -119,6 +119,7 @@ def test_sample_case_paths(bundle, cfg):
     assert "hard_stop:tax_enforcement_36m" in by["borrower_delta"].details["rules"]["hard_stops"]
     assert "hard_stop:debt_group" in by["borrower_zeta"].details["rules"]["hard_stops"]
     assert by["borrower_zeta"].fact("decision_band").value != "approve"
+    assert by["borrower_eta"].fact("decision_band").value == "decline"      # at least one declined demo case
 
 
 def test_score_case_rejects_incomplete(bundle, cfg):

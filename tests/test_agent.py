@@ -76,3 +76,9 @@ def test_anthropic_agent_needs_key(setup, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
     with pytest.raises(RuntimeError):
         AnthropicAnalyst(ToolBox(*setup))
+
+
+def test_name_matching_uses_whole_words(setup):
+    tb = ToolBox(*setup)
+    ids = RuleBasedAnalyst(tb)._ids("What is the decision for Borrower Beta?")
+    assert ids == ["borrower_beta"]          # "eta" inside "beta" must not match Borrower Eta
