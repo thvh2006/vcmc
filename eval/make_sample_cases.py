@@ -29,8 +29,14 @@ def pick(df, te, q=None, defaulted=False):
     b = load_bundle()
     p = b.fin.predict_pd(te)
     # clean = passes the accounting identities AND has no cell the thousands-separator repair would change
-    frac = (te[ITEMS].abs() % 1 > 1e-9).any(axis=1).to_numpy()
-    clean = ~te["_acct_violation"].to_numpy() & ~frac
+    # market_value is excluded: its units differ across rows (mostly decimals), it is range-checked below instead
+    frac = (te[[c for c in ITEMS if c != "market_value"]].abs() % 1 > 1e-9).any(axis=1).to_numpy()
+    # and plausible headline ratios (market value units are inconsistent in the source; see limitations)
+    base_ok = (te["mv_equity_to_liab"].between(0.01, 50) & te["current_ratio"].between(0.1, 10)
+               & te["liab_to_assets"].between(0.05, 2.0) & te["mv_growth"].fillna(0).between(-1.0, 5)).to_numpy()
+    # firms about to fail legitimately have very negative ROA, so the ROA bound applies to the others only
+    plausible = base_ok & (te["roa"].between(-0.5, 0.5).to_numpy() | defaulted)
+    clean = ~te["_acct_violation"].to_numpy() & ~frac & plausible
     if defaulted:
         idx = np.where((te[us.TARGET].to_numpy() == 1) & clean)[0]
         return int(idx[np.argsort(p[idx])][len(idx) // 2])

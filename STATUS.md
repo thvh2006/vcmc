@@ -61,6 +61,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |
 
 ### Known weak spots
+- **Market value units are inconsistent in the source** (about half the rows look like millions vs thousands). The top model features are affected; a normalisation + retrain experiment is the next modelling step.
 - **RAG:** numeric (58%) and definitional (62%) questions; English questions on amended provisions abstain.
 - **V12** checks citation *topic*, not meaning.
 - **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic).

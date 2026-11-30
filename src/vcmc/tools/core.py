@@ -10,6 +10,7 @@ from vcmc.config import ROOT, config_hash, load_config
 from vcmc.data.us_features import FEATURES_US
 from vcmc.decision.bands import band, params_from_config
 from vcmc.decision.rules import apply_rules
+from vcmc.labels import FEATURE_LABEL
 from vcmc.models.explain import calibrate_contributions, contributions, group_reason_codes
 from vcmc.tools.case import feature_row, validate_case
 from vcmc.tools.debt_classification import classify_debt_group
@@ -111,8 +112,8 @@ def explain_case(case: dict, cfg: dict | None = None, bundle=None, k: int = 3) -
         i = r["rank"]
         facts += [Fact(f"driver_{i}_group", r["concept_group"], "label", "explain_case", v, "Concept group"),
                   Fact(f"driver_{i}_direction", r["direction"], "label", "explain_case", v, "Effect on risk"),
-                  Fact(f"driver_{i}_feature", r["lead_definition"] or r["lead_feature"], "text", "explain_case", v,
-                       "Leading ratio (definition)"),
+                  Fact(f"driver_{i}_feature", FEATURE_LABEL.get(r["lead_feature"], r["lead_feature"]), "text",
+                       "explain_case", v, "Leading ratio"),
                   Fact(f"driver_{i}_contribution", r["contribution_logit"], "logit", "explain_case", v,
                        "Contribution to financial log-odds")]
     return ToolResult("explain_case", facts, [], {"codes": codes, "base_logit": base})
