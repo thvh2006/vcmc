@@ -29,44 +29,101 @@ SECTOR = {"A": "Agriculture", "B": "Mining", "C": "Construction", "D": "Manufact
 
 CSS = """
 <style>
-.block-container {padding-top: 3.4rem; padding-bottom: 3rem; max-width: 1250px;}
-h1, h2, h3 {letter-spacing: -0.01em;}
-.vc-header {display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:.4rem;}
-.vc-title {font-size:1.65rem; font-weight:700; color:#14213D; margin:0;}
-.vc-sub {color:#5B6B82; font-size:.95rem; margin-top:.15rem;}
-.vc-pill {display:inline-block; padding:.18rem .6rem; border-radius:999px; font-size:.75rem; font-weight:600;
-          border:1px solid #D5DEEA; background:#fff; color:#41536B; margin-right:.35rem; white-space:nowrap;}
+.block-container {padding-top: 2.6rem; padding-bottom: 3rem; max-width: 1280px;}
+h1, h2, h3, h4 {letter-spacing: -0.01em; color:#14213D;}
+/* ---------- hero */
+.vc-hero {background: linear-gradient(120deg, #14365C 0%, #1F4E79 45%, #2A7AA8 100%); color:#fff;
+          border-radius:18px; padding:1.3rem 1.6rem 1.2rem 1.6rem; margin-bottom:.9rem;
+          box-shadow:0 10px 30px rgba(20,54,92,.25); position:relative; overflow:hidden;}
+.vc-hero:after {content:""; position:absolute; right:-80px; top:-80px; width:260px; height:260px;
+                border-radius:50%; background:rgba(255,255,255,.07);}
+.vc-hero h1 {color:#fff; font-size:1.7rem; margin:0 0 .25rem 0; font-weight:750;}
+.vc-hero p {color:#D8E6F5; margin:0 0 .9rem 0; font-size:.95rem; max-width:760px;}
+.vc-stats {display:flex; gap:.7rem; flex-wrap:wrap;}
+.vc-stat {background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:12px;
+          padding:.45rem .8rem; min-width:130px; backdrop-filter: blur(4px);}
+.vc-stat b {display:block; font-size:1.15rem; color:#fff;} .vc-stat span {font-size:.74rem; color:#CFE0F2;}
+.vc-banner {background:#FFF8E6; border:1px solid #F2DDA4; color:#6B4E00; padding:.5rem .9rem; border-radius:10px;
+            font-size:.84rem; margin:.2rem 0 .9rem 0;}
+/* ---------- pills */
+.vc-pill {display:inline-block; padding:.2rem .62rem; border-radius:999px; font-size:.75rem; font-weight:600;
+          border:1px solid #D5DEEA; background:#fff; color:#41536B; margin:0 .35rem .3rem 0; white-space:nowrap;}
 .vc-pill.syn {background:#F3EEFF; color:#5B3FA8; border-color:#DCD0FA;}
 .vc-pill.warn {background:#FFF4E0; color:#8A4B00; border-color:#F5D9A8;}
 .vc-pill.bad {background:#FDECEA; color:#9B1C12; border-color:#F5C2BC;}
 .vc-pill.ok {background:#E6F4EC; color:#155E39; border-color:#BFE3CD;}
-.vc-banner {background:#FFF8E6; border:1px solid #F2DDA4; color:#6B4E00; padding:.55rem .9rem; border-radius:10px;
-            font-size:.85rem; margin:.4rem 0 1rem 0;}
-.vc-card {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:1rem 1.15rem;
-          box-shadow:0 1px 2px rgba(16,24,40,.04); min-height:148px;}
-.vc-card h4 {margin:0 0 .35rem 0; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:#5B6B82;}
-.vc-kpi {font-size:1.7rem; font-weight:700; color:#14213D; line-height:1.15;}
-.vc-kpi-sub {font-size:.8rem; color:#6B7A90; margin-top:.2rem;}
-.vc-decision {border-radius:16px; padding:1.1rem 1.3rem; border:1px solid; display:flex; flex-direction:column;
-              gap:.35rem; min-height:148px;}
-.vc-decision .label {font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; opacity:.85;}
-.vc-decision .band {font-size:1.6rem; font-weight:750;}
+/* ---------- cards */
+.vc-card {background:#fff; border:1px solid #E1E8F0; border-radius:16px; padding:1rem 1.15rem;
+          box-shadow:0 1px 3px rgba(16,24,40,.06); min-height:150px; transition: all .18s ease;
+          border-top:4px solid var(--accent, #1F4E79);}
+.vc-card:hover {transform: translateY(-2px); box-shadow:0 10px 24px rgba(16,24,40,.10);}
+.vc-card h4 {margin:0 0 .35rem 0; font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; color:#5B6B82;}
+.vc-kpi {font-size:1.85rem; font-weight:750; color:#14213D; line-height:1.15;}
+.vc-kpi-sub {font-size:.8rem; color:#6B7A90; margin-top:.25rem;}
+.vc-decision {border-radius:18px; padding:1.1rem 1.3rem; border:1px solid; display:flex; flex-direction:column;
+              gap:.3rem; min-height:150px; box-shadow:0 6px 18px rgba(16,24,40,.08);}
+.vc-decision .label {font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; opacity:.9;}
+.vc-decision .band {font-size:1.75rem; font-weight:800; display:flex; align-items:center; gap:.5rem;}
+.vc-decision .icon {display:inline-flex; width:2rem; height:2rem; border-radius:50%; align-items:center;
+                    justify-content:center; color:#fff; font-size:1.05rem;}
 .vc-decision .why {font-size:.9rem;}
-.vc-quote {border-left:4px solid #1F4E79; background:#fff; padding:.8rem 1rem; border-radius:0 10px 10px 0;
-           color:#14213D; font-size:.95rem; margin:.4rem 0;}
+.vc-section {font-size:1.12rem; font-weight:700; color:#14213D; margin:1.2rem 0 .5rem 0;
+             display:flex; align-items:center; gap:.5rem;}
+.vc-section:before {content:""; width:5px; height:1.1rem; border-radius:3px; background:#2A7AA8;}
+.vc-quote {border-left:4px solid #2A7AA8; background:#fff; padding:.85rem 1rem; border-radius:0 12px 12px 0;
+           color:#14213D; font-size:.95rem; margin:.4rem 0; box-shadow:0 1px 3px rgba(16,24,40,.06);}
 .vc-source {font-size:.82rem; color:#41536B; margin-bottom:.8rem;}
-.vc-doc {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:1.6rem 2rem;
-         box-shadow:0 2px 8px rgba(16,24,40,.06); font-size:.96rem; line-height:1.6; color:#1D2939;}
-.vc-doc h3 {font-size:1.02rem; color:#1F4E79; border-bottom:1px solid #EAF0F7; padding-bottom:.25rem;
-            margin:1.1rem 0 .5rem 0;}
+.vc-doc {background:#fff; border:1px solid #E1E8F0; border-radius:16px; padding:1.7rem 2.1rem;
+         box-shadow:0 6px 20px rgba(16,24,40,.08); font-size:.96rem; line-height:1.65; color:#1D2939;}
+.vc-doc h3 {font-size:1.02rem; color:#1F4E79; border-bottom:2px solid #EAF0F7; padding-bottom:.3rem;
+            margin:1.15rem 0 .5rem 0;}
 .vc-doc .meta {color:#6B7A90; font-size:.82rem;}
 .vc-doc ul {padding-left:1.1rem;} .vc-doc li {margin-bottom:.35rem; font-size:.86rem; color:#41536B;}
 .vc-muted {color:#6B7A90; font-size:.85rem;}
+.vc-delta-up {color:#B42318; font-weight:700;} .vc-delta-down {color:#1B7F4B; font-weight:700;}
+/* ---------- buttons: look like buttons */
+.stButton > button, [data-testid="stFormSubmitButton"] > button, [data-testid="stDownloadButton"] > button {
+  border-radius:11px !important; font-weight:650 !important; padding:.55rem 1.15rem !important;
+  border:1px solid #BFD0E6 !important; background:#FFFFFF !important; color:#1F4E79 !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.06), 0 2px 6px rgba(31,78,121,.10) !important;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease !important;}
+.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover,
+[data-testid="stDownloadButton"] > button:hover {
+  transform: translateY(-2px); box-shadow:0 8px 18px rgba(31,78,121,.22) !important;
+  border-color:#1F4E79 !important; background:#F2F7FC !important;}
+.stButton > button:active, [data-testid="stFormSubmitButton"] > button:active {transform: translateY(0);}
+button[kind="primary"], button[kind="primaryFormSubmit"] {
+  background: linear-gradient(135deg, #1F4E79 0%, #2A7AA8 100%) !important; color:#fff !important;
+  border:none !important; box-shadow:0 6px 16px rgba(31,78,121,.35) !important;}
+button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover {
+  filter: brightness(1.08); background: linear-gradient(135deg, #1F4E79 0%, #2A7AA8 100%) !important;
+  box-shadow:0 10px 22px rgba(31,78,121,.42) !important;}
+button[kind="primary"] p, button[kind="primaryFormSubmit"] p {color:#fff !important;}
+/* ---------- section navigation (segmented control) */
+div[data-testid="stButtonGroup"] {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:.35rem;
+  box-shadow:0 2px 10px rgba(16,24,40,.06); margin:.2rem 0 1rem 0; width:fit-content;}
+button[kind="segmented_control"], button[kind="segmented_controlActive"] {
+  border:none !important; border-radius:10px !important; padding:.5rem 1.05rem !important;
+  transition: all .15s ease !important;}
+button[kind="segmented_control"]:hover {background:#EEF4FB !important;}
+button[kind="segmented_controlActive"] {background: linear-gradient(135deg, #1F4E79, #2A7AA8) !important;
+  box-shadow:0 4px 12px rgba(31,78,121,.30) !important;}
+button[kind="segmented_controlActive"] p {color:#fff !important;}
+button[kind="segmented_control"] p, button[kind="segmented_controlActive"] p {font-weight:650; font-size:.93rem;}
+/* ---------- pills (chips) */
+button[kind="pills"], button[kind="pillsActive"] {border-radius:999px !important; padding:.35rem .9rem !important;
+  border:1px solid #BFD0E6 !important; background:#fff !important; box-shadow:0 1px 3px rgba(16,24,40,.06);
+  transition: all .12s ease !important;}
+button[kind="pills"]:hover {transform: translateY(-1px); border-color:#1F4E79 !important;
+  background:#F2F7FC !important;}
+button[kind="pillsActive"] {background:#1F4E79 !important; border-color:#1F4E79 !important;}
+button[kind="pillsActive"] p {color:#fff !important;}
 [data-testid="stSidebar"] {background:#FFFFFF; border-right:1px solid #E1E8F0;}
-div[data-testid="stTabs"] button p {font-size:.95rem; font-weight:600;}
-div[data-testid="stButtonGroup"] {margin:.2rem 0 1.1rem 0;}
-div[data-testid="stButtonGroup"] button {padding:.45rem 1rem;}
-div[data-testid="stButtonGroup"] button p {font-weight:600; font-size:.92rem;}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:.45rem .55rem; border-radius:10px; margin-bottom:.2rem;
+  border:1px solid transparent; transition: all .12s ease; width:100%;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#F2F7FC; border-color:#D5E2F0;}
+div[data-testid="stMetric"] {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:.8rem 1rem;
+  box-shadow:0 1px 3px rgba(16,24,40,.06);}
 </style>
 """
 
@@ -79,17 +136,31 @@ def pill(text: str, kind: str = "") -> str:
     return f'<span class="vc-pill {kind}">{esc(text)}</span>'
 
 
-def card(title: str, value: str, sub: str = "", extra: str = "") -> str:
-    return (f'<div class="vc-card"><h4>{esc(title)}</h4><div class="vc-kpi">{esc(value)}</div>'
-            f'<div class="vc-kpi-sub">{sub}</div>{extra}</div>')
+def card(title: str, value: str, sub: str = "", extra: str = "", accent: str = "#1F4E79") -> str:
+    return (f'<div class="vc-card" style="--accent:{accent}"><h4>{esc(title)}</h4><div class="vc-kpi">{esc(value)}'
+            f'</div><div class="vc-kpi-sub">{sub}</div>{extra}</div>')
+
+
+def section(title: str) -> str:
+    return f'<div class="vc-section">{esc(title)}</div>'
+
+
+def hero(stats: list[tuple[str, str]]) -> str:
+    chips = "".join(f'<div class="vc-stat"><b>{esc(v)}</b><span>{esc(k)}</span></div>' for k, v in stats)
+    return ('<div class="vc-hero"><h1>Verifiable Credit Memo Copilot</h1>'
+            '<p>Corporate credit scoring, policy look-up and credit memos in which every number is traced to a '
+            'deterministic tool and checked by a verifier before anyone sees it.</p>'
+            f'<div class="vc-stats">{chips}</div></div>')
 
 
 def decision_card(band: str, model_band: str, reasons: list[str]) -> str:
     fg, bg, label = BAND_STYLE[band]
     why = " · ".join(esc(r) for r in reasons) if reasons else "Cost-based band; no rule changed it."
     changed = f" (model band: {esc(model_band)})" if model_band != band else ""
-    return (f'<div class="vc-decision" style="background:{bg}; border-color:{fg}33; color:{fg}">'
-            f'<div class="label">Recommended decision{changed}</div><div class="band">{label}</div>'
+    icon = {"approve": "✓", "refer": "!", "decline": "✕"}[band]
+    return (f'<div class="vc-decision" style="background:{bg}; border-color:{fg}44; color:{fg}">'
+            f'<div class="label">Recommended decision{changed}</div>'
+            f'<div class="band"><span class="icon" style="background:{fg}">{icon}</span>{label}</div>'
             f'<div class="why" style="color:#1D2939">{why}</div></div>')
 
 
@@ -198,3 +269,27 @@ def driver_bars_html(codes: list[dict]) -> str:
     legend = (f'<div class="vc-muted" style="margin-top:.4rem">{pill("Raises risk", "bad")}'
               f'{pill("Lowers risk", "ok")} Contribution to the financial log-odds</div>')
     return '<div class="vc-card">' + "".join(rows) + legend + "</div>"
+
+
+def ratio_bars_html(contrib: dict, values: dict) -> str:
+    """Top individual ratio contributions as diverging HTML bars with hover tooltips."""
+    if not contrib:
+        return ""
+    m = max(abs(v) for v in contrib.values()) or 1.0
+    rows = []
+    for name, v in contrib.items():
+        w = 46 * abs(v) / m
+        up = v > 0
+        color = "#D9534F" if up else "#2E8B57"
+        raw = values.get(name)
+        raw_txt = "n/a" if raw is None or raw != raw else f"{raw:.3g}"
+        tip = f"{FEATURE_LABEL.get(name, name)}: value {raw_txt}, contribution {v:+.3f}"
+        rows.append(
+            f'<div title="{esc(tip)}" style="display:flex; align-items:center; gap:.8rem; margin:.3rem 0">'
+            f'<div style="width:190px; font-size:.86rem; color:#14213D">{esc(FEATURE_LABEL.get(name, name))}</div>'
+            f'<div style="position:relative; flex:1; height:24px; background:#F6F8FB; border-radius:6px">'
+            f'<div style="position:absolute; left:50%; top:0; bottom:0; width:1px; background:#B8C4D6"></div>'
+            f'<div style="position:absolute; top:4px; height:16px; border-radius:4px; background:{color};'
+            f'{"left:50%" if up else f"left:{50 - w:.1f}%"}; width:{w:.1f}%"></div></div>'
+            f'<div style="width:110px; font-size:.8rem; color:#41536B">{v:+.2f} · {esc(raw_txt)}</div></div>')
+    return '<div class="vc-card">' + "".join(rows) + "</div>"
