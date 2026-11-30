@@ -10,6 +10,7 @@ import numpy as np
 from eval.model_eval_us import load_frames
 from vcmc.config import ROOT, load_config
 from vcmc.data import us
+from vcmc.data.repair import ITEMS
 from vcmc.tools.case import RAW_ITEMS
 from vcmc.tools.core import load_bundle
 
@@ -27,7 +28,9 @@ def pick(df, te, q=None, defaulted=False):
     """Pick a test-period row at a PD quantile, among rows that pass the accounting-identity checks only."""
     b = load_bundle()
     p = b.fin.predict_pd(te)
-    clean = ~te["_acct_violation"].to_numpy()
+    # clean = passes the accounting identities AND has no cell the thousands-separator repair would change
+    frac = (te[ITEMS].abs() % 1 > 1e-9).any(axis=1).to_numpy()
+    clean = ~te["_acct_violation"].to_numpy() & ~frac
     if defaulted:
         idx = np.where((te[us.TARGET].to_numpy() == 1) & clean)[0]
         return int(idx[np.argsort(p[idx])][len(idx) // 2])
@@ -57,7 +60,7 @@ def main():
     cases = [
         make(df, te, pick(df, te, 0.10), "Borrower Alpha", "low financial risk, clean profile"),
         make(df, te, pick(df, te, 0.55), "Borrower Beta", "median financial risk"),
-        make(df, te, pick(df, te, 0.93), "Borrower Gamma", "financially weak + large facility (strict rule)",
+        make(df, te, pick(df, te, 0.985), "Borrower Gamma", "financially weak + large facility (strict rule)",
              fac={"amount": 40000, "collateral_type": "none"}, coll=[]),
         make(df, te, pick(df, te, 0.40), "Borrower Delta", "tax enforcement in last 36 months (hard stop)",
              nf={"tax_enforcement_36m": 2, "tax_events_12m": 1, "audit_opinion": "qualified"}),

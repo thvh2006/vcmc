@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · **173 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **173 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -55,7 +55,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 |---|---|---|
 | Real-LLM results (memo writer, analyst agent) | costs API money (about $10–20) | **you**: set `ANTHROPIC_API_KEY`, run the commands below |
 | Legal sign-off on the debt-group and provisioning rules | needs a qualified human | **you / a reviewer** |
-| Docker image never built | Docker Desktop needs an admin install | **you**, optional; the Streamlit Cloud deploy does not need it |
+| Docker image never built | Docker Desktop needs an admin install | **you**, optional; the live demo runs on Streamlit Cloud without it |
 | Embedding / hybrid retrieval | plan "Could" | later |
 | Clean-source data retrain | the repaired-data experiment was rejected; needs original filings | later |
 | True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |

@@ -41,6 +41,10 @@ Details: [validation report](docs/validation_report.md) · [model card](docs/mod
 - **Leaky stacking does not raise test AUC.** It shows up in calibration.
 - A leverage shock **did not trip the score-PSI alert**, so monitoring adds feature-PSI and mean-PD triggers.
 
+## Live demo
+
+**https://vcmc-credit-memo.streamlit.app** (no-key template mode; Streamlit Community Cloud, may sleep when idle)
+
 ## Run
 
 ```bash
