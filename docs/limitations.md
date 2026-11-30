@@ -17,8 +17,8 @@
 
 ## Decision layer
 10. **Margin, LGD and approve ratio are illustrative assumptions.** The conservative scenario refers about 61% of synthetic cases to human review.
-11. **The PD interval (30 bootstrap refits) measures estimation noise only.** It covered the true PD in only 44% of synthetic cases (nominal 80%). Do not read it as a confidence interval for the true PD.
-12. The model **under-declines**: 3% declined vs 10% under the true PD (synthetic). 4.4% of true declines were approved.
+11. **The PD interval (30 bootstrap refits) measures estimation noise only.** It covered the true PD in only 44% of synthetic cases (nominal 80%); it would need to be about 2.5× wider to reach 80%. Do not read it as a confidence interval for the true PD. See [v5_interval_and_bands.md](v5_interval_and_bands.md).
+12. The model **under-declines**: 3% declined vs 10% under the true PD (synthetic). 4.4% of true declines were approved. A pre-registered re-tuning (v5) found **no thresholds** that cut the refer share to ≤ 35% without approving more true declines. The facility model's signal is too weak (correlation 0.55 with the true PD), so workload, safety and over-declining trade off against each other. Which point to choose is a risk-appetite decision; the real fix is more borrower information.
 
 ## Regulation and policy
 13. **Circular 37/2025 (amending Circular 31/2024) is ingested** from the Official Gazette. It changes only procedural articles (5(5), 7(2), 11(4), 14, 17) and leaves Articles 8 and 10 unchanged. Superseded clauses are replaced by their amendment in answers. **Effective date:** the text says 1 Nov 2025; the vbpl.vn listing says 15 Dec 2025; we follow the text. **A legal reviewer should still sign off** before any client demo, and later amendments are not tracked automatically.

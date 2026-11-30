@@ -119,3 +119,31 @@ def test_audit_detects_deleted_record(tmp_path):
     lines = (tmp_path / "a.jsonl").read_text().splitlines()
     (tmp_path / "a.jsonl").write_text("\n".join([lines[0], lines[2]]) + "\n")
     assert not log.verify()[0]
+
+
+def test_decline_ratio_default_is_current_rule():
+    from vcmc.decision.bands import band
+    a = BandParams(0.025, 0.45, 0.5)
+    b = BandParams(0.025, 0.45, 0.5, 1.0)
+    for pd_, lo, hi in [(0.06, 0.055, 0.07), (0.04, 0.02, 0.06), (0.01, 0.005, 0.02)]:
+        assert band(pd_, a, lo, hi)["band"] == band(pd_, b, lo, hi)["band"]
+
+
+def test_lower_decline_ratio_declines_earlier():
+    from vcmc.decision.bands import band
+    strict = BandParams(0.025, 0.45, 0.5, 0.5)
+    assert band(0.04, P, 0.035, 0.05)["band"] == "refer"
+    assert band(0.04, strict, 0.035, 0.05)["band"] == "decline"
+
+
+def test_interval_scale_widens_symmetrically_in_logodds():
+    import numpy as np
+
+    from vcmc.models.calibration import logit
+    from vcmc.models.production import centred_interval
+    point = np.array([0.05])
+    members = np.array([[0.03, 0.04, 0.05, 0.06, 0.08]])
+    lo1, hi1 = centred_interval(point, members, (0.1, 0.9))
+    lo2, hi2 = centred_interval(point, members, (0.1, 0.9), scale=2.0)
+    assert lo2[0] < lo1[0] < point[0] < hi1[0] < hi2[0]
+    assert np.isclose(logit(hi2)[0] - logit(point)[0], 2 * (logit(hi1)[0] - logit(point)[0]))

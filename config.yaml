@@ -134,6 +134,7 @@ decision:
       net_margin: 0.025      # m: annual net margin on a performing loan, as a fraction of EAD
       lgd: 0.45              # loss given default
       approve_ratio: 0.5     # approve if PD_high < approve_ratio * PD*
+      decline_ratio: 1.0     # decline if PD_low >= decline_ratio * PD*
     balanced:
       net_margin: 0.035
       lgd: 0.40
@@ -142,6 +143,7 @@ decision:
   uncertainty:
     n_bootstrap: 30          # refits of Tier-1 / Tier-2 on bootstrap samples -> per-case PD interval
     interval: [0.1, 0.9]
+    facility_interval_scale: 1.0   # x ensemble spread (log-odds); v5 calibrates it on SYNTHETIC truth
   strict_rules:
     # Financial PD is a tightening signal only: it can move approve -> refer, never decline by itself.
     fin_weak_quantile_of_ks: true   # threshold = PD_fin cut that maximizes KS on val (data-driven)

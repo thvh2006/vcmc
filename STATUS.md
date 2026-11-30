@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **176 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **179 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -40,6 +40,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **RAG re-ranking** (dev-tuned) | ✅ English citation accuracy 80% → 87% | [validation_report §2.4](docs/validation_report.md) |
 | **Market value units normalised** (feature set v4) and model retrained | ✅ adopted (OOT AUC 0.872 → 0.886; LR 0.789 → 0.865) | [v4_market_value.md](docs/v4_market_value.md) |
 | Demo borrowers re-picked: prior-year statement must also be clean | ✅ | `eval/make_sample_cases.py` |
+| **PD interval calibration + band re-tuning** (v5, SYNTHETIC) | ✅ run, **not adopted**: interval needs 2.5× widening; no thresholds meet the workload and safety limits together | [v5_interval_and_bands.md](docs/v5_interval_and_bands.md) |
 
 ### Findings worth knowing (all documented)
 - **US dataset label bug:** the source label is company-level, not one-year-ahead. A correct one-year label was derived.
@@ -67,7 +68,8 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 - **Model choice deviation:** on v4 the selection ladder would pick the unconstrained GBM (+0.012 val AUC); production keeps GBM-monotone for sign consistency. The in-time vs out-of-time gap is 0.053, narrowly over the 0.05 criterion (out-of-time is higher).
 - **RAG:** numeric (58%) and definitional (62%) questions; English questions on amended provisions abstain.
 - **V12** checks citation *topic*, not meaning.
-- **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic).
+- **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic); an honest one is about 2.5× wider.
+- **Approve / refer / decline trade-off:** no threshold setting fixes both under-declining and the 61% refer share. The facility signal is too weak (v5); this needs better borrower data or a bank risk-appetite choice.
 - **Workload:** the conservative scenario refers about 61% of synthetic cases.
 - **Sector calibration** fixes only part of the 2015–16 Mining shock.
 - **Self-graded evaluation:** red-team operators and gold questions were written by the same author.

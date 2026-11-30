@@ -1,0 +1,90 @@
+{
+  "SYNTHETIC": true,
+  "protocol": "docs/v5_interval_and_bands.md",
+  "assumptions": {
+    "net_margin": 0.025,
+    "lgd": 0.45,
+    "pd_star": 0.05263157894736842,
+    "reviewer_accuracy": 0.8,
+    "review_cost": 0.002,
+    "refer_cap": 0.35,
+    "target_coverage": 0.8
+  },
+  "sizes": {
+    "calibration": 7972,
+    "test": 8101
+  },
+  "interval_scale": 2.541,
+  "coverage": {
+    "calibration": {
+      "c=1": 0.4074259909683894,
+      "chosen": 0.8000501756146513
+    },
+    "test": {
+      "c=1": 0.4399456857178126,
+      "chosen": 0.8242192321935563
+    }
+  },
+  "calibration": {
+    "current": {
+      "profit_per_case": 0.013512461973191801,
+      "approve": 0.36201705970898146,
+      "refer": 0.6115153035624686,
+      "decline": 0.026467636728549924,
+      "true_decline_share": 0.08730556949322629,
+      "severe_share_of_true_declines": 0.05028735632183908,
+      "true_declines_declined": 0.1307471264367816,
+      "approved_bad_rate_true_pd": 0.007783843926408176
+    },
+    "best": null
+  },
+  "adopted": false,
+  "chosen": {
+    "c": 1.0,
+    "a": 0.5,
+    "d": 1.0
+  },
+  "test": {
+    "current": {
+      "profit_per_case": 0.012675664784211099,
+      "approve": 0.3541538081718306,
+      "refer": 0.6148623626712751,
+      "decline": 0.03098382915689421,
+      "true_decline_share": 0.10035798049623504,
+      "severe_share_of_true_declines": 0.04428044280442804,
+      "true_declines_declined": 0.15375153751537515,
+      "approved_bad_rate_true_pd": 0.008985217520373043
+    },
+    "chosen": {
+      "profit_per_case": 0.012675664784211099,
+      "approve": 0.3541538081718306,
+      "refer": 0.6148623626712751,
+      "decline": 0.03098382915689421,
+      "true_decline_share": 0.10035798049623504,
+      "severe_share_of_true_declines": 0.04428044280442804,
+      "true_declines_declined": 0.15375153751537515,
+      "approved_bad_rate_true_pd": 0.008985217520373043
+    },
+    "widen_only_c_with_old_bands": {
+      "profit_per_case": 0.010910908005124806,
+      "approve": 0.07147265769658066,
+      "refer": 0.9263053943957537,
+      "decline": 0.00222194790766572,
+      "true_decline_share": 0.10035798049623504,
+      "severe_share_of_true_declines": 0.0036900369003690036,
+      "true_declines_declined": 0.015990159901599015,
+      "approved_bad_rate_true_pd": 0.005425427503369957
+    }
+  },
+  "sensitivity_calibration": {
+    "rho=0.7,r=0.001": null,
+    "rho=0.7,r=0.002": null,
+    "rho=0.7,r=0.004": null,
+    "rho=0.8,r=0.001": null,
+    "rho=0.8,r=0.002": null,
+    "rho=0.8,r=0.004": null,
+    "rho=0.9,r=0.001": null,
+    "rho=0.9,r=0.002": null,
+    "rho=0.9,r=0.004": null
+  }
+}

@@ -103,7 +103,8 @@ def main():
     for b in range(nb):
         idx = rng.integers(0, len(wtr), len(wtr))
         fac_ens.append(TwoTierModel(cfg, seed=b, folds=3, fin_model=fin).fit(wtr.iloc[idx].reset_index(drop=True)))
-    facility = FacilityModel(tt, fac_ens, "tier2_facility_SYNTHETIC_v1")
+    facility = FacilityModel(tt, fac_ens, "tier2_facility_SYNTHETIC_v1",
+                             interval_scale=float(cfg["decision"]["uncertainty"].get("facility_interval_scale", 1.0)))
     print("facility ensemble done")
 
     # 4a. SYNTHETIC band report with truth
@@ -160,7 +161,7 @@ def main():
     shares = {APPROVE: [], REFER: [], DECLINE: []}
     for mm in margins:
         from vcmc.decision.bands import BandParams
-        bp = BandParams(float(mm), sc["lgd"], sc["approve_ratio"])
+        bp = BandParams(float(mm), sc["lgd"], sc["approve_ratio"], float(sc.get("decline_ratio", 1.0)))
         bb = [band(p[i], bp, min(lo[i], p[i]), max(hi[i], p[i]))["band"] for i in range(len(wte))]
         for k in shares:
             shares[k].append(100 * np.mean(np.array(bb) == k))

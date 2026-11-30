@@ -15,14 +15,15 @@ from vcmc.data.us_features import FEATURES_US
 from vcmc.models.calibration import Calibrator, logit, sigmoid
 
 
-def centred_interval(point: np.ndarray, members: np.ndarray, q) -> tuple[np.ndarray, np.ndarray]:
-    """Interval = point estimate shifted by the ensemble's spread around its own median, in log-odds.
+def centred_interval(point: np.ndarray, members: np.ndarray, q, scale: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
+    """Interval = point estimate shifted by `scale` x the ensemble's spread around its own median, in log-odds.
+    scale > 1 widens the interval to cover what the refits cannot see (calibrated on SYNTHETIC truth, v5).
     Bootstrap refits are biased (duplicated rows inside OOF folds), so their raw quantiles need not bracket the
     point estimate; only their SPREAD is used."""
     L = logit(members)
     med = np.median(L, axis=1)
-    lo = sigmoid(logit(point) + np.quantile(L, q[0], axis=1) - med)
-    hi = sigmoid(logit(point) + np.quantile(L, q[1], axis=1) - med)
+    lo = sigmoid(logit(point) + scale * (np.quantile(L, q[0], axis=1) - med))
+    hi = sigmoid(logit(point) + scale * (np.quantile(L, q[1], axis=1) - med))
     return lo, hi
 
 
@@ -59,6 +60,7 @@ class FacilityModel:
     ensemble: list = field(default_factory=list)     # [TwoTierModel] refits on bootstrap samples
     model_id: str = ""
     synthetic: bool = True
+    interval_scale: float = 1.0                      # v5: calibrated so the interval covers the true PD ~80%
 
     def predict(self, df: pd.DataFrame) -> pd.DataFrame:
         return self.two_tier.predict(df)
@@ -67,8 +69,11 @@ class FacilityModel:
         if not self.ensemble:
             p = self.predict(df)["pd_facility"].to_numpy()
             return p, p
-        P = np.column_stack([m.predict(df)["pd_facility"].to_numpy() for m in self.ensemble])
-        return centred_interval(self.predict(df)["pd_facility"].to_numpy(), P, q)
+        P = self.member_pds(df)
+        return centred_interval(self.predict(df)["pd_facility"].to_numpy(), P, q, getattr(self, "interval_scale", 1.0))
+
+    def member_pds(self, df: pd.DataFrame) -> np.ndarray:
+        return np.column_stack([m.predict(df)["pd_facility"].to_numpy() for m in self.ensemble])
 
 
 @dataclass

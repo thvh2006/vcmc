@@ -100,7 +100,8 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
 
 - Default rates rise monotonically by band in both cases.
 - **SYNTHETIC severe errors** (true decline, model approve): 36 of 813 true declines (4.4%); 80% of true declines go to REFER.
-- The 80% PD interval covers the true PD only **44%** of the time: it reflects estimation noise only.
+- The 80% PD interval covers the true PD only **44%** of the time: it reflects estimation noise only. Scaling it 2.54× gives 80% on an independent calibration draw and 82% on test.
+- **v5 re-tuning, not adopted** ([v5_interval_and_bands.md](v5_interval_and_bands.md)): with an honest interval, no band thresholds kept refers ≤ 35% without more severe errors. Widening alone pushes refers to 93%. The limit is the model's information (correlation 0.55 with the true PD), not the thresholds.
 
 ### 2.4 Policy RAG (gold set: 64 questions; thresholds tuned on dev only; test split shown)
 
