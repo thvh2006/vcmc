@@ -2,12 +2,14 @@ name: ci
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.11"]   # 3.9 = local dev venv, 3.11 = Streamlit Community Cloud
+        include:
+          - {python: "3.9", os: ubuntu-22.04}    # local dev venv; 3.9 is end-of-life and missing from ubuntu-latest
+          - {python: "3.11", os: ubuntu-latest}  # Streamlit Community Cloud
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
