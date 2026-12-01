@@ -29,101 +29,100 @@ SECTOR = {"A": "Agriculture", "B": "Mining", "C": "Construction", "D": "Manufact
 
 CSS = """
 <style>
-.block-container {padding-top: 2.6rem; padding-bottom: 3rem; max-width: 1280px;}
-h1, h2, h3, h4 {letter-spacing: -0.01em; color:#14213D;}
-/* ---------- hero */
-.vc-hero {background: linear-gradient(120deg, #14365C 0%, #1F4E79 45%, #2A7AA8 100%); color:#fff;
-          border-radius:18px; padding:1.3rem 1.6rem 1.2rem 1.6rem; margin-bottom:.9rem;
-          box-shadow:0 10px 30px rgba(20,54,92,.25); position:relative; overflow:hidden;}
-.vc-hero:after {content:""; position:absolute; right:-80px; top:-80px; width:260px; height:260px;
-                border-radius:50%; background:rgba(255,255,255,.07);}
-.vc-hero h1 {color:#fff; font-size:1.7rem; margin:0 0 .25rem 0; font-weight:750;}
-.vc-hero p {color:#D8E6F5; margin:0 0 .9rem 0; font-size:.95rem; max-width:760px;}
-.vc-stats {display:flex; gap:.7rem; flex-wrap:wrap;}
-.vc-stat {background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:12px;
-          padding:.45rem .8rem; min-width:130px; backdrop-filter: blur(4px);}
-.vc-stat b {display:block; font-size:1.15rem; color:#fff;} .vc-stat span {font-size:.74rem; color:#CFE0F2;}
-.vc-banner {background:#FFF8E6; border:1px solid #F2DDA4; color:#6B4E00; padding:.5rem .9rem; border-radius:10px;
-            font-size:.84rem; margin:.2rem 0 .9rem 0;}
-/* ---------- pills */
-.vc-pill {display:inline-block; padding:.2rem .62rem; border-radius:999px; font-size:.75rem; font-weight:600;
-          border:1px solid #D5DEEA; background:#fff; color:#41536B; margin:0 .35rem .3rem 0; white-space:nowrap;}
-.vc-pill.syn {background:#F3EEFF; color:#5B3FA8; border-color:#DCD0FA;}
-.vc-pill.warn {background:#FFF4E0; color:#8A4B00; border-color:#F5D9A8;}
-.vc-pill.bad {background:#FDECEA; color:#9B1C12; border-color:#F5C2BC;}
-.vc-pill.ok {background:#E6F4EC; color:#155E39; border-color:#BFE3CD;}
-/* ---------- cards */
-.vc-card {background:#fff; border:1px solid #E1E8F0; border-radius:16px; padding:1rem 1.15rem;
-          box-shadow:0 1px 3px rgba(16,24,40,.06); min-height:150px; transition: all .18s ease;
-          border-top:4px solid var(--accent, #1F4E79);}
-.vc-card:hover {transform: translateY(-2px); box-shadow:0 10px 24px rgba(16,24,40,.10);}
-.vc-card h4 {margin:0 0 .35rem 0; font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; color:#5B6B82;}
-.vc-kpi {font-size:1.85rem; font-weight:750; color:#14213D; line-height:1.15;}
-.vc-kpi-sub {font-size:.8rem; color:#6B7A90; margin-top:.25rem;}
-.vc-decision {border-radius:18px; padding:1.1rem 1.3rem; border:1px solid; display:flex; flex-direction:column;
-              gap:.3rem; min-height:150px; box-shadow:0 6px 18px rgba(16,24,40,.08);}
-.vc-decision .label {font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; opacity:.9;}
-.vc-decision .band {font-size:1.75rem; font-weight:800; display:flex; align-items:center; gap:.5rem;}
-.vc-decision .icon {display:inline-flex; width:2rem; height:2rem; border-radius:50%; align-items:center;
-                    justify-content:center; color:#fff; font-size:1.05rem;}
-.vc-decision .why {font-size:.9rem;}
-.vc-section {font-size:1.12rem; font-weight:700; color:#14213D; margin:1.2rem 0 .5rem 0;
-             display:flex; align-items:center; gap:.5rem;}
-.vc-section:before {content:""; width:5px; height:1.1rem; border-radius:3px; background:#2A7AA8;}
-.vc-quote {border-left:4px solid #2A7AA8; background:#fff; padding:.85rem 1rem; border-radius:0 12px 12px 0;
-           color:#14213D; font-size:.95rem; margin:.4rem 0; box-shadow:0 1px 3px rgba(16,24,40,.06);}
-.vc-source {font-size:.82rem; color:#41536B; margin-bottom:.8rem;}
-.vc-doc {background:#fff; border:1px solid #E1E8F0; border-radius:16px; padding:1.7rem 2.1rem;
-         box-shadow:0 6px 20px rgba(16,24,40,.08); font-size:.96rem; line-height:1.65; color:#1D2939;}
-.vc-doc h3 {font-size:1.02rem; color:#1F4E79; border-bottom:2px solid #EAF0F7; padding-bottom:.3rem;
-            margin:1.15rem 0 .5rem 0;}
-.vc-doc .meta {color:#6B7A90; font-size:.82rem;}
-.vc-doc ul {padding-left:1.1rem;} .vc-doc li {margin-bottom:.35rem; font-size:.86rem; color:#41536B;}
-.vc-muted {color:#6B7A90; font-size:.85rem;}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {--ink:#0F172A; --muted:#64748B; --line:#E5E7EB; --soft:#F8FAFC; --accent:#1E3A5F;}
+.stApp, .stMarkdown, .stMarkdown p, .stButton p, [data-testid="stWidgetLabel"] p, input, textarea,
+.vc-hero h1, .vc-doc h2 {font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;}
+[data-testid="stIconMaterial"], .material-symbols-rounded {font-family: "Material Symbols Rounded" !important;}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background:#FFFFFF;}
+.block-container {padding-top: 3.2rem; padding-bottom: 3rem; max-width: 1200px;}
+h1, h2, h3, h4 {letter-spacing: -0.015em; color:var(--ink);}
+/* ---------- header: plain type, stats as a hairline strip (no boxes) */
+.vc-hero {margin: 0 0 1rem 0;}
+.vc-eyebrow {font-size:.74rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
+.vc-hero h1 {font-size:1.9rem; font-weight:700; margin:.15rem 0 .35rem 0; color:var(--ink);}
+.vc-hero p {color:var(--muted); margin:0 0 1rem 0; font-size:.98rem; max-width:720px; line-height:1.55;}
+.vc-stats {display:flex; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.vc-stat {padding:.75rem 1.4rem .75rem 0; margin-right:1.4rem; border-right:1px solid var(--line);}
+.vc-stat:last-child {border-right:none;}
+.vc-stat b {display:block; font-size:1.25rem; font-weight:700; color:var(--ink); line-height:1.2;}
+.vc-stat span {font-size:.78rem; color:var(--muted);}
+.vc-banner {color:#92400E; font-size:.85rem; margin:.7rem 0 1.1rem 0; display:flex; gap:.5rem; align-items:baseline;}
+.vc-banner:before {content:""; width:7px; height:7px; border-radius:50%; background:#F59E0B; flex:none;
+  transform:translateY(-1px);}
+/* ---------- status labels: flat tint, no border */
+.vc-pill {display:inline-block; padding:.12rem .5rem; border-radius:4px; font-size:.74rem; font-weight:600;
+          background:#F1F5F9; color:#334155; margin:0 .3rem .3rem 0; white-space:nowrap;}
+.vc-pill.syn {background:#F3F0FF; color:#5B3FA8;}
+.vc-pill.warn {background:#FEF3C7; color:#92400E;}
+.vc-pill.bad {background:#FEE2E2; color:#991B1B;}
+.vc-pill.ok {background:#DCFCE7; color:#166534;}
+/* ---------- hairline strip: cells divided by 1px lines (Stripe / Vercel style) */
+.vc-strip {display:grid; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:.2rem 0 .6rem 0;}
+.vc-cell {padding:1rem 1.2rem 1rem 1.2rem; border-left:1px solid var(--line); min-width:0;}
+.vc-cell:first-child {border-left:none; padding-left:0;}
+.vc-cell h4 {margin:0 0 .45rem 0; font-size:.74rem; font-weight:600; text-transform:uppercase; letter-spacing:.07em;
+             color:var(--muted);}
+.vc-kpi {font-size:1.9rem; font-weight:700; color:var(--ink); line-height:1.1; letter-spacing:-.02em;}
+.vc-kpi-sub {font-size:.82rem; color:var(--muted); margin-top:.35rem; line-height:1.45;}
+.vc-band {font-size:1.7rem; font-weight:700; display:flex; align-items:center; gap:.55rem; letter-spacing:-.02em;}
+.vc-dot {display:inline-block; width:.62rem; height:.62rem; border-radius:50%; flex:none;}
+.vc-why {font-size:.86rem; color:#334155; margin-top:.45rem; line-height:1.5;}
+/* ---------- section titles: weight + a hairline above, no coloured bar */
+.vc-section {font-size:1.02rem; font-weight:650; color:var(--ink); margin:1.6rem 0 .6rem 0; padding-top:1rem;
+             border-top:1px solid var(--line);}
+.vc-list {border-top:1px solid var(--line);}
+.vc-row {padding:.7rem 0; border-bottom:1px solid var(--line); font-size:.92rem; color:var(--ink);}
+.vc-quote {border-left:2px solid #CBD5E1; padding:.2rem 0 .2rem 1rem; color:var(--ink); font-size:.98rem;
+           margin:.5rem 0; line-height:1.6;}
+.vc-source {font-size:.82rem; color:var(--muted); margin-bottom:.9rem; padding-left:1.1rem;}
+/* ---------- memo: a document, not a card */
+.vc-doc {max-width:780px; font-size:.97rem; line-height:1.7; color:#1E293B; padding:.4rem 0 1rem 0;}
+.vc-doc h2 {font-size:1.45rem !important; font-weight:700; margin:.25rem 0 .2rem 0 !important; color:var(--ink);}
+.vc-doc h3 {font-size:.76rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+            border-top:1px solid var(--line); padding-top:.9rem; margin:1.4rem 0 .45rem 0;}
+.vc-doc .meta {color:var(--muted); font-size:.8rem;}
+.vc-doc ul {padding-left:1.1rem;} .vc-doc li {margin-bottom:.3rem; font-size:.85rem; color:#475569;}
+.vc-muted {color:var(--muted); font-size:.85rem;}
 .vc-delta-up {color:#B42318; font-weight:700;} .vc-delta-down {color:#1B7F4B; font-weight:700;}
-/* ---------- buttons: look like buttons */
+/* ---------- buttons: flat; primary = solid ink, secondary = hairline */
 .stButton > button, [data-testid="stFormSubmitButton"] > button, [data-testid="stDownloadButton"] > button {
-  border-radius:11px !important; font-weight:650 !important; padding:.55rem 1.15rem !important;
-  border:1px solid #BFD0E6 !important; background:#FFFFFF !important; color:#1F4E79 !important;
-  box-shadow:0 1px 2px rgba(16,24,40,.06), 0 2px 6px rgba(31,78,121,.10) !important;
-  transition: transform .12s ease, box-shadow .12s ease, background .12s ease !important;}
+  border-radius:6px !important; font-weight:600 !important; padding:.5rem 1rem !important;
+  border:1px solid #D1D5DB !important; background:#FFFFFF !important; color:var(--ink) !important;
+  box-shadow:none !important; transition: background .12s ease, border-color .12s ease !important;}
 .stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover,
-[data-testid="stDownloadButton"] > button:hover {
-  transform: translateY(-2px); box-shadow:0 8px 18px rgba(31,78,121,.22) !important;
-  border-color:#1F4E79 !important; background:#F2F7FC !important;}
-.stButton > button:active, [data-testid="stFormSubmitButton"] > button:active {transform: translateY(0);}
-button[kind="primary"], button[kind="primaryFormSubmit"] {
-  background: linear-gradient(135deg, #1F4E79 0%, #2A7AA8 100%) !important; color:#fff !important;
-  border:none !important; box-shadow:0 6px 16px rgba(31,78,121,.35) !important;}
-button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover {
-  filter: brightness(1.08); background: linear-gradient(135deg, #1F4E79 0%, #2A7AA8 100%) !important;
-  box-shadow:0 10px 22px rgba(31,78,121,.42) !important;}
+[data-testid="stDownloadButton"] > button:hover {background:#F9FAFB !important; border-color:#9CA3AF !important;}
+button[kind="primary"], button[kind="primaryFormSubmit"] {background:#111827 !important; color:#fff !important;
+  border:1px solid #111827 !important;}
+button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover {background:#1F2937 !important;
+  border-color:#1F2937 !important;}
 button[kind="primary"] p, button[kind="primaryFormSubmit"] p {color:#fff !important;}
-/* ---------- section navigation (segmented control) */
-div[data-testid="stButtonGroup"] {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:.35rem;
-  box-shadow:0 2px 10px rgba(16,24,40,.06); margin:.2rem 0 1rem 0; width:fit-content;}
-button[kind="segmented_control"], button[kind="segmented_controlActive"] {
-  border:none !important; border-radius:10px !important; padding:.5rem 1.05rem !important;
-  transition: all .15s ease !important;}
-button[kind="segmented_control"]:hover {background:#EEF4FB !important;}
-button[kind="segmented_controlActive"] {background: linear-gradient(135deg, #1F4E79, #2A7AA8) !important;
-  box-shadow:0 4px 12px rgba(31,78,121,.30) !important;}
-button[kind="segmented_controlActive"] p {color:#fff !important;}
-button[kind="segmented_control"] p, button[kind="segmented_controlActive"] p {font-weight:650; font-size:.93rem;}
-/* ---------- pills (chips) */
-button[kind="pills"], button[kind="pillsActive"] {border-radius:999px !important; padding:.35rem .9rem !important;
-  border:1px solid #BFD0E6 !important; background:#fff !important; box-shadow:0 1px 3px rgba(16,24,40,.06);
-  transition: all .12s ease !important;}
-button[kind="pills"]:hover {transform: translateY(-1px); border-color:#1F4E79 !important;
-  background:#F2F7FC !important;}
-button[kind="pillsActive"] {background:#1F4E79 !important; border-color:#1F4E79 !important;}
+/* ---------- page navigation: underlined tabs */
+div[data-testid="stButtonGroup"] {border-bottom:1px solid var(--line); margin:.2rem 0 1.2rem 0; width:100%;
+  gap:0 !important;}
+button[kind="segmented_control"], button[kind="segmented_controlActive"] {background:transparent !important;
+  border:none !important; border-radius:0 !important; border-bottom:2px solid transparent !important;
+  padding:.55rem .9rem !important; margin-bottom:-1px; box-shadow:none !important;}
+button[kind="segmented_control"]:hover {border-bottom-color:#CBD5E1 !important;}
+button[kind="segmented_controlActive"] {border-bottom-color:var(--ink) !important;}
+button[kind="segmented_control"] p {color:var(--muted) !important; font-weight:500; font-size:.92rem;}
+button[kind="segmented_controlActive"] p {color:var(--ink) !important; font-weight:600; font-size:.92rem;}
+/* ---------- example chips */
+button[kind="pills"], button[kind="pillsActive"] {border-radius:999px !important; padding:.3rem .85rem !important;
+  border:1px solid var(--line) !important; background:#fff !important; box-shadow:none !important;}
+button[kind="pills"]:hover {background:var(--soft) !important; border-color:#CBD5E1 !important;}
+button[kind="pillsActive"] {background:#111827 !important; border-color:#111827 !important;}
 button[kind="pillsActive"] p {color:#fff !important;}
-[data-testid="stSidebar"] {background:#FFFFFF; border-right:1px solid #E1E8F0;}
-[data-testid="stSidebar"] [role="radiogroup"] label {padding:.45rem .55rem; border-radius:10px; margin-bottom:.2rem;
-  border:1px solid transparent; transition: all .12s ease; width:100%;}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#F2F7FC; border-color:#D5E2F0;}
-div[data-testid="stMetric"] {background:#fff; border:1px solid #E1E8F0; border-radius:14px; padding:.8rem 1rem;
-  box-shadow:0 1px 3px rgba(16,24,40,.06);}
+/* ---------- sidebar */
+[data-testid="stSidebar"] {background:#FAFAFA; border-right:1px solid var(--line);}
+[data-testid="stSidebar"] .stMarkdown p {font-size:.88rem;}
+[data-testid="stSidebar"] h3 {font-size:.76rem !important; font-weight:600; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--muted) !important;}
+.vc-legend {font-size:.78rem; color:var(--muted); display:flex; gap:.9rem; margin:-.2rem 0 .6rem 0;}
+.vc-legend span {display:inline-flex; align-items:center; gap:.35rem;}
+div[data-testid="stMetric"] {padding:.2rem 0;}
+[data-testid="stForm"] {border:none !important; padding:0 !important;}
+div[data-testid="stExpander"] details {border:1px solid var(--line) !important; border-radius:6px !important;}
 </style>
 """
 
@@ -136,9 +135,26 @@ def pill(text: str, kind: str = "") -> str:
     return f'<span class="vc-pill {kind}">{esc(text)}</span>'
 
 
-def card(title: str, value: str, sub: str = "", extra: str = "", accent: str = "#1F4E79") -> str:
-    return (f'<div class="vc-card" style="--accent:{accent}"><h4>{esc(title)}</h4><div class="vc-kpi">{esc(value)}'
-            f'</div><div class="vc-kpi-sub">{sub}</div>{extra}</div>')
+def card(title: str, value: str, sub: str = "", extra: str = "", accent: str = "") -> str:
+    """One cell of a hairline strip: label, big number, note. `accent` (optional) colours a small dot."""
+    dot = f'<span class="vc-dot" style="background:{accent}; margin-right:.45rem"></span>' if accent else ""
+    return (f'<div class="vc-cell"><h4>{esc(title)}</h4><div class="vc-kpi" style="display:flex;'
+            f' align-items:center">{dot}{esc(value)}</div><div class="vc-kpi-sub">{sub}</div>{extra}</div>')
+
+
+def cell(title: str, body: str) -> str:
+    return f'<div class="vc-cell"><h4>{esc(title)}</h4>{body}</div>'
+
+
+def strip(cells: list[str], widths: list[float] | None = None) -> str:
+    """Cells side by side, divided by 1px hairlines; no boxes, no rounded borders."""
+    cols = " ".join(f"{w}fr" for w in (widths or [1] * len(cells)))
+    return f'<div class="vc-strip" style="grid-template-columns:{cols}">{"".join(cells)}</div>'
+
+
+def rows(items: list[str]) -> str:
+    """A plain list separated by hairlines."""
+    return '<div class="vc-list">' + "".join(f'<div class="vc-row">{x}</div>' for x in items) + "</div>"
 
 
 def section(title: str) -> str:
@@ -147,21 +163,21 @@ def section(title: str) -> str:
 
 def hero(stats: list[tuple[str, str]]) -> str:
     chips = "".join(f'<div class="vc-stat"><b>{esc(v)}</b><span>{esc(k)}</span></div>' for k, v in stats)
-    return ('<div class="vc-hero"><h1>Verifiable Credit Memo Copilot</h1>'
+    return ('<div class="vc-hero"><div class="vc-eyebrow">Credit decision support · demo</div>'
+            '<h1>Verifiable Credit Memo Copilot</h1>'
             '<p>Corporate credit scoring, policy look-up and credit memos in which every number is traced to a '
             'deterministic tool and checked by a verifier before anyone sees it.</p>'
             f'<div class="vc-stats">{chips}</div></div>')
 
 
-def decision_card(band: str, model_band: str, reasons: list[str]) -> str:
-    fg, bg, label = BAND_STYLE[band]
+def decision_card(band: str, model_band: str, reasons: list[str], title: str = "Recommended decision") -> str:
+    """Decision as a strip cell: coloured dot + coloured band name, reasons as plain text."""
+    fg, _, label = BAND_STYLE[band]
     why = " · ".join(esc(r) for r in reasons) if reasons else "Cost-based band; no rule changed it."
-    changed = f" (model band: {esc(model_band)})" if model_band != band else ""
-    icon = {"approve": "✓", "refer": "!", "decline": "✕"}[band]
-    return (f'<div class="vc-decision" style="background:{bg}; border-color:{fg}44; color:{fg}">'
-            f'<div class="label">Recommended decision{changed}</div>'
-            f'<div class="band"><span class="icon" style="background:{fg}">{icon}</span>{label}</div>'
-            f'<div class="why" style="color:#1D2939">{why}</div></div>')
+    changed = f" · model band {esc(model_band)}" if model_band != band else ""
+    return (f'<div class="vc-cell"><h4>{esc(title)}{changed}</h4>'
+            f'<div class="vc-band" style="color:{fg}"><span class="vc-dot" style="background:{fg}"></span>{label}</div>'
+            f'<div class="vc-why">{why}</div></div>')
 
 
 def pd_chart(pd_pt: float, lo: float, hi: float, approve_below: float, pd_star: float,
@@ -216,15 +232,14 @@ def driver_chart(codes: list[dict]) -> alt.Chart:
 
 def memo_html(markdown: str, title: str, meta: str) -> str:
     """Render the verified memo markdown (## headings, paragraphs, '- ' source lines) as a document."""
-    out = [f'<div class="vc-doc"><div class="meta">{esc(meta)}</div>'
-           f'<h2 style="margin:.2rem 0 .6rem 0; font-size:1.35rem; color:#14213D">{esc(title)}</h2>']
+    out = [f'<div class="vc-doc"><div class="meta">{esc(meta)}</div><h2>{esc(title)}</h2>']
     in_list = False
     for line in markdown.splitlines():
         s = line.strip()
         if not s:
             continue
         if s.startswith("> "):
-            out.append(f'<div class="vc-banner">{esc(s[2:].replace("**", ""))}</div>')
+            out.append(f'<div class="vc-banner"><span>{esc(s[2:].replace("**", ""))}</span></div>')
         elif s.startswith("## "):
             if in_list:
                 out.append("</ul>")
@@ -257,19 +272,19 @@ def driver_bars_html(codes: list[dict]) -> str:
         w = 46 * abs(v) / m
         up = v > 0
         color = "#D9534F" if up else "#2E8B57"
-        bar = (f'<div style="position:absolute; top:6px; height:18px; border-radius:4px; background:{color};'
+        bar = (f'<div style="position:absolute; top:6px; height:18px; border-radius:2px; background:{color};'
                f'{"left:50%" if up else f"left:{50 - w:.1f}%"}; width:{w:.1f}%"></div>')
         lead = FEATURE_LABEL.get(c["lead_feature"], c["lead_feature"])
         rows.append(
             f'<div style="display:flex; align-items:center; gap:.8rem; margin:.35rem 0">'
             f'<div style="width:120px; font-weight:600; color:#14213D; font-size:.9rem">'
             f'{esc(c["concept_group"].title())}</div>'
-            f'<div style="position:relative; flex:1; height:30px; background:#F6F8FB; border-radius:6px">'
+            f'<div style="position:relative; flex:1; height:30px; background:#F3F4F6; border-radius:2px">'
             f'<div style="position:absolute; left:50%; top:0; bottom:0; width:1px; background:#B8C4D6"></div>{bar}'
             f'</div><div style="width:150px; font-size:.82rem; color:#41536B">{v:+.2f} · {esc(lead)}</div></div>')
     legend = (f'<div class="vc-muted" style="margin-top:.4rem">{pill("Raises risk", "bad")}'
               f'{pill("Lowers risk", "ok")} Contribution to the financial log-odds</div>')
-    return '<div class="vc-card">' + "".join(rows) + legend + "</div>"
+    return "<div>" + "".join(rows) + legend + "</div>"
 
 
 def ratio_bars_html(contrib: dict, values: dict) -> str:
@@ -288,9 +303,9 @@ def ratio_bars_html(contrib: dict, values: dict) -> str:
         rows.append(
             f'<div title="{esc(tip)}" style="display:flex; align-items:center; gap:.8rem; margin:.3rem 0">'
             f'<div style="width:190px; font-size:.86rem; color:#14213D">{esc(FEATURE_LABEL.get(name, name))}</div>'
-            f'<div style="position:relative; flex:1; height:24px; background:#F6F8FB; border-radius:6px">'
+            f'<div style="position:relative; flex:1; height:24px; background:#F3F4F6; border-radius:2px">'
             f'<div style="position:absolute; left:50%; top:0; bottom:0; width:1px; background:#B8C4D6"></div>'
-            f'<div style="position:absolute; top:4px; height:16px; border-radius:4px; background:{color};'
+            f'<div style="position:absolute; top:4px; height:16px; border-radius:2px; background:{color};'
             f'{"left:50%" if up else f"left:{50 - w:.1f}%"}; width:{w:.1f}%"></div></div>'
             f'<div style="width:110px; font-size:.8rem; color:#41536B">{v:+.2f} · {esc(raw_txt)}</div></div>')
-    return '<div class="vc-card">' + "".join(rows) + "</div>"
+    return "<div>" + "".join(rows) + "</div>"

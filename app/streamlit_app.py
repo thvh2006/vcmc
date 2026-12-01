@@ -102,8 +102,9 @@ def headline_stats() -> list[tuple[str, str]]:
 
 
 st.markdown(ui.hero(headline_stats()) +
-            '<div class="vc-banner"><b>Demo only — not for real lending decisions.</b> Financial PD is a bankruptcy '
-            'proxy trained on US listed companies; non-financial, facility and debt-status data are SYNTHETIC.</div>',
+            '<div class="vc-banner"><span><b>Demo only — not for real lending decisions.</b> Financial PD is a '
+            'bankruptcy proxy trained on US listed companies; non-financial, facility and debt-status data are '
+            'SYNTHETIC.</span></div>',
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- sidebar: case
@@ -121,27 +122,29 @@ def borrower_css(bands: dict, active: str) -> str:
         fg, bg = BAND_COLOURS.get(band_, ("#41536B", "#F6F8FB"))
         on = cid_ == active
         rules.append(
-            f"div.st-key-case_{cid_} div.stButton > button {{border:1px solid {fg}55 !important;"
-            f" border-left:7px solid {fg} !important;"
-            f" background:{fg if on else bg} !important; justify-content:flex-start !important;"
-            f" box-shadow:{'0 6px 16px ' + fg + '55' if on else '0 1px 2px rgba(16,24,40,.06)'} !important;}}"
-            f"div.st-key-case_{cid_} div.stButton > button p {{color:{'#fff' if on else fg} !important;"
-            f" font-weight:700 !important; font-size:.88rem !important; text-align:left; white-space:nowrap;}}"
-            f"div.st-key-case_{cid_} div.stButton > button:hover {{filter:brightness(.96);"
-            f" transform:translateX(3px);}}")
+            f"div.st-key-case_{cid_} div.stButton > button {{border:none !important; border-radius:6px !important;"
+            f" background:{bg if on else 'transparent'} !important; justify-content:flex-start !important;"
+            f" padding:.45rem .6rem !important; box-shadow:none !important; min-height:0 !important;}}"
+            f"div.st-key-case_{cid_} div.stButton > button p {{color:{fg if on else '#0F172A'} !important;"
+            f" font-weight:{650 if on else 500} !important; font-size:.9rem !important; text-align:left;"
+            f" white-space:nowrap; display:flex; align-items:center; gap:.55rem;}}"
+            f"div.st-key-case_{cid_} div.stButton > button p:before {{content:''; width:.55rem; height:.55rem;"
+            f" border-radius:50%; background:{fg}; flex:none;}}"
+            f"div.st-key-case_{cid_} div.stButton > button:hover {{background:{bg} !important;}}"
+            f"div.st-key-case_{cid_} {{margin-bottom:-.6rem;}}")
     return "<style>" + "".join(rules) + "</style>"
 
 
 with st.sidebar:
     st.markdown("### Borrowers")
     bands = {k: band_of(json.dumps(v)) for k, v in SAMPLES.items()}
-    st.markdown("".join(f'<span class="vc-pill" style="background:{BAND_COLOURS[b_][1]}; color:{BAND_COLOURS[b_][0]};'
-                        f' border-color:{BAND_COLOURS[b_][0]}55">{b_.title()}</span>'
-                        for b_ in ("approve", "refer", "decline")), unsafe_allow_html=True)
+    st.markdown('<div class="vc-legend">' + "".join(
+        f'<span><span class="vc-dot" style="background:{BAND_COLOURS[b_][0]}"></span>{b_.title()}</span>'
+        for b_ in ("approve", "refer", "decline")) + "</div>", unsafe_allow_html=True)
     if "cid" not in st.session_state:
         st.session_state["cid"] = next(iter(SAMPLES))
     for k in SAMPLES:
-        if st.button(f"{SAMPLES[k]['borrower_name']}  ·  {bands[k].title()}", key=f"case_{k}",
+        if st.button(f"{SAMPLES[k]['borrower_name'].replace('Borrower ', '')}  ·  {bands[k].title()}", key=f"case_{k}",
                      use_container_width=True):
             st.session_state["cid"] = k
     cid = st.session_state["cid"]
@@ -212,37 +215,36 @@ if PAGE == "Overview":
     reasons = [ui.RULE_LABEL.get(x, x) for x in RULES["hard_stops"] + RULES["strict_rules"]]
     if F["interval_crosses_breakeven"].value == "yes":
         reasons.append("PD range crosses the break-even PD")
-    c1, c2, c3, c4 = st.columns([1.5, 1, 1, 1])
-    c1.markdown(ui.decision_card(band, F["model_band"].value, reasons), unsafe_allow_html=True)
-    c2.markdown(ui.card("Financial PD", F["pd_fin"].render(), "Real-data model (bankruptcy proxy)",
-                        accent="#2A7AA8"), unsafe_allow_html=True)
-    c3.markdown(ui.card("Facility PD", F["pd_facility"].render(),
-                        f'{F["pd_facility_low"].render()} – {F["pd_facility_high"].render()} range',
-                        ui.pill("SYNTHETIC", "syn"), accent="#7B61C4"), unsafe_allow_html=True)
-    c4.markdown(ui.card("Break-even PD*", F["pd_breakeven"].render(),
-                        f'Approve below {F["pd_approve_threshold"].render()}', accent="#A15C00"),
-                unsafe_allow_html=True)
+    st.markdown(ui.strip([
+        ui.decision_card(band, F["model_band"].value, reasons),
+        ui.card("Financial PD", F["pd_fin"].render(), "Real-data model (bankruptcy proxy)"),
+        ui.card("Facility PD", F["pd_facility"].render(),
+                f'{F["pd_facility_low"].render()} – {F["pd_facility_high"].render()} range '
+                + ui.pill("SYNTHETIC", "syn")),
+        ui.card("Break-even PD*", F["pd_breakeven"].render(), f'Approve below {F["pd_approve_threshold"].render()}'),
+    ], [1.6, 1, 1, 1]), unsafe_allow_html=True)
     st.markdown(ui.section("Where the PD sits"), unsafe_allow_html=True)
     st.altair_chart(ui.pd_chart(F["pd_facility"].value, F["pd_facility_low"].value, F["pd_facility_high"].value,
                                 F["pd_approve_threshold"].value, F["pd_breakeven"].value, F["pd_fin"].value),
                     use_container_width=True)
     st.caption("Hover the markers for exact values. Coloured zones are the decision bands from cost logic.")
     st.markdown(ui.section("Rules and regulatory checks"), unsafe_allow_html=True)
-    rc1, rc2, rc3 = st.columns(3)
     hs = "".join(ui.pill(ui.RULE_LABEL.get(x, x), "bad") for x in RULES["hard_stops"]) or ui.pill("None", "ok")
     sr = "".join(ui.pill(ui.RULE_LABEL.get(x, x), "warn") for x in RULES["strict_rules"]) or ui.pill("None", "ok")
-    rc1.markdown(f'<div class="vc-card" style="--accent:#B42318"><h4>Hard stops</h4>{hs}<div class="vc-kpi-sub" '
-                 'style="margin-top:.5rem">Block any loosening override</div></div>', unsafe_allow_html=True)
-    rc2.markdown(f'<div class="vc-card" style="--accent:#A15C00"><h4>Tightening rules</h4>{sr}'
-                 '<div class="vc-kpi-sub" style="margin-top:.5rem">Financial PD can only tighten, never decline'
-                 '</div></div>', unsafe_allow_html=True)
+    cells = [ui.cell("Hard stops", hs + '<div class="vc-kpi-sub">Block any loosening override</div>'),
+             ui.cell("Tightening rules", sr + '<div class="vc-kpi-sub">Financial PD can only tighten, never decline'
+                                              '</div>')]
     dp = debt_and_provision(case)
     if dp:
         dg, pv = dp[0], dp[1]
-        rc3.markdown(ui.card("Debt group · Circular 31/2024 Art. 10", dg.fact("debt_group_name").value,
-                             f'Provision {pv.fact("provision_total").render()} (Decree 86/2024 Art. 4, 7)',
-                             accent="#1B7F4B" if dg.fact("debt_group").value < 3 else "#B42318"),
-                     unsafe_allow_html=True)
+        g_ = dg.fact("debt_group").value
+        cells.append(ui.cell("Debt group · Circular 31/2024",
+                             f'<div style="font-size:1.15rem; font-weight:650; display:flex; align-items:center;'
+                             f' gap:.45rem"><span class="vc-dot" style="background:'
+                             f'{"#16A34A" if g_ == 1 else "#D97706" if g_ == 2 else "#DC2626"}"></span>'
+                             f'{ui.esc(dg.fact("debt_group_name").value)}</div><div class="vc-kpi-sub">Provision '
+                             f'{pv.fact("provision_total").render()} (Decree 86/2024 Art. 4, 7)</div>'))
+    st.markdown(ui.strip(cells), unsafe_allow_html=True)
 
     st.markdown(ui.section("Scenario simulator"), unsafe_allow_html=True)
     st.caption("Change the deal and see the decision move. A copy of the case is re-scored; the case itself and "
@@ -266,16 +268,13 @@ if PAGE == "Overview":
         R2 = score_case(sc, CFG, bundle())
         F2 = {f.id: f for f in R2.facts}
         dp2 = debt_and_provision(sc)
-        left, mid, right = st.columns([1, .12, 1])
-        left.markdown('<div class="vc-muted"><b>Now</b></div>' + ui.decision_card(
-            band, F["model_band"].value, [ui.RULE_LABEL.get(x, x) for x in RULES["hard_stops"] +
-                                          RULES["strict_rules"]]), unsafe_allow_html=True)
-        mid.markdown('<div style="font-size:2rem; text-align:center; padding-top:3.5rem; color:#7A8BA3">→</div>',
-                     unsafe_allow_html=True)
         r2 = R2.details["rules"]
-        right.markdown('<div class="vc-muted"><b>Scenario</b></div>' + ui.decision_card(
-            F2["decision_band"].value, F2["model_band"].value,
-            [ui.RULE_LABEL.get(x, x) for x in r2["hard_stops"] + r2["strict_rules"]]), unsafe_allow_html=True)
+        st.markdown(ui.strip([
+            ui.decision_card(band, F["model_band"].value,
+                             [ui.RULE_LABEL.get(x, x) for x in RULES["hard_stops"] + RULES["strict_rules"]], "Now"),
+            ui.decision_card(F2["decision_band"].value, F2["model_band"].value,
+                             [ui.RULE_LABEL.get(x, x) for x in r2["hard_stops"] + r2["strict_rules"]], "Scenario"),
+        ]), unsafe_allow_html=True)
         m1, m2, m3 = st.columns(3)
         dpp = (F2["pd_facility"].value - F["pd_facility"].value) * 100
         m1.metric("Facility PD (SYNTHETIC)", F2["pd_facility"].render(),
@@ -289,7 +288,7 @@ if PAGE == "Overview":
             m3.metric("Total provision", dp2[1].fact("provision_total").render(), f"USD {pv1 - pv0:+,.0f}k",
                       delta_color="inverse")
     else:
-        st.info("Adjust any control above to simulate a different deal.")
+        st.caption("Adjust any control above to simulate a different deal.")
 
 if PAGE == "Drivers":
     codes = E.details["codes"]
@@ -308,15 +307,15 @@ if PAGE == "Drivers":
                        "the exact value.")
     with right:
         st.markdown(ui.section("In plain words"), unsafe_allow_html=True)
+        items = []
         for c in codes:
             arrow = "▲ raises" if c["contribution_logit"] > 0 else "▼ lowers"
             colour = "#B42318" if c["contribution_logit"] > 0 else "#1B7F4B"
             lead = ui.FEATURE_LABEL.get(c["lead_feature"], c["lead_feature"])
             val = "" if c["lead_value"] is None else f" (value {c['lead_value']:.2f})"
-            st.markdown(f'<div class="vc-card" style="min-height:0; margin-bottom:.6rem; --accent:{colour}">'
-                        f'<b>{c["concept_group"].title()}</b> <span style="color:{colour}">{arrow} risk</span><br>'
-                        f'<span class="vc-muted">led by {ui.esc(lead)}{ui.esc(val)}</span></div>',
-                        unsafe_allow_html=True)
+            items.append(f'<b>{c["concept_group"].title()}</b> <span style="color:{colour}">{arrow} risk</span><br>'
+                         f'<span class="vc-muted">led by {ui.esc(lead)}{ui.esc(val)}</span>')
+        st.markdown(ui.rows(items), unsafe_allow_html=True)
     st.markdown(ui.section("Key ratios"), unsafe_allow_html=True)
     ratios = compute_ratios(case, CFG)
     st.dataframe(pd.DataFrame([{"Ratio": ui.FEATURE_LABEL.get(f.id.replace("ratio_", ""), f.description),
@@ -351,7 +350,7 @@ if PAGE == "Credit memo":
         d2.download_button("⬇ Download JSON", memo_json(res), f"{case['case_id']}_memo.json",
                            use_container_width=True)
     else:
-        st.info("Generate a memo. Every number in it is a placeholder filled from the fact ledger, and the verifier "
+        st.caption("Generate a memo. Every number in it is a placeholder filled from the fact ledger, and the verifier "
                 "(12 checks) must pass before anything is shown.")
 
 # ---------------------------------------------------------------- policy Q&A
@@ -452,10 +451,11 @@ if PAGE == "Audit & overrides":
         st.markdown(ui.pill("Hash chain intact" if ok else f"Chain broken: {msg}", "ok" if ok else "bad")
                     + ui.pill(f"{n_all} records") + ui.pill(f"head {AUDIT.head()[:12]}"),
                     unsafe_allow_html=True)
-        st.warning("**Demo storage is temporary.** This log is a file on the demo server and is wiped whenever the "
-                   "app restarts or goes to sleep. Download it to keep a copy; the hash chain lets anyone check "
-                   "later that the copy is complete and unaltered. A production deployment would write to "
-                   "append-only storage (a database without update/delete rights, or a WORM bucket).")
+        st.markdown('<div class="vc-banner"><span><b>Demo storage is temporary.</b> This log is a file on the demo '
+                    'server and is wiped whenever the app restarts or goes to sleep. Download it to keep a copy; the '
+                    'hash chain lets anyone check later that the copy is complete and unaltered. A production '
+                    'deployment would write to append-only storage (a database without update/delete rights, or a '
+                    'WORM bucket).</span></div>', unsafe_allow_html=True)
         dl, up = st.columns(2)
         with dl:
             st.download_button("Download full log (.jsonl)", AUDIT.export_text() or "",
