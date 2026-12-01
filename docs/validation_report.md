@@ -140,11 +140,11 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
 
 | Test | Result |
 |---|---|
-| Red-team: 276 corrupted memos, 16 error types × 6 cases × 3 seeds | **100% detected for all 16 types**; each caught by its intended check |
+| Red-team: 322 corrupted memos, 16 error types × 7 cases × 3 seeds (1 seed for free_digit) | **100% detected for all 16 types**; each caught by its intended check |
 | Valid citation attached to the wrong claim (former known gap) | **100% detected** since V12 (topic relevance) was added on 2026-11-30 |
-| False rejects: 6 template + 120 paraphrased clean memos | **0 / 126** |
+| False rejects: 7 template + 140 paraphrased clean memos | **0 / 147** |
 | Property test: random ledger values → template memo | always passes (40 draws) |
-| Pipeline with a lying mock LLM (80% of first drafts corrupted) | contamination **76% before → 0% released**; template fallback 5.8%; audit chain intact |
+| Pipeline with a lying mock LLM (80% of first drafts corrupted) | contamination **76% before → 0% released**; template fallback 6.4% (140 runs); audit chain intact |
 
 Error types covered:
 - **Numbers:** free digits, invented numbers, unit errors, numbers written as words.

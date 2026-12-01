@@ -23,7 +23,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | W3 tools: debt group (Circular 31/2024 Art. 10), provisioning (Decree 86/2024 Art. 4, 6, 7) | ✅ clause-level citations | same §4 |
 | **W4** policy RAG: clause parser, BM25 (with and without diacritics), abstention, gold set | ✅ English Recall@3 0.86; 100% abstention on off-topic and injection | [validation_report §2.4](docs/validation_report.md) |
 | W4 English questions over Vietnamese law (glossary) | ✅ (added after the "all English" request) | same |
-| **W5** fact ledger, placeholder memos, 11-check verifier, retry + template fallback | ✅ 276 corrupted memos, 100% caught; 0/126 false rejects | [validation_report §2.5](docs/validation_report.md) |
+| **W5** fact ledger, placeholder memos, 12-check verifier, retry + template fallback | ✅ 322 corrupted memos, 100% caught; 0/147 false rejects | [validation_report §2.5](docs/validation_report.md) |
 | W5 mock LLMs + real-Claude writer + smoke-test script | ✅ code done (real run pending) | `src/vcmc/memo/llm.py`, `eval/real_llm_smoke.py` |
 | **W6** Streamlit app (6 tabs), FastAPI, Makefile `make all`, CI workflow | ✅ app checked in browser | [README.md](README.md) |
 | W6 docs: architecture, model card, validation report, monitoring plan, limitations, deploy, portfolio blurbs | ✅ | `docs/` |

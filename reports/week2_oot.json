@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-11-30T13:55:07+00:00",
-  "runtime_s": 70.7,
+  "run_at": "2026-12-01T05:19:39+00:00",
+  "runtime_s": 67.9,
   "env": {
     "gbm_backend": "sklearn_hgb"
   },
-  "config_hash": "30b963f9ac42",
+  "config_hash": "d59a6e5b2aa3",
   "feature_set": "feature_set_us_v4-054d44f988ad",
   "data": {
     "sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a",
