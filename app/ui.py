@@ -75,6 +75,9 @@ h1, h2, h3, h4 {letter-spacing: -0.015em; color:var(--ink);}
 .vc-row {padding:.7rem 0; border-bottom:1px solid var(--line); font-size:.92rem; color:var(--ink);}
 .vc-quote {border-left:2px solid #CBD5E1; padding:.2rem 0 .2rem 1rem; color:var(--ink); font-size:.98rem;
            margin:.5rem 0; line-height:1.6;}
+.vc-en {font-size:1.02rem; color:var(--ink); font-weight:600; margin:.6rem 0 .3rem 0; line-height:1.5;}
+.vc-en-label {display:block; font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:.15rem;}
 .vc-source {font-size:.82rem; color:var(--muted); margin-bottom:.9rem; padding-left:1.1rem;}
 /* ---------- memo: a document, not a card */
 .vc-doc {max-width:780px; font-size:.97rem; line-height:1.7; color:#1E293B; padding:.4rem 0 1rem 0;}

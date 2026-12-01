@@ -54,6 +54,7 @@ from vcmc.decision.overrides import Override, OverrideRejected, validate  # noqa
 from vcmc.memo.llm import AnthropicLLM, MockLyingLLM  # noqa: E402
 from vcmc.memo.pipeline import memo_json, run_memo  # noqa: E402
 from vcmc.rag.answer import PolicyQA  # noqa: E402
+from vcmc.rag.gloss import claude_translation, key_facts  # noqa: E402
 from vcmc.rag.index import PolicyIndex  # noqa: E402
 from vcmc.rag.parse import load_corpus  # noqa: E402
 from vcmc.tools.core import compute_ratios, debt_and_provision, explain_case, load_bundle, score_case, what_if  # noqa
@@ -203,6 +204,21 @@ def ratio_contributions(case_json: str) -> dict:
 def case_values(c: dict) -> dict:
     from vcmc.tools.case import feature_row
     return feature_row(c).iloc[0].to_dict()
+
+
+@st.cache_data(show_spinner=False, max_entries=500)
+def english_for(quote: str) -> tuple[str | None, str]:
+    """Unofficial English above a Vietnamese quote: Claude's translation if a key is set and its numbers match the
+    source exactly, otherwise deterministic key facts. Cached so a quote is never translated twice."""
+    if HAS_KEY:
+        try:
+            t = claude_translation(quote)
+            if t:
+                return t, "Unofficial English (Claude; numbers checked against the source)"
+        except Exception:  # noqa: BLE001 — any API problem falls back to the free key facts
+            pass
+    kf = key_facts(quote)
+    return kf, "Key facts in English (unofficial)"
 
 
 PAGES = ["Overview", "Drivers", "Credit memo", "Policy Q&A", "Analyst", "Audit & overrides"]
@@ -373,6 +389,11 @@ if PAGE == "Policy Q&A":
         for c in ans.citations:
             lang = ui.pill("original Vietnamese", "") if not c.chunk_id.startswith("SAMPLE_POLICY") else ui.pill(
                 "sample policy", "syn")
+            if not c.chunk_id.startswith("SAMPLE_POLICY"):
+                en, how = english_for(c.quote)
+                if en:
+                    st.markdown(f'<div class="vc-en"><span class="vc-en-label">{ui.esc(how)}</span>'
+                                f'{ui.esc(en)}</div>', unsafe_allow_html=True)
             st.markdown(f'<div class="vc-quote">{ui.esc(c.quote)}</div>'
                         f'<div class="vc-source"><b>{ui.esc(c.label)}</b> {lang}</div>', unsafe_allow_html=True)
         for f in ans.flags:

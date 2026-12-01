@@ -1,6 +1,6 @@
 # Project status — 30 Nov 2026 (updated)
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **220 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **232 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -44,6 +44,8 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **Hybrid retrieval** (local multilingual embeddings, v7) | ✅ run, **not adopted** (worse at every weight; small model weak on English→Vietnamese legal text) | [v7_hybrid_retrieval.md](docs/v7_hybrid_retrieval.md) |
 | **Audit log export + verification**; CI on Python 3.9 and 3.11 | ✅ | Audit page, `GET /audit/export.jsonl` |
 | **UI restyle** (flat hairline layout after Stripe / Vercel Geist / Linear; no boxed cards) | ✅ | live demo |
+| **English key facts** above Vietnamese legal quotes (free, deterministic; optional Claude translation with a number check) | ✅ labelled unofficial; the quote stays the source | `src/vcmc/rag/gloss.py` |
+| API key read from a gitignored `.env` (never printed); `make check_key` | ✅ | `src/vcmc/config.py` |
 | **Macro features + stress tests** (v6) | ✅ macro features **not adopted** (no gain in a rolling backtest through 2008); stress tests and an overlay rule added | [v6_macro_and_stress.md](docs/v6_macro_and_stress.md) |
 | **Clean-row check** (is the AUC inflated by data errors?) | ✅ no measurable inflation (0.886 all rows vs 0.876 clean; clean-trained model 0.885) | [clean_subset_check.md](docs/clean_subset_check.md) |
 | **PD interval calibration + band re-tuning** (v5, SYNTHETIC) | ✅ run, **not adopted**: interval needs 2.5× widening; no thresholds meet the workload and safety limits together | [v5_interval_and_bands.md](docs/v5_interval_and_bands.md) |
@@ -83,12 +85,14 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 
 ## 3. Next steps
 1. **Real-LLM checks (paid, about $10–20):**
+   - Top up at console.anthropic.com, set a spend limit, and create a key.
+   - Copy `.env.example` to `.env` (gitignored) and paste the key there. It is read automatically and never printed.
+   - `make check_key` says whether the key is found. Then:
    ```bash
-   export ANTHROPIC_API_KEY=...
    .venv/bin/python -m eval.real_llm_smoke --n 20
    .venv/bin/python -m eval.agent_eval --llm
    ```
-   Then add the results to `docs/validation_report.md`.
+   Then add the results to `docs/validation_report.md`. Do not put the key on Streamlit Cloud: the demo is public.
 2. **Legal reviewer sign-off**: work through [docs/legal_review_checklist.md](docs/legal_review_checklist.md) (one row per rule, with the two interpretations flagged).
 3. Optional: embedding retrieval; clean-source retrain.
 

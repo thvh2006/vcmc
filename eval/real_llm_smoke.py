@@ -1,6 +1,6 @@
 """Smoke test with the REAL model (plan §21.6). Costs money: run it yourself with your own key.
 
-    export ANTHROPIC_API_KEY=...        # or `ant auth login`
+    put ANTHROPIC_API_KEY in .env (gitignored; read by vcmc.config) or export it   # or `ant auth login`
     python -m eval.real_llm_smoke --n 20
 
 Writes eval/results_real_llm.json: first-pass verifier rate, retries, fallback rate, failed checks, model id, time.

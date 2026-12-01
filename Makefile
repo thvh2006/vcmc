@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress eval app api all
+.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress eval app api all check_key
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 data:                    ## download public data, verify SHA-256
@@ -47,3 +47,5 @@ app:
 api:
 	.venv/bin/uvicorn vcmc.api.main:app --port 8000
 all: data lint eval test   ## reproduce everything from scratch
+check_key:               ## says whether an Anthropic key is available (never prints it)
+	@$(PY) -c "import os, vcmc.config; print('ANTHROPIC_API_KEY:', 'set' if os.environ.get('ANTHROPIC_API_KEY') else 'NOT set (add it to .env)')"

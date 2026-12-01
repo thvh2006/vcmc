@@ -83,7 +83,10 @@ def memo(body: CaseIn):
 @app.post("/policy/query")
 def policy_query(body: QueryIn):
     a = _qa().ask(body.query)
-    return {"abstained": a.abstained, "answer": a.answer, "citations": [c.as_dict() for c in a.citations],
+    from vcmc.rag.gloss import key_facts
+    cits = [{**c.as_dict(), "english_key_facts_unofficial": None if c.chunk_id.startswith("SAMPLE_POLICY")
+             else key_facts(c.quote)} for c in a.citations]
+    return {"abstained": a.abstained, "answer": a.answer, "citations": cits,
             "flags": a.flags, "coverage": a.coverage}
 
 

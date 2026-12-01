@@ -18,7 +18,7 @@ case → tools (PD models, decision rules, debt classification, provisioning, SH
      → writer (Claude or template, placeholders only) → VERIFIER → renderer → memo + hash-chained audit log
 ```
 
-## Results (all from one `make all` run, 220 tests passing)
+## Results (all from one `make all` run, 232 tests passing)
 
 | Area | Result |
 |---|---|
