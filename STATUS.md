@@ -43,6 +43,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **Debt classification v2.0**: recovery cases, the Art. 10(2) track record to move down, the Art. 10(3) triggers to move up, off-balance items, customer level, qualitative method | ✅ clause-cited, 28 new tests; memo cites the deciding clause | [legal_review_checklist.md](docs/legal_review_checklist.md) |
 | **Hybrid retrieval** (local multilingual embeddings, v7) | ✅ run, **not adopted** (worse at every weight; small model weak on English→Vietnamese legal text) | [v7_hybrid_retrieval.md](docs/v7_hybrid_retrieval.md) |
 | **Audit log export + verification**; CI on Python 3.9 and 3.11 | ✅ | Audit page, `GET /audit/export.jsonl` |
+| **UI restyle** (flat hairline layout after Stripe / Vercel Geist / Linear; no boxed cards) | ✅ | live demo |
 | **Macro features + stress tests** (v6) | ✅ macro features **not adopted** (no gain in a rolling backtest through 2008); stress tests and an overlay rule added | [v6_macro_and_stress.md](docs/v6_macro_and_stress.md) |
 | **Clean-row check** (is the AUC inflated by data errors?) | ✅ no measurable inflation (0.886 all rows vs 0.876 clean; clean-trained model 0.885) | [clean_subset_check.md](docs/clean_subset_check.md) |
 | **PD interval calibration + band re-tuning** (v5, SYNTHETIC) | ✅ run, **not adopted**: interval needs 2.5× widening; no thresholds meet the workload and safety limits together | [v5_interval_and_bands.md](docs/v5_interval_and_bands.md) |
