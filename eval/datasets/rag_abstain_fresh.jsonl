@@ -1,0 +1,45 @@
+{"id": "A01", "q": "What is the maximum deduction rate for gold?", "gold": ["ND86_2024:D6.K2.b"], "answerable": true, "type": "mixed"}
+{"id": "A02", "q": "Which debt group is a loan 30 days overdue?", "gold": ["TT31_2024:D10.K1.b"], "answerable": true, "type": "mixed"}
+{"id": "A03", "q": "What is bad debt?", "gold": ["TT31_2024:D3.K5"], "answerable": true, "type": "mixed"}
+{"id": "A04", "q": "What is a hard stop?", "gold": ["SAMPLE_POLICY:D2.K3", "SAMPLE_POLICY:D5.K1"], "answerable": true, "type": "mixed"}
+{"id": "A05", "q": "When does Circular 31/2024 take effect?", "gold": ["TT31_2024:D16.K1"], "answerable": true, "type": "mixed"}
+{"id": "A06", "q": "When does Circular 37/2025 take effect?", "gold": ["TT37_2025:D7"], "answerable": true, "type": "mixed"}
+{"id": "A07", "q": "How long after using provisions can a debt be removed from the off-balance-sheet accounts?", "gold": ["ND86_2024:D12.K1"], "answerable": true, "type": "mixed"}
+{"id": "A08", "q": "When must the deduction value of collateral be treated as zero?", "gold": ["ND86_2024:D4.K5"], "answerable": true, "type": "mixed"}
+{"id": "A09", "q": "Which group is a loan whose interest was reduced because the customer could not pay?", "gold": ["TT31_2024:D10.K1.c"], "answerable": true, "type": "mixed"}
+{"id": "A10", "q": "What general provision rate applies to microfinance institutions?", "gold": ["ND86_2024:D7.K2"], "answerable": true, "type": "mixed"}
+{"id": "A11", "q": "What is an internal credit rating system?", "gold": ["TT31_2024:D5.K1"], "answerable": true, "type": "mixed"}
+{"id": "A12", "q": "Which debt group is a loan rescheduled for the third time?", "gold": ["TT31_2024:D10.K1.đ"], "answerable": true, "type": "mixed"}
+{"id": "A13", "q": "What is the specific provision rate for group 4 debt?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "type": "mixed"}
+{"id": "A14", "q": "What is the break-even PD?", "gold": ["SAMPLE_POLICY:D2.K2"], "answerable": true, "type": "mixed"}
+{"id": "A15", "q": "How often is the population stability index calculated?", "gold": ["SAMPLE_POLICY:D8.K1"], "answerable": true, "type": "mixed"}
+{"id": "A16", "q": "What does NPL ratio mean?", "gold": ["TT31_2024:D3.K6"], "answerable": true, "type": "mixed"}
+{"id": "A17", "q": "Dự phòng cụ thể là gì?", "gold": ["ND86_2024:D3.K5"], "answerable": true, "type": "mixed"}
+{"id": "A18", "q": "Tỷ lệ khấu trừ tối đa đối với vàng miếng là bao nhiêu?", "gold": ["ND86_2024:D6.K2.b"], "answerable": true, "type": "mixed"}
+{"id": "A19", "q": "What is the bad credit ratio?", "gold": ["TT31_2024:D3.K7"], "answerable": true, "type": "mixed"}
+{"id": "A20", "q": "Who is a customer under Decree 86/2024?", "gold": ["ND86_2024:D3.K7"], "answerable": true, "type": "mixed"}
+{"id": "A21", "q": "What is the probability of default?", "gold": ["SAMPLE_POLICY:D2.K1"], "answerable": true, "type": "mixed"}
+{"id": "A22", "q": "What is restructured debt?", "gold": ["TT31_2024:D3.K4"], "answerable": true, "type": "mixed"}
+{"id": "A23", "q": "Can an override move a case from the decline band straight to the approve band?", "gold": ["SAMPLE_POLICY:D6.K2"], "answerable": true, "type": "mixed"}
+{"id": "A24", "q": "When is a case in the decline band?", "gold": ["SAMPLE_POLICY:D3.K3"], "answerable": true, "type": "mixed"}
+{"id": "A25", "q": "How often must the model be recalibrated?", "gold": ["SAMPLE_POLICY:D8.K3"], "answerable": true, "type": "mixed"}
+{"id": "N01", "q": "What is a collateralized debt obligation?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N02", "q": "What is the countercyclical capital buffer?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N03", "q": "What is a credit rating agency?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N04", "q": "What is credit scoring under GDPR?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N05", "q": "What is a default interest penalty rate?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N06", "q": "What is the liquidity coverage ratio?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N07", "q": "What is the annual fee cap on debit cards?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N08", "q": "What is the minimum down payment for a car loan?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N09", "q": "What is a credit event in an ISDA agreement?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N10", "q": "What is the deposit insurance limit in Vietnam?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N11", "q": "What is expected loss under IFRS 17?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N12", "q": "What is a revolving credit facility?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N13", "q": "What is a bridge loan?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N14", "q": "What is the maximum interest rate on consumer loans?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N15", "q": "What is the risk weight for mortgages under Basel III?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N16", "q": "What is a mezzanine loan?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N17", "q": "What is credit insurance?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N18", "q": "What was the default rate on Vietnamese corporate bonds in 2024?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N19", "q": "Thế nào là hoán đổi rủi ro tín dụng?", "gold": [], "answerable": false, "type": "out_of_scope"}
+{"id": "N20", "q": "Lãi suất cho vay tối đa là bao nhiêu?", "gold": [], "answerable": false, "type": "out_of_scope"}

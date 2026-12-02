@@ -116,8 +116,10 @@ class PolicyQA:
     """threshold: a float, or {"en": t_en, "vi": t_vi} (coverage behaves differently per query language)."""
 
     def __init__(self, index: PolicyIndex, threshold, k: int = 5, dense=None, hybrid_weight: float = 0.0,
-                 rrf_k: int = 60, structured: bool = False, definitions: bool = False):
+                 rrf_k: int = 60, structured: bool = False, definitions: bool = False,
+                 subject_gate: float = 0.0):
         self.index, self.k = index, k
+        self.subject_gate = subject_gate   # v10 (docs/v10_subject_gate.md); 0 = off
         self.table = self.terms = None
         if structured:   # v8 structured lookup for numeric questions (docs/v8_structured_lookup.md)
             from vcmc.rag.facts import FactTable
@@ -159,7 +161,7 @@ class PolicyQA:
             if t is not None:
                 found = (t.chunk_id, t.line, f"Definition of “{t.names[0]}” ({t.vi})", "definition")
         if found is None or looks_like_injection(self._by_id[found[0]].text):
-            return ans
+            return self._gate_subject(query, ans)
         cid, line, english, family = found
         c = self._by_id[cid]
         ans.abstained = False
@@ -168,6 +170,25 @@ class PolicyQA:
         ans.citations = [Citation("C1", c.id, c.label, line, c.meta.get("status", ""),
                                   c.meta.get("status_note", ""), english)]
         ans.answer = f"{line} [C1]"
+        return ans
+
+    def subject_support(self, query: str, chunk_id: str) -> float | None:
+        """Coverage of the question's subject ("what is <subject>?") alone against a clause; None if no subject."""
+        from vcmc.rag.facts import TermTable
+        subj, _ = TermTable.subject(query)
+        if not subj:
+            return None
+        c = self._by_id[chunk_id]
+        return max(coverage(subj, c, self.index), coverage(to_vietnamese(subj), c, self.index))
+
+    def _gate_subject(self, query: str, ans: PolicyAnswer) -> PolicyAnswer:
+        if self.subject_gate <= 0 or ans.abstained or not ans.citations:
+            return ans
+        s = self.subject_support(query, ans.citations[0].chunk_id)
+        if s is not None and s < self.subject_gate:
+            ans.abstained, ans.citations = True, []
+            ans.answer = "Not enough support in the loaded documents to answer this question. (abstained)"
+            ans.flags.append(f"subject_not_supported:{s:.2f}")
         return ans
 
     def _ask_retrieval(self, query: str, n_cite: int = 1) -> PolicyAnswer:

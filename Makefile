@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress structured definitions eval app api all check_key
+.PHONY: setup data lint test baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress structured definitions abstain eval app api all check_key
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 data:                    ## download public data, verify SHA-256
@@ -27,6 +27,8 @@ structured:              ## v8: structured lookup for numeric policy questions (
 	$(PY) -m eval.rag_structured_eval
 definitions:             ## v9: term lookup for definitional policy questions (needs rag)
 	$(PY) -m eval.rag_definition_eval
+abstain:                 ## v10: subject-support gate (decision experiment; not adopted)
+	$(PY) -m eval.rag_abstain_eval
 memo:                    ## week 5
 	$(PY) -m eval.memo_eval
 monitor:                 ## week 6
@@ -43,7 +45,7 @@ clean_check:             ## measurement: AUC on rows without accounting errors
 	$(PY) -m eval.clean_subset_eval
 tuning:                  ## v5: interval calibration + band re-tuning (SYNTHETIC)
 	$(PY) -m eval.decision_tuning
-eval: baselines oot explain sim models samples rag structured definitions memo monitor sector agent tuning clean_check macro stress
+eval: baselines oot explain sim models samples rag structured definitions abstain memo monitor sector agent tuning clean_check macro stress
 test:
 	$(PY) -m pytest
 app:

@@ -119,3 +119,21 @@ def test_term_lookup_routes(terms, q, cid):
                                "When must a general provision be made?"])
 def test_term_lookup_declines(terms, q):
     assert terms.lookup(q) is None
+
+
+# ---- v10 subject-support gate (not adopted; off by default) -------------------------------------------------------
+def test_subject_gate_is_off_by_default_and_abstains_when_on():
+    import json
+
+    from vcmc.config import ROOT
+    from vcmc.rag.answer import PolicyQA
+    from vcmc.rag.index import PolicyIndex
+    w = json.loads((ROOT / "reports" / "week4_rag.json").read_text())
+    tau = {"en": w["threshold"], "vi": w["threshold_vi"]}
+    idx = PolicyIndex(load_corpus())
+    q = "What is a revolving credit facility?"
+    assert not PolicyQA(idx, tau, structured=True, definitions=True).ask(q).abstained   # the known weakness
+    on = PolicyQA(idx, tau, structured=True, definitions=True, subject_gate=0.7)
+    a = on.ask(q)
+    assert a.abstained and any(f.startswith("subject_not_supported") for f in a.flags)
+    assert not on.ask("What is a general provision?").abstained   # table answers are never gated

@@ -1,0 +1,286 @@
+{
+  "protocol": "docs/v10_subject_gate.md",
+  "baseline": "v9 (structured + definitions)",
+  "fresh_sha256": "47406ec18d6ff1be2094a9fad995cf442450a4480894a0578368bf7e1b87385d",
+  "dev_pool_n": 91,
+  "dev_by_tau": {
+    "0.0": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 0.7692307692307693,
+      "abstain_precision": 0.7142857142857143,
+      "amended_correct_clause_rate": 1.0
+    },
+    "0.5": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 0.8461538461538461,
+      "abstain_precision": 0.7333333333333333,
+      "amended_correct_clause_rate": 1.0
+    },
+    "0.6": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 0.8461538461538461,
+      "abstain_precision": 0.7333333333333333,
+      "amended_correct_clause_rate": 1.0
+    },
+    "0.7": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.7647058823529411,
+      "amended_correct_clause_rate": 1.0
+    },
+    "0.8": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.7647058823529411,
+      "amended_correct_clause_rate": 1.0
+    },
+    "0.9": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.7647058823529411,
+      "amended_correct_clause_rate": 1.0
+    },
+    "1.0": {
+      "n_answerable": 78,
+      "n_unanswerable": 13,
+      "recall@1": 0.9102564102564102,
+      "recall@3": 0.9487179487179487,
+      "recall@5": 0.9615384615384616,
+      "mrr": 0.9320512820512821,
+      "ndcg@5": 0.9394825906147296,
+      "answer_rate_answerable": 0.9487179487179487,
+      "citation_accuracy_answered": 0.9459459459459459,
+      "end_to_end_correct": 0.8974358974358975,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.7647058823529411,
+      "amended_correct_clause_rate": 1.0
+    }
+  },
+  "tau_s": 0.7,
+  "fresh": {
+    "baseline": {
+      "n_answerable": 25,
+      "n_unanswerable": 20,
+      "recall@1": 0.72,
+      "recall@3": 0.8,
+      "recall@5": 0.92,
+      "mrr": 0.7793333333333333,
+      "ndcg@5": 0.8134124770445574,
+      "answer_rate_answerable": 0.88,
+      "citation_accuracy_answered": 0.8181818181818182,
+      "end_to_end_correct": 0.72,
+      "abstain_recall_unanswerable": 0.8,
+      "abstain_precision": 0.8421052631578947
+    },
+    "gated": {
+      "n_answerable": 25,
+      "n_unanswerable": 20,
+      "recall@1": 0.72,
+      "recall@3": 0.8,
+      "recall@5": 0.92,
+      "mrr": 0.7793333333333333,
+      "ndcg@5": 0.8134124770445574,
+      "answer_rate_answerable": 0.88,
+      "citation_accuracy_answered": 0.8181818181818182,
+      "end_to_end_correct": 0.72,
+      "abstain_recall_unanswerable": 0.95,
+      "abstain_precision": 0.8636363636363636
+    },
+    "changed": [
+      {
+        "id": "N11",
+        "q": "What is expected loss under IFRS 17?",
+        "answerable": false,
+        "gold": [],
+        "baseline_cited": "SAMPLE_POLICY:D2.K2",
+        "gated_abstained": true,
+        "baseline_ok": false,
+        "flags": [
+          "subject_not_supported:0.53"
+        ]
+      },
+      {
+        "id": "N12",
+        "q": "What is a revolving credit facility?",
+        "answerable": false,
+        "gold": [],
+        "baseline_cited": "SAMPLE_POLICY:D2.K2",
+        "gated_abstained": true,
+        "baseline_ok": false,
+        "flags": [
+          "subject_not_supported:0.60"
+        ]
+      },
+      {
+        "id": "N14",
+        "q": "What is the maximum interest rate on consumer loans?",
+        "answerable": false,
+        "gold": [],
+        "baseline_cited": "ND86_2024:D6.K2.c",
+        "gated_abstained": true,
+        "baseline_ok": false,
+        "flags": [
+          "subject_not_supported:0.62"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "baseline": {
+      "n_answerable": 37,
+      "n_unanswerable": 6,
+      "recall@1": 0.8378378378378378,
+      "recall@3": 0.918918918918919,
+      "recall@5": 0.9459459459459459,
+      "mrr": 0.8851351351351351,
+      "ndcg@5": 0.9006342113185883,
+      "answer_rate_answerable": 0.8378378378378378,
+      "citation_accuracy_answered": 0.967741935483871,
+      "end_to_end_correct": 0.8108108108108109,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.5,
+      "amended_correct_clause_rate": 0.0
+    },
+    "gated": {
+      "n_answerable": 37,
+      "n_unanswerable": 6,
+      "recall@1": 0.8378378378378378,
+      "recall@3": 0.918918918918919,
+      "recall@5": 0.9459459459459459,
+      "mrr": 0.8851351351351351,
+      "ndcg@5": 0.9006342113185883,
+      "answer_rate_answerable": 0.8108108108108109,
+      "citation_accuracy_answered": 0.9666666666666667,
+      "end_to_end_correct": 0.7837837837837838,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.46153846153846156,
+      "amended_correct_clause_rate": 0.0
+    },
+    "changed": [
+      {
+        "id": "Q28",
+        "q": "What is the formula for the specific provision of each loan?",
+        "answerable": true,
+        "gold": [
+          "ND86_2024:D4.K1"
+        ],
+        "baseline_cited": "ND86_2024:D4.K1",
+        "gated_abstained": true,
+        "baseline_ok": true,
+        "flags": [
+          "subject_not_supported:0.58"
+        ]
+      }
+    ]
+  },
+  "vi_test": {
+    "baseline": {
+      "n_answerable": 32,
+      "n_unanswerable": 6,
+      "recall@1": 0.8125,
+      "recall@3": 0.96875,
+      "recall@5": 0.96875,
+      "mrr": 0.8802083333333334,
+      "ndcg@5": 0.9028996643973242,
+      "answer_rate_answerable": 0.9375,
+      "citation_accuracy_answered": 0.8333333333333334,
+      "end_to_end_correct": 0.78125,
+      "abstain_recall_unanswerable": 0.8333333333333334,
+      "abstain_precision": 0.7142857142857143,
+      "amended_correct_clause_rate": 1.0
+    },
+    "gated": {
+      "n_answerable": 32,
+      "n_unanswerable": 6,
+      "recall@1": 0.8125,
+      "recall@3": 0.96875,
+      "recall@5": 0.96875,
+      "mrr": 0.8802083333333334,
+      "ndcg@5": 0.9028996643973242,
+      "answer_rate_answerable": 0.90625,
+      "citation_accuracy_answered": 0.8620689655172413,
+      "end_to_end_correct": 0.78125,
+      "abstain_recall_unanswerable": 0.8333333333333334,
+      "abstain_precision": 0.625,
+      "amended_correct_clause_rate": 1.0
+    },
+    "changed": [
+      {
+        "id": "Q28",
+        "q": "Công thức tính số tiền dự phòng cụ thể đối với từng khoản nợ là gì?",
+        "answerable": true,
+        "gold": [
+          "ND86_2024:D4.K1"
+        ],
+        "baseline_cited": "ND86_2024:D3.K5",
+        "gated_abstained": true,
+        "baseline_ok": false,
+        "flags": [
+          "subject_not_supported:0.66"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "fresh_abstain_gain": 0.1499999999999999,
+    "fresh_e2e_change": 0.0,
+    "test_e2e_change": -0.027027027027027084,
+    "test_abstain": 1.0,
+    "vi_test_e2e_change": 0.0
+  },
+  "adopted": false
+}

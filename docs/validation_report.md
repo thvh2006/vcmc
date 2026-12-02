@@ -143,7 +143,7 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
 - **Still weak:**
   - numbers outside the five table families (effective dates, write-off periods);
   - terms explained outside the definitions articles;
-  - the coverage gate is loose for short English questions with common credit words: 3 of 10 fresh unanswerable questions are answered by BM25, in the baseline too (interest-rate cap, credit default swap, IFRS 9 expected loss);
+  - the coverage gate is loose for short English questions with common credit words: 3 of 10 fresh unanswerable questions are answered by BM25, in the baseline too (interest-rate cap, credit default swap, IFRS 9 expected loss). A subject-support gate (v10, [v10_subject_gate.md](v10_subject_gate.md)) raised abstention on 20 new off-topic questions from 80% to 95% with no false refusals there. It was **not adopted**: on the old English test split it refused one correct answer (end-to-end 0.81 → 0.78);
   - English amendment questions (the test item abstains);
   - the coverage gate let one off-topic numeric question through on the fresh set (U05, interest-rate cap).
 
