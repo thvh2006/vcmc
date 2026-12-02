@@ -32,7 +32,8 @@ def main():
              for p in sorted(glob.glob(str(ROOT / "data" / "sample_cases" / "*.json")))}
     r = json.loads((ROOT / "reports" / "week4_rag.json").read_text())
     qa = PolicyQA(PolicyIndex(load_corpus()), {"en": r["threshold"], "vi": r["threshold_vi"]},
-                  structured=load_config().get("policy_qa", {}).get("structured_lookup", False))
+                  structured=load_config().get("policy_qa", {}).get("structured_lookup", False),
+                  definitions=load_config().get("policy_qa", {}).get("definition_lookup", False))
     tasks = [json.loads(x) for x in (ROOT / "eval" / "datasets" / "agent_tasks.jsonl").read_text().splitlines()]
     rows = []
     for t in tasks:

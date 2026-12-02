@@ -136,9 +136,14 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
   - English dev 0.72 → 0.78. English test 0.70 → 0.73, or 0.76 after a post-hoc fix; that split is contaminated because its errors were already published.
   - Vietnamese test 0.69 → 0.72, or 0.75 after the fix.
   - Adopted with one recorded deviation: the fresh-set abstention check failed identically for the baseline (80%), and the table answered no unanswerable question.
+- **2026-12-02, term lookup (v9, [v9_definition_lookup.md](v9_definition_lookup.md)).** Definitional questions are answered from the definitions articles parsed into a terms table.
+  - **Fresh definitional set** (27 answerable, frozen before the code): end-to-end 0.26 → **0.93**; 25/25 in scope correct.
+  - English test 0.76 → 0.81 (definitions 62% → 88%); Vietnamese test 0.75 → 0.78; dev unchanged.
+  - Adopted under the rule, with no deviation and no new errors.
 - **Still weak:**
   - numbers outside the five table families (effective dates, write-off periods);
-  - definitions (62%);
+  - terms explained outside the definitions articles;
+  - the coverage gate is loose for short English questions with common credit words: 3 of 10 fresh unanswerable questions are answered by BM25, in the baseline too (interest-rate cap, credit default swap, IFRS 9 expected loss);
   - English amendment questions (the test item abstains);
   - the coverage gate let one off-topic numeric question through on the fresh set (U05, interest-rate cap).
 

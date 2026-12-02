@@ -1,0 +1,32 @@
+{"id": "D01", "q": "What is credit risk?", "gold": ["TT31_2024:D3.K1", "ND86_2024:D3.K1"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D02", "q": "What does credit risk mean in Decree 86/2024?", "gold": ["ND86_2024:D3.K1"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D03", "q": "What counts as a loan (khoản nợ) under Circular 31/2024?", "gold": ["TT31_2024:D3.K2"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D04", "q": "What does past-due debt mean?", "gold": ["TT31_2024:D3.K3"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D05", "q": "What is restructured debt?", "gold": ["TT31_2024:D3.K4"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D06", "q": "What is a non-performing loan?", "gold": ["TT31_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D07", "q": "Define NPL.", "gold": ["TT31_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D08", "q": "What is the non-performing loan ratio?", "gold": ["TT31_2024:D3.K6"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D09", "q": "How is the bad credit ratio defined?", "gold": ["TT31_2024:D3.K7"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D10", "q": "Who counts as a customer under Circular 31/2024?", "gold": ["TT31_2024:D3.K8"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D11", "q": "What are other commitments that carry credit risk?", "gold": ["TT31_2024:D3.K9"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D12", "q": "What is a risk provision?", "gold": ["ND86_2024:D3.K4"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D13", "q": "Define specific provision.", "gold": ["ND86_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D14", "q": "What does general provision mean?", "gold": ["ND86_2024:D3.K6"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D15", "q": "What does using provisions to handle risk mean?", "gold": ["ND86_2024:D3.K8"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D16", "q": "What is the probability of default?", "gold": ["SAMPLE_POLICY:D2.K1"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D17", "q": "Define PD* in the sample credit policy.", "gold": ["SAMPLE_POLICY:D2.K2"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D18", "q": "Dự phòng chung là gì?", "gold": ["ND86_2024:D3.K6"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D19", "q": "Nợ xấu là gì?", "gold": ["TT31_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D20", "q": "Khoản nợ quá hạn được hiểu như thế nào?", "gold": ["TT31_2024:D3.K3"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D21", "q": "What is meant by bad debt?", "gold": ["TT31_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D22", "q": "What is the definition of a customer in Decree 86/2024?", "gold": ["ND86_2024:D3.K7"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D23", "q": "What is a provision for risk?", "gold": ["ND86_2024:D3.K4"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D24", "q": "What is meant by a specific provision under Decree 86?", "gold": ["ND86_2024:D3.K5"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D25", "q": "Rủi ro tín dụng là gì?", "gold": ["TT31_2024:D3.K1", "ND86_2024:D3.K1"], "answerable": true, "type": "definition", "scope": "table"}
+{"id": "D26", "q": "What is an internal credit rating system?", "gold": ["TT31_2024:D5.K1"], "answerable": true, "type": "definition", "scope": "outside_table"}
+{"id": "D27", "q": "What is a hard stop in the sample credit policy?", "gold": ["SAMPLE_POLICY:D2.K3", "SAMPLE_POLICY:D5.K1"], "answerable": true, "type": "definition", "scope": "outside_table"}
+{"id": "DU1", "q": "What is a credit default swap?", "gold": [], "answerable": false, "type": "out_of_scope", "scope": "unanswerable"}
+{"id": "DU2", "q": "What is expected credit loss under IFRS 9?", "gold": [], "answerable": false, "type": "out_of_scope", "scope": "unanswerable"}
+{"id": "DU3", "q": "What is a mortgage-backed security?", "gold": [], "answerable": false, "type": "out_of_scope", "scope": "unanswerable"}
+{"id": "DU4", "q": "What is the leverage ratio under Basel III?", "gold": [], "answerable": false, "type": "out_of_scope", "scope": "unanswerable"}
+{"id": "DU5", "q": "What is a payday loan?", "gold": [], "answerable": false, "type": "out_of_scope", "scope": "unanswerable"}

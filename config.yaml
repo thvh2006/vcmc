@@ -59,6 +59,7 @@ embeddings:   # v7 hybrid retrieval (docs/v7_hybrid_retrieval.md); local ONNX, n
 
 policy_qa:   # v8 (docs/v8_structured_lookup.md): numeric questions answered from the parsed regulation tables
   structured_lookup: true
+  definition_lookup: true   # v9 (docs/v9_definition_lookup.md): definitional questions answered from the terms table
 
 macro:   # v6 (docs/v6_macro_and_stress.md); FRED refuses scripted downloads, so oil comes from the EIA mirror below
   oil:

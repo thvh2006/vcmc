@@ -116,12 +116,15 @@ class PolicyQA:
     """threshold: a float, or {"en": t_en, "vi": t_vi} (coverage behaves differently per query language)."""
 
     def __init__(self, index: PolicyIndex, threshold, k: int = 5, dense=None, hybrid_weight: float = 0.0,
-                 rrf_k: int = 60, structured: bool = False):
+                 rrf_k: int = 60, structured: bool = False, definitions: bool = False):
         self.index, self.k = index, k
-        self.table = None
+        self.table = self.terms = None
         if structured:   # v8 structured lookup for numeric questions (docs/v8_structured_lookup.md)
             from vcmc.rag.facts import FactTable
             self.table = FactTable(index.chunks)
+        if definitions:   # v9 term lookup for definitional questions (docs/v9_definition_lookup.md)
+            from vcmc.rag.facts import TermTable
+            self.terms = TermTable(index.chunks)
         self.thresholds = threshold if isinstance(threshold, dict) else {"en": threshold, "vi": threshold}
         self.dense, self.w, self.rrf_k = dense, hybrid_weight, rrf_k   # v7 hybrid retrieval (off when w == 0)
         self._by_id = {c.id: c for c in index.chunks}
@@ -145,18 +148,26 @@ class PolicyQA:
 
     def ask(self, query: str, n_cite: int = 1) -> PolicyAnswer:
         ans = self._ask_retrieval(query, n_cite)
-        if self.table is None or looks_like_injection(query):
+        if looks_like_injection(query):
             return ans
-        hit = self.table.lookup(query)
-        if hit is None or looks_like_injection(self._by_id[hit.fact.chunk_id].text):
+        found = None   # (chunk id, verbatim line, English statement, family)
+        hit = self.table.lookup(query) if self.table is not None else None
+        if hit is not None:
+            found = (hit.fact.chunk_id, hit.fact.line, hit.fact.english, hit.fact.family)
+        elif self.terms is not None:
+            t = self.terms.lookup(query)
+            if t is not None:
+                found = (t.chunk_id, t.line, f"Definition of “{t.names[0]}” ({t.vi})", "definition")
+        if found is None or looks_like_injection(self._by_id[found[0]].text):
             return ans
-        f, c = hit.fact, self._by_id[hit.fact.chunk_id]
+        cid, line, english, family = found
+        c = self._by_id[cid]
         ans.abstained = False
-        ans.flags = [x for x in ans.flags if not x.startswith("replaced:")] + [f"structured_lookup:{f.family}"]
-        ans.retrieved = [(c.id, 0.0)] + [(cid, s) for cid, s in ans.retrieved if cid != c.id]
-        ans.citations = [Citation("C1", c.id, c.label, f.line, c.meta.get("status", ""),
-                                  c.meta.get("status_note", ""), f.english)]
-        ans.answer = f"{f.line} [C1]"
+        ans.flags = [x for x in ans.flags if not x.startswith("replaced:")] + [f"structured_lookup:{family}"]
+        ans.retrieved = [(c.id, 0.0)] + [(x, s) for x, s in ans.retrieved if x != c.id]
+        ans.citations = [Citation("C1", c.id, c.label, line, c.meta.get("status", ""),
+                                  c.meta.get("status_note", ""), english)]
+        ans.answer = f"{line} [C1]"
         return ans
 
     def _ask_retrieval(self, query: str, n_cite: int = 1) -> PolicyAnswer:

@@ -30,8 +30,9 @@ def _qa() -> PolicyQA:
     p = ROOT / "reports" / "week4_rag.json"
     r = json.loads(p.read_text()) if p.exists() else {}
     tau = {"en": r.get("threshold", 0.45), "vi": r.get("threshold_vi", 0.75)}
-    return PolicyQA(PolicyIndex(load_corpus()), tau,
-                    structured=load_config().get("policy_qa", {}).get("structured_lookup", False))
+    pq = load_config().get("policy_qa", {})
+    return PolicyQA(PolicyIndex(load_corpus()), tau, structured=pq.get("structured_lookup", False),
+                    definitions=pq.get("definition_lookup", False))
 
 
 def _audit() -> AuditLog:

@@ -18,7 +18,7 @@ case → tools (PD models, decision rules, debt classification, provisioning, SH
      → writer (Claude or template, placeholders only) → VERIFIER → renderer → memo + hash-chained audit log
 ```
 
-## Results (all from one `make all` run, 264 tests passing)
+## Results (all from one `make all` run, 277 tests passing)
 
 | Area | Result |
 |---|---|
@@ -27,6 +27,7 @@ case → tools (PD models, decision rules, debt classification, provisioning, SH
 | Decision bands | default rate rises by band: real 0.2% / 4.0% / 16.8% (approve / refer / decline) |
 | Policy RAG (64-question gold set, English) | Recall@3 0.86; citation accuracy 87% when answered; **100% abstention** on out-of-scope and injection questions |
 | Numeric policy questions (structured lookup, v8; fresh 33-question set) | end-to-end correct 0.45 → **0.94**; every number is quoted verbatim from the clause |
+| Definitional policy questions (term lookup, v9; fresh 27-question set) | end-to-end correct 0.26 → **0.93** |
 | Verifier red-team | **322 corrupted memos, 100% caught** across all 16 error types; **0 false rejects** on 147 clean memos |
 | Lying-LLM simulation | memo contamination **76% → 0%** after the verifier |
 | Analyst agent (harness, rule-based planner) | 30/30 right tool; 29/30 verified answers, 1 correct fallback; no write tools |

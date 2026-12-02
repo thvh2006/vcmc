@@ -77,7 +77,8 @@ def qa():
     p = ROOT / "reports" / "week4_rag.json"
     r = json.loads(p.read_text()) if p.exists() else {}
     return PolicyQA(PolicyIndex(load_corpus()), {"en": r.get("threshold", 0.45), "vi": r.get("threshold_vi", 0.55)},
-                    structured=CFG.get("policy_qa", {}).get("structured_lookup", False))
+                    structured=CFG.get("policy_qa", {}).get("structured_lookup", False),
+                    definitions=CFG.get("policy_qa", {}).get("definition_lookup", False))
 
 
 SAMPLES = {json.load(open(p))["case_id"]: json.load(open(p))
@@ -391,8 +392,9 @@ if PAGE == "Policy Q&A":
             lang = ui.pill("original Vietnamese", "") if not c.chunk_id.startswith("SAMPLE_POLICY") else ui.pill(
                 "sample policy", "syn")
             if not c.chunk_id.startswith("SAMPLE_POLICY"):
-                en, how = ((c.english, "From the regulation's table (unofficial English; numbers checked)")
-                           if c.english else english_for(c.quote))
+                table_label = ("Defined term (unofficial English)" if "structured_lookup:definition" in ans.flags
+                               else "From the regulation's table (unofficial English; numbers checked)")
+                en, how = (c.english, table_label) if c.english else english_for(c.quote)
                 if en:
                     st.markdown(f'<div class="vc-en"><span class="vc-en-label">{ui.esc(how)}</span>'
                                 f'{ui.esc(en)}</div>', unsafe_allow_html=True)

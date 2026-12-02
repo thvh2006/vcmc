@@ -284,3 +284,106 @@ class FactTable:
             f = min(cands, key=lambda f: f.slots["hi"] - f.slots["lo"])   # the narrowest range is the specific rule
             return Hit(f, f"{d} days past due")
         return None
+
+
+# ---- v9: term lookup for definitional questions (docs/v9_definition_lookup.md) ------------------------------------
+# (clause, Vietnamese term as it opens the definition, English names). The Vietnamese term is checked against the
+# text when the table is built; a clause whose definition does not start with it is dropped.
+TERMS = [
+    ("TT31_2024:D3.K1", "rủi ro tín dụng", ["credit risk"]),
+    ("TT31_2024:D3.K2", "khoản nợ", ["loan", "debt", "debt item"]),
+    ("TT31_2024:D3.K3", "khoản nợ quá hạn", ["overdue loan", "overdue debt", "past-due loan", "past-due debt"]),
+    ("TT31_2024:D3.K4", "nợ cơ cấu lại thời hạn trả nợ", ["restructured debt", "restructured loan",
+                                                         "rescheduled debt", "rescheduled loan"]),
+    ("TT31_2024:D3.K5", "nợ xấu", ["bad debt", "non-performing loan", "non-performing debt", "npl"]),
+    ("TT31_2024:D3.K6", "tỷ lệ nợ xấu", ["bad debt ratio", "npl ratio", "non-performing loan ratio"]),
+    ("TT31_2024:D3.K7", "tỷ lệ cấp tín dụng xấu", ["bad credit ratio", "bad credit extension ratio"]),
+    ("TT31_2024:D3.K8", "khách hàng", ["customer", "borrower"]),
+    ("TT31_2024:D3.K9", "các cam kết khác phát sinh rủi ro tín dụng", ["other commitments with credit risk",
+                                                                        "other credit risk commitments"]),
+    ("ND86_2024:D3.K1", "rủi ro tín dụng", ["credit risk"]),
+    ("ND86_2024:D3.K3", "khoản nợ", ["loan", "debt", "debt item"]),
+    ("ND86_2024:D3.K4", "dự phòng rủi ro", ["risk provision", "provision", "loan loss provision"]),
+    ("ND86_2024:D3.K5", "dự phòng cụ thể", ["specific provision"]),
+    ("ND86_2024:D3.K6", "dự phòng chung", ["general provision"]),
+    ("ND86_2024:D3.K7", "khách hàng", ["customer", "borrower"]),
+    ("ND86_2024:D3.K8", "sử dụng dự phòng để xử lý rủi ro", ["use of provisions to handle risk",
+                                                             "using provisions to handle risk",
+                                                             "using provisions to deal with risk"]),
+    ("SAMPLE_POLICY:D2.K1", "probability of default", ["probability of default", "pd"]),
+    ("SAMPLE_POLICY:D2.K2", "the break-even pd", ["break-even pd", "pd*", "break even pd"]),
+]
+DEF_FRAMES = [re.compile(p, re.I) for p in (
+    r"^what is the definition of (?:an? |the )?(?P<s>.+)$",
+    r"^what is meant by (?:an? |the )?(?P<s>.+)$",
+    r"^(?:what|who) (?:is|are|'s) (?:an? |the )?(?P<s>.+)$",
+    r"^what's (?:an? |the )?(?P<s>.+)$",
+    r"^(?:define|definition of) (?:an? |the )?(?P<s>.+)$",
+    r"^what does (?:an? |the )?(?P<s>.+) mean$",
+    r"^how (?:is|are) (?:an? |the )?(?P<s>.+) defined$",
+    r"^(?:what|who) counts? as (?:an? |the )?(?P<s>.+)$",
+    r"^(?P<s>.+?) (?:là gì|được hiểu như thế nào|được hiểu là gì|được định nghĩa như thế nào)$",
+    r"^định nghĩa (?P<s>.+)$")]
+DOC_QUAL = re.compile(r"\s+(?:in|under|according to|per|theo|trong)\s+(?:the\s+)?(?P<d>decree 86(?:/2024)?|"
+                      r"circular 31(?:/2024)?|sample(?: credit)? policy|nghị định 86(?:/2024)?|thông tư 31(?:/2024)?)"
+                      r"(?:/nđ-cp|/tt-nhnn)?$", re.I)
+DEF_STOP = {"a", "an", "the", "of", "for", "to", "that", "which", "with", "carry", "carries", "involve", "involving",
+            "have", "has", "and", "in", "on", "by"}
+
+
+def _norm_tokens(s: str) -> frozenset:
+    from vcmc.rag.text import strip_accents
+    toks = re.findall(r"[\w*]+(?:-[\w*]+)*", strip_accents(s.lower()).replace("-", " "))
+    return frozenset(t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+                     for t in toks if t not in DEF_STOP)
+
+
+@dataclass
+class Term:
+    chunk_id: str
+    vi: str
+    names: list[str]
+    line: str
+
+
+class TermTable:
+    def __init__(self, chunks: list[Chunk]):
+        by_id = {c.id: c for c in chunks}
+        self.terms: list[Term] = []
+        for cid, vi, names in TERMS:
+            c = by_id.get(cid)
+            if c is None:
+                continue
+            line = next((x for x in _lines(c) if re.match(r"\d+\. ", x)), None)
+            if line and re.sub(r"^\d+\. ", "", line).lower().startswith(vi):   # the term really opens the definition
+                self.terms.append(Term(cid, vi, names, line))
+        self._keys = [(t, _norm_tokens(n)) for t in self.terms for n in t.names + [t.vi]]
+
+    @staticmethod
+    def subject(q: str) -> tuple[str | None, str | None]:
+        s = " ".join(q.strip().rstrip("?.!").split())
+        doc = None
+        m = DOC_QUAL.search(s)
+        if m:
+            d = m.group("d").lower()
+            doc = "ND86_2024" if "86" in d else "TT31_2024" if "31" in d else "SAMPLE_POLICY"
+            s = s[: m.start()]
+        for rx in DEF_FRAMES:
+            m = rx.match(s)
+            if m:
+                return m.group("s").strip(), doc
+        return None, doc
+
+    def lookup(self, q: str) -> Term | None:
+        subj, doc = self.subject(q)
+        if not subj:
+            return None
+        cands = {re.sub(r"\s*\(([^)]*)\)", "", subj), *re.findall(r"\(([^)]*)\)", subj)}   # "loan (khoản nợ)"
+        hits = [t for t, k in self._keys for c in cands if k and _norm_tokens(c) == k]
+        if not hits:
+            return None
+        if doc:
+            hits = [t for t in hits if t.chunk_id.startswith(doc)] or hits
+        prov = any(w in q.lower() for w in ("provision", "dự phòng"))
+        hits.sort(key=lambda t: (0 if t.chunk_id.startswith("ND86" if prov else "TT31") else 1))
+        return hits[0]
