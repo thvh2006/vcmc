@@ -30,7 +30,8 @@ def _qa() -> PolicyQA:
     p = ROOT / "reports" / "week4_rag.json"
     r = json.loads(p.read_text()) if p.exists() else {}
     tau = {"en": r.get("threshold", 0.45), "vi": r.get("threshold_vi", 0.75)}
-    return PolicyQA(PolicyIndex(load_corpus()), tau)
+    return PolicyQA(PolicyIndex(load_corpus()), tau,
+                    structured=load_config().get("policy_qa", {}).get("structured_lookup", False))
 
 
 def _audit() -> AuditLog:
@@ -85,7 +86,7 @@ def policy_query(body: QueryIn):
     a = _qa().ask(body.query)
     from vcmc.rag.gloss import key_facts
     cits = [{**c.as_dict(), "english_key_facts_unofficial": None if c.chunk_id.startswith("SAMPLE_POLICY")
-             else key_facts(c.quote)} for c in a.citations]
+             else (c.english or key_facts(c.quote))} for c in a.citations]
     return {"abstained": a.abstained, "answer": a.answer, "citations": cits,
             "flags": a.flags, "coverage": a.coverage}
 

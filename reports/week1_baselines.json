@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-01T05:18:30+00:00",
-  "runtime_s": 169.2,
+  "run_at": "2026-12-02T05:57:21+00:00",
+  "runtime_s": 204.8,
   "env": {
     "python": "3.9.6",
     "sklearn": "1.6.1",
     "gbm_backend": "sklearn_hgb"
   },
-  "config_hash": "d59a6e5b2aa3",
+  "config_hash": "7a2f4efb8606",
   "feature_set": "feature_set_v1-1b9869db17fc",
   "data": {
     "file": "5year.arff",

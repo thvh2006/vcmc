@@ -1,6 +1,6 @@
-# Project status — 30 Nov 2026 (updated)
+# Project status — 2 Dec 2026
 
-Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **232 tests pass.**
+Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW). Public repo: https://github.com/thvh2006/vcmc · Live demo: https://vcmc-credit-memo.streamlit.app · **264 tests pass.**
 
 **Bottom line:**
 - Every **Must** and **Should** item is built, and so are most **Could** items.
@@ -46,6 +46,7 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | **UI restyle** (flat hairline layout after Stripe / Vercel Geist / Linear; no boxed cards) | ✅ | live demo |
 | **English key facts** above Vietnamese legal quotes (free, deterministic; optional Claude translation with a number check) | ✅ labelled unofficial; the quote stays the source | `src/vcmc/rag/gloss.py` |
 | API key read from a gitignored `.env` (never printed); `make check_key` | ✅ | `src/vcmc/config.py` |
+| **Structured lookup for numeric policy questions** (v8) | ✅ adopted (one recorded deviation): fresh numeric set end-to-end 0.45 → 0.94; old English test 0.70 → 0.76 | [v8_structured_lookup.md](docs/v8_structured_lookup.md) |
 | **Macro features + stress tests** (v6) | ✅ macro features **not adopted** (no gain in a rolling backtest through 2008); stress tests and an overlay rule added | [v6_macro_and_stress.md](docs/v6_macro_and_stress.md) |
 | **Clean-row check** (is the AUC inflated by data errors?) | ✅ no measurable inflation (0.886 all rows vs 0.876 clean; clean-trained model 0.885) | [clean_subset_check.md](docs/clean_subset_check.md) |
 | **PD interval calibration + band re-tuning** (v5, SYNTHETIC) | ✅ run, **not adopted**: interval needs 2.5× widening; no thresholds meet the workload and safety limits together | [v5_interval_and_bands.md](docs/v5_interval_and_bands.md) |
@@ -68,13 +69,14 @@ Verifiable Credit Memo Copilot, measured against `PLAN.md` v2 (6 weeks, MoSCoW).
 | Real-LLM results (memo writer, analyst agent) | costs API money (about $10–20) | **you**: set `ANTHROPIC_API_KEY`, run the commands below |
 | Legal sign-off on the debt-group and provisioning rules | needs a qualified human | **you / a reviewer** |
 | Docker image never built | Docker Desktop needs an admin install | **you**, optional; the live demo runs on Streamlit Cloud without it |
+| Definitional questions (62%) | the next RAG weak spot; a structured lookup over the Definitions articles is the analogous fix | later, free |
 | Stronger embedding model (bge-m3 / e5-large, ~2.2 GB) | the small model was not good enough (v7); too heavy for free hosting | later, local or paid hosting |
 | Clean-source data retrain | the repaired-data experiment was rejected; needs original filings | later |
 | True out-of-time testing of Tier 2, auth, production hardening | no real facility data; plan "Won't" | — |
 
 ### Known weak spots
 - **Model choice deviation:** on v4 the selection ladder would pick the unconstrained GBM (+0.012 val AUC); production keeps GBM-monotone for sign consistency. The in-time vs out-of-time gap is 0.053, narrowly over the 0.05 criterion (out-of-time is higher).
-- **RAG:** numeric (58%) and definitional (62%) questions; English questions on amended provisions abstain.
+- **RAG:** definitional questions (62%); numbers outside the five table families; English questions on amended provisions abstain; one off-topic numeric question passed the abstention gate on the fresh set.
 - **V12** checks citation *topic*, not meaning.
 - **Audit log on the hosted demo is temporary** (wiped on restart). The app now says so and offers download + verification of exported copies; durable storage needs a database account (yours to create).
 - **Uncertainty interval:** the 80% PD interval covers the true PD only 44% of the time (synthetic); an honest one is about 2.5× wider.

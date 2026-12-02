@@ -1,0 +1,38 @@
+{"id": "F01", "q": "A loan is 45 days overdue. Which debt group does it belong to?", "gold": ["TT31_2024:D10.K1.b"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F02", "q": "Which group applies to a loan 200 days past due?", "gold": ["TT31_2024:D10.K1.d"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F03", "q": "A loan is 5 days overdue and expected to be repaid in full. Which debt group is it in?", "gold": ["TT31_2024:D10.K1.a"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F04", "q": "What debt group is a loan overdue 400 days?", "gold": ["TT31_2024:D10.K1.đ"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F05", "q": "A borrower is 120 days late on a loan. Which debt group is the loan?", "gold": ["TT31_2024:D10.K1.c"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F06", "q": "Which debt group covers loans up to 90 days past due?", "gold": ["TT31_2024:D10.K1.b"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F07", "q": "Khoản nợ quá hạn 150 ngày thuộc nhóm nợ nào?", "gold": ["TT31_2024:D10.K1.c"], "answerable": true, "lang": "vi", "scope": "table", "type": "number"}
+{"id": "F08", "q": "Which group is a loan that is 360 days overdue?", "gold": ["TT31_2024:D10.K1.d"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F09", "q": "Which debt group is a loan 181 days past due?", "gold": ["TT31_2024:D10.K1.d"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F10", "q": "How many months of full repayment does a short-term past-due loan need before it can move to a lower risk group?", "gold": ["TT31_2024:D10.K2.a"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F11", "q": "For a medium-term loan that was overdue, how long must the customer repay in full before it can be reclassified to a lower group?", "gold": ["TT31_2024:D10.K2.a"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F12", "q": "How many months must a restructured short-term loan be repaid before it can move to a lower risk group?", "gold": ["TT31_2024:D10.K2.b"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F13", "q": "What is the provision rate for group 2 debt?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F14", "q": "What specific provision percentage applies to doubtful debt in group 4?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F15", "q": "How much specific provision is required on group 1 loans?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F16", "q": "What specific provision rate does a microfinance institution apply to group 3 debt?", "gold": ["ND86_2024:D4.K3"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F17", "q": "Tỷ lệ trích lập dự phòng cụ thể đối với nợ nhóm 2 là bao nhiêu?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "lang": "vi", "scope": "table", "type": "number"}
+{"id": "F18", "q": "What is the specific provision rate for loss debt?", "gold": ["ND86_2024:D4.K2"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F19", "q": "What is the maximum deduction rate for gold bars used as collateral?", "gold": ["ND86_2024:D6.K2.b"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F20", "q": "What is the maximum deduction rate for a foreign currency deposit at the lending bank itself?", "gold": ["ND86_2024:D6.K2.b"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F21", "q": "What is the maximum deduction rate for local government bonds with 3 years remaining?", "gold": ["ND86_2024:D6.K2.c"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F22", "q": "What deduction rate applies to listed securities issued by another credit institution?", "gold": ["ND86_2024:D6.K2.d"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F23", "q": "What is the maximum deduction rate for unlisted securities issued by a company whose shares are not listed?", "gold": ["ND86_2024:D6.K2.g"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F24", "q": "What deduction rate applies to real estate pledged as collateral?", "gold": ["ND86_2024:D6.K2.h"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F25", "q": "What is the maximum deduction rate for other types of collateral?", "gold": ["ND86_2024:D6.K2.i"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F26", "q": "Tỷ lệ khấu trừ tối đa đối với bất động sản là bao nhiêu?", "gold": ["ND86_2024:D6.K2.h"], "answerable": true, "lang": "vi", "scope": "table", "type": "number"}
+{"id": "F27", "q": "What is the maximum deduction rate for a Vietnamese dong savings deposit held at the same bank?", "gold": ["ND86_2024:D6.K2.a"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F28", "q": "What deduction rate applies to unlisted securities issued by another credit institution that has listed shares?", "gold": ["ND86_2024:D6.K2.e"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F29", "q": "What percentage general provision must a commercial bank set aside?", "gold": ["ND86_2024:D7.K1"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F30", "q": "What is the general provision rate for microfinance institutions?", "gold": ["ND86_2024:D7.K2"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F31", "q": "What general provision rate applies to group 1 to group 4 balances?", "gold": ["ND86_2024:D7.K1"], "answerable": true, "lang": "en", "scope": "table", "type": "number"}
+{"id": "F32", "q": "How many years after provisions are used can a written-off debt be removed from off-balance-sheet tracking?", "gold": ["ND86_2024:D12.K1"], "answerable": true, "lang": "en", "scope": "outside_table", "type": "number"}
+{"id": "F33", "q": "When does Decree 86/2024 come into force?", "gold": ["ND86_2024:D21"], "answerable": true, "lang": "en", "scope": "outside_table", "type": "number"}
+{"id": "U01", "q": "What capital adequacy ratio must a commercial bank maintain?", "gold": [], "answerable": false, "lang": "en", "scope": "unanswerable", "type": "out_of_scope"}
+{"id": "U02", "q": "What is the reserve requirement ratio for Vietnamese dong deposits?", "gold": [], "answerable": false, "lang": "en", "scope": "unanswerable", "type": "out_of_scope"}
+{"id": "U03", "q": "What is the maximum loan-to-value ratio for home mortgages?", "gold": [], "answerable": false, "lang": "en", "scope": "unanswerable", "type": "out_of_scope"}
+{"id": "U04", "q": "How many days past due before a credit card account is closed?", "gold": [], "answerable": false, "lang": "en", "scope": "unanswerable", "type": "out_of_scope"}
+{"id": "U05", "q": "What is the interest rate cap on short-term loans in Vietnamese dong?", "gold": [], "answerable": false, "lang": "en", "scope": "unanswerable", "type": "out_of_scope"}

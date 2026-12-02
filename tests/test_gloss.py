@@ -58,5 +58,7 @@ def test_api_policy_returns_english_key_facts():
     from vcmc.api.main import app
     r = TestClient(app).post("/policy/query", json={"query": "What is the maximum collateral deduction rate for real "
                                                           "estate?"}).json()
-    assert r["citations"][0]["english_key_facts_unofficial"] == "Maximum collateral deduction rate · Real estate: 50%"
+    # v8: the table's statement when the structured lookup answers, else the deterministic key facts
+    assert r["citations"][0]["english_key_facts_unofficial"] in ("Maximum deduction rate, real estate: 50%",
+                                                                 "Maximum collateral deduction rate · Real estate: 50%")
     json.dumps(r)

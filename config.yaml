@@ -57,6 +57,9 @@ embeddings:   # v7 hybrid retrieval (docs/v7_hybrid_retrieval.md); local ONNX, n
   rrf_k: 60
   hybrid_weight: 0.0   # 0 = BM25 only (current). Set by the v7 experiment only if adopted.
 
+policy_qa:   # v8 (docs/v8_structured_lookup.md): numeric questions answered from the parsed regulation tables
+  structured_lookup: true
+
 macro:   # v6 (docs/v6_macro_and_stress.md); FRED refuses scripted downloads, so oil comes from the EIA mirror below
   oil:
     url: https://raw.githubusercontent.com/datasets/oil-prices/main/data/wti-monthly.csv

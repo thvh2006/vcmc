@@ -16,7 +16,7 @@ import warnings
 import numpy as np
 
 from vcmc.agent.analyst import AnthropicAnalyst, RuleBasedAnalyst, ToolBox
-from vcmc.config import ROOT
+from vcmc.config import ROOT, load_config
 from vcmc.rag.answer import PolicyQA
 from vcmc.rag.index import PolicyIndex
 from vcmc.rag.parse import load_corpus
@@ -31,7 +31,8 @@ def main():
     cases = {json.load(open(p))["case_id"]: json.load(open(p))
              for p in sorted(glob.glob(str(ROOT / "data" / "sample_cases" / "*.json")))}
     r = json.loads((ROOT / "reports" / "week4_rag.json").read_text())
-    qa = PolicyQA(PolicyIndex(load_corpus()), {"en": r["threshold"], "vi": r["threshold_vi"]})
+    qa = PolicyQA(PolicyIndex(load_corpus()), {"en": r["threshold"], "vi": r["threshold_vi"]},
+                  structured=load_config().get("policy_qa", {}).get("structured_lookup", False))
     tasks = [json.loads(x) for x in (ROOT / "eval" / "datasets" / "agent_tasks.jsonl").read_text().splitlines()]
     rows = []
     for t in tasks:

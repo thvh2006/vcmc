@@ -2,7 +2,7 @@
   "model_id": "tier1_fin_us_gbm_monotone_platt_v4",
   "artifact": {
     "model_id": "tier1_fin_us_gbm_monotone_platt_v4",
-    "created_at": "2026-12-01T05:19:43+00:00",
+    "created_at": "2026-12-02T05:58:42+00:00",
     "target": "bankrupt_next_fy (PD bankruptcy proxy, US listed companies)",
     "features": [
       "log_total_assets",
@@ -37,7 +37,7 @@
     ],
     "feature_set": "feature_set_us_v4-054d44f988ad",
     "data_sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a",
-    "config_hash": "d59a6e5b2aa3",
+    "config_hash": "7a2f4efb8606",
     "train_years": [
       1999,
       2011

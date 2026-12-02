@@ -131,10 +131,16 @@ Feature set v4. On v2 (before market-value normalisation) these were LR 0.789, G
 
   Test effect: English citation accuracy 80% → 87%, end-to-end 65% → 70%.
 - **Circular 37/2025:** a superseded Circular 31/2024 clause is automatically replaced by the clause that amended it. A Vietnamese question on the qualitative-method approval deadline now cites Circular 37/2025 Art. 3 ("20 days").
+- **2026-12-02, structured lookup (v8, [v8_structured_lookup.md](v8_structured_lookup.md)).** Numeric questions in five families are answered from regulation tables parsed into typed rows: days past due → group; months before moving down; specific, general and deduction rates.
+  - **Fresh numeric set** (33 answerable, frozen before the code): end-to-end 0.45 → **0.94**; 31/31 in scope correct.
+  - English dev 0.72 → 0.78. English test 0.70 → 0.73, or 0.76 after a post-hoc fix; that split is contaminated because its errors were already published.
+  - Vietnamese test 0.69 → 0.72, or 0.75 after the fix.
+  - Adopted with one recorded deviation: the fresh-set abstention check failed identically for the baseline (80%), and the table answered no unanswerable question.
 - **Still weak:**
-  - numeric questions (58% citation-correct);
+  - numbers outside the five table families (effective dates, write-off periods);
   - definitions (62%);
-  - English amendment questions (the test item abstains).
+  - English amendment questions (the test item abstains);
+  - the coverage gate let one off-topic numeric question through on the fresh set (U05, interest-rate cap).
 
 ### 2.5 Memo verifier (mock LLMs; no real-LLM numbers yet)
 

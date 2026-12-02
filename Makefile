@@ -23,6 +23,8 @@ samples:
 	$(PY) -m eval.make_sample_cases
 rag:                     ## week 4
 	$(PY) -m eval.rag_eval
+structured:              ## v8: structured lookup for numeric policy questions (needs rag)
+	$(PY) -m eval.rag_structured_eval
 memo:                    ## week 5
 	$(PY) -m eval.memo_eval
 monitor:                 ## week 6
@@ -39,7 +41,7 @@ clean_check:             ## measurement: AUC on rows without accounting errors
 	$(PY) -m eval.clean_subset_eval
 tuning:                  ## v5: interval calibration + band re-tuning (SYNTHETIC)
 	$(PY) -m eval.decision_tuning
-eval: baselines oot explain sim models samples rag memo monitor sector agent tuning clean_check macro stress
+eval: baselines oot explain sim models samples rag structured memo monitor sector agent tuning clean_check macro stress
 test:
 	$(PY) -m pytest
 app:

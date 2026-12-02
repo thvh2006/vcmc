@@ -33,6 +33,7 @@ class Citation:
     quote: str
     doc_status: str
     status_note: str
+    english: str = ""   # v8: English statement of a table fact (only numbers that occur in the quote)
 
     def as_dict(self) -> dict:
         return self.__dict__.copy()
@@ -115,8 +116,12 @@ class PolicyQA:
     """threshold: a float, or {"en": t_en, "vi": t_vi} (coverage behaves differently per query language)."""
 
     def __init__(self, index: PolicyIndex, threshold, k: int = 5, dense=None, hybrid_weight: float = 0.0,
-                 rrf_k: int = 60):
+                 rrf_k: int = 60, structured: bool = False):
         self.index, self.k = index, k
+        self.table = None
+        if structured:   # v8 structured lookup for numeric questions (docs/v8_structured_lookup.md)
+            from vcmc.rag.facts import FactTable
+            self.table = FactTable(index.chunks)
         self.thresholds = threshold if isinstance(threshold, dict) else {"en": threshold, "vi": threshold}
         self.dense, self.w, self.rrf_k = dense, hybrid_weight, rrf_k   # v7 hybrid retrieval (off when w == 0)
         self._by_id = {c.id: c for c in index.chunks}
@@ -139,6 +144,22 @@ class PolicyQA:
         return self.thresholds["en"]
 
     def ask(self, query: str, n_cite: int = 1) -> PolicyAnswer:
+        ans = self._ask_retrieval(query, n_cite)
+        if self.table is None or looks_like_injection(query):
+            return ans
+        hit = self.table.lookup(query)
+        if hit is None or looks_like_injection(self._by_id[hit.fact.chunk_id].text):
+            return ans
+        f, c = hit.fact, self._by_id[hit.fact.chunk_id]
+        ans.abstained = False
+        ans.flags = [x for x in ans.flags if not x.startswith("replaced:")] + [f"structured_lookup:{f.family}"]
+        ans.retrieved = [(c.id, 0.0)] + [(cid, s) for cid, s in ans.retrieved if cid != c.id]
+        ans.citations = [Citation("C1", c.id, c.label, f.line, c.meta.get("status", ""),
+                                  c.meta.get("status_note", ""), f.english)]
+        ans.answer = f"{f.line} [C1]"
+        return ans
+
+    def _ask_retrieval(self, query: str, n_cite: int = 1) -> PolicyAnswer:
         english = is_english(query)
         vi_query = to_vietnamese(query) if english else query
         search_q = f"{query} {vi_query}" if english else query

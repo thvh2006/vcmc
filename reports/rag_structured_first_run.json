@@ -1,0 +1,773 @@
+{
+  "protocol": "docs/v8_structured_lookup.md",
+  "fresh_sha256": "8f9b5db98ac1437686071248098f89e21f04ba924b4da086c603a6793bc88af8",
+  "thresholds": {
+    "en": 0.45,
+    "vi": 0.55
+  },
+  "n_facts": 35,
+  "fresh": {
+    "baseline": {
+      "n_answerable": 33,
+      "n_unanswerable": 5,
+      "recall@1": 0.5757575757575758,
+      "recall@3": 0.7575757575757576,
+      "recall@5": 0.8787878787878788,
+      "mrr": 0.6838383838383838,
+      "ndcg@5": 0.7320841740879303,
+      "answer_rate_answerable": 0.7575757575757576,
+      "citation_accuracy_answered": 0.6,
+      "end_to_end_correct": 0.45454545454545453,
+      "abstain_recall_unanswerable": 0.8,
+      "abstain_precision": 0.3333333333333333
+    },
+    "structured": {
+      "n_answerable": 33,
+      "n_unanswerable": 5,
+      "recall@1": 0.9393939393939394,
+      "recall@3": 0.9393939393939394,
+      "recall@5": 0.9696969696969697,
+      "mrr": 0.9454545454545454,
+      "ndcg@5": 0.95111675173438,
+      "answer_rate_answerable": 0.9393939393939394,
+      "citation_accuracy_answered": 1.0,
+      "end_to_end_correct": 0.9393939393939394,
+      "abstain_recall_unanswerable": 0.8,
+      "abstain_precision": 0.6666666666666666
+    },
+    "by_type_baseline": {
+      "number": {
+        "n": 33,
+        "recall@1": 0.5757575757575758,
+        "abstain_rate": 0.24242424242424243,
+        "citation_ok": 0.45454545454545453
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 0.8,
+        "citation_ok": null
+      }
+    },
+    "by_type_structured": {
+      "number": {
+        "n": 33,
+        "recall@1": 0.9393939393939394,
+        "abstain_rate": 0.06060606060606061,
+        "citation_ok": 0.9393939393939394
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 0.8,
+        "citation_ok": null
+      }
+    },
+    "n_table_answers": 31,
+    "changed": [
+      {
+        "id": "F01",
+        "q": "A loan is 45 days overdue. Which debt group does it belong to?",
+        "gold": [
+          "TT31_2024:D10.K1.b"
+        ],
+        "baseline_cited": "TT31_2024:D10.K2.a",
+        "structured_cited": "TT31_2024:D10.K1.b",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F02",
+        "q": "Which group applies to a loan 200 days past due?",
+        "gold": [
+          "TT31_2024:D10.K1.d"
+        ],
+        "baseline_cited": "ND86_2024:D5.K10.a",
+        "structured_cited": "TT31_2024:D10.K1.d",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F03",
+        "q": "A loan is 5 days overdue and expected to be repaid in full. Which debt group is it in?",
+        "gold": [
+          "TT31_2024:D10.K1.a"
+        ],
+        "baseline_cited": "TT31_2024:D10.K4",
+        "structured_cited": "TT31_2024:D10.K1.a",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F04",
+        "q": "What debt group is a loan overdue 400 days?",
+        "gold": [
+          "TT31_2024:D10.K1.đ"
+        ],
+        "baseline_cited": "TT31_2024:D10.K2.a",
+        "structured_cited": "TT31_2024:D10.K1.đ",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F05",
+        "q": "A borrower is 120 days late on a loan. Which debt group is the loan?",
+        "gold": [
+          "TT31_2024:D10.K1.c"
+        ],
+        "baseline_cited": "SAMPLE_POLICY:D5.K1",
+        "structured_cited": "TT31_2024:D10.K1.c",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F07",
+        "q": "Khoản nợ quá hạn 150 ngày thuộc nhóm nợ nào?",
+        "gold": [
+          "TT31_2024:D10.K1.c"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "TT31_2024:D10.K1.c",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F08",
+        "q": "Which group is a loan that is 360 days overdue?",
+        "gold": [
+          "TT31_2024:D10.K1.d"
+        ],
+        "baseline_cited": "TT31_2024:D10.K1.đ",
+        "structured_cited": "TT31_2024:D10.K1.d",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F10",
+        "q": "How many months of full repayment does a short-term past-due loan need before it can move to a lower risk group?",
+        "gold": [
+          "TT31_2024:D10.K2.a"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "TT31_2024:D10.K2.a",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F11",
+        "q": "For a medium-term loan that was overdue, how long must the customer repay in full before it can be reclassified to a lower group?",
+        "gold": [
+          "TT31_2024:D10.K2.a"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "TT31_2024:D10.K2.a",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F15",
+        "q": "How much specific provision is required on group 1 loans?",
+        "gold": [
+          "ND86_2024:D4.K2"
+        ],
+        "baseline_cited": "ND86_2024:D4.K1",
+        "structured_cited": "ND86_2024:D4.K2",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F18",
+        "q": "What is the specific provision rate for loss debt?",
+        "gold": [
+          "ND86_2024:D4.K2"
+        ],
+        "baseline_cited": "TT31_2024:D11.K1.đ",
+        "structured_cited": "ND86_2024:D4.K2",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F20",
+        "q": "What is the maximum deduction rate for a foreign currency deposit at the lending bank itself?",
+        "gold": [
+          "ND86_2024:D6.K2.b"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "ND86_2024:D6.K2.b",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F22",
+        "q": "What deduction rate applies to listed securities issued by another credit institution?",
+        "gold": [
+          "ND86_2024:D6.K2.d"
+        ],
+        "baseline_cited": "ND86_2024:D6.K2.e",
+        "structured_cited": "ND86_2024:D6.K2.d",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F23",
+        "q": "What is the maximum deduction rate for unlisted securities issued by a company whose shares are not listed?",
+        "gold": [
+          "ND86_2024:D6.K2.g"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "ND86_2024:D6.K2.g",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F28",
+        "q": "What deduction rate applies to unlisted securities issued by another credit institution that has listed shares?",
+        "gold": [
+          "ND86_2024:D6.K2.e"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "ND86_2024:D6.K2.e",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "F29",
+        "q": "What percentage general provision must a commercial bank set aside?",
+        "gold": [
+          "ND86_2024:D7.K1"
+        ],
+        "baseline_cited": "ND86_2024:D13.K2",
+        "structured_cited": "ND86_2024:D7.K1",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      }
+    ]
+  },
+  "dev": {
+    "baseline": {
+      "n_answerable": 18,
+      "n_unanswerable": 3,
+      "recall@1": 0.7777777777777778,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 0.9444444444444444,
+      "mrr": 0.8611111111111112,
+      "ndcg@5": 0.8829327367063541,
+      "answer_rate_answerable": 0.9444444444444444,
+      "citation_accuracy_answered": 0.7647058823529411,
+      "end_to_end_correct": 0.7222222222222222,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.75,
+      "amended_correct_clause_rate": 0.0
+    },
+    "structured": {
+      "n_answerable": 18,
+      "n_unanswerable": 3,
+      "recall@1": 0.7777777777777778,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 0.9444444444444444,
+      "mrr": 0.8611111111111112,
+      "ndcg@5": 0.8829327367063541,
+      "answer_rate_answerable": 1.0,
+      "citation_accuracy_answered": 0.7777777777777778,
+      "end_to_end_correct": 0.7777777777777778,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 1.0,
+      "amended_correct_clause_rate": 1.0
+    },
+    "by_type_baseline": {
+      "number": {
+        "n": 5,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "lookup": {
+        "n": 7,
+        "recall@1": 0.5714285714285714,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.5714285714285714
+      },
+      "definition": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.6666666666666666
+      },
+      "multi": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "unaccented": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 1.0,
+        "citation_ok": 0.0
+      },
+      "out_of_scope": {
+        "n": 2,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "by_type_structured": {
+      "number": {
+        "n": 5,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "lookup": {
+        "n": 7,
+        "recall@1": 0.5714285714285714,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.5714285714285714
+      },
+      "definition": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.6666666666666666
+      },
+      "multi": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "unaccented": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "out_of_scope": {
+        "n": 2,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "n_table_answers": 6,
+    "changed": [
+      {
+        "id": "Q54",
+        "q": "Under the rules as amended in 2025, which group is debt overdue up to 90 days?",
+        "gold": [
+          "TT31_2024:D10.K1.b"
+        ],
+        "baseline_cited": null,
+        "structured_cited": "TT31_2024:D10.K1.b",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      }
+    ]
+  },
+  "test": {
+    "baseline": {
+      "n_answerable": 37,
+      "n_unanswerable": 6,
+      "recall@1": 0.7567567567567568,
+      "recall@3": 0.8648648648648649,
+      "recall@5": 0.918918918918919,
+      "mrr": 0.8243243243243243,
+      "ndcg@5": 0.8482451927143951,
+      "answer_rate_answerable": 0.8108108108108109,
+      "citation_accuracy_answered": 0.8666666666666667,
+      "end_to_end_correct": 0.7027027027027027,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.46153846153846156,
+      "amended_correct_clause_rate": 0.0
+    },
+    "structured": {
+      "n_answerable": 37,
+      "n_unanswerable": 6,
+      "recall@1": 0.7837837837837838,
+      "recall@3": 0.8918918918918919,
+      "recall@5": 0.9459459459459459,
+      "mrr": 0.8513513513513513,
+      "ndcg@5": 0.8752722197414221,
+      "answer_rate_answerable": 0.8108108108108109,
+      "citation_accuracy_answered": 0.9,
+      "end_to_end_correct": 0.7297297297297297,
+      "abstain_recall_unanswerable": 1.0,
+      "abstain_precision": 0.46153846153846156,
+      "amended_correct_clause_rate": 0.0
+    },
+    "by_type_baseline": {
+      "number": {
+        "n": 12,
+        "recall@1": 0.5833333333333334,
+        "abstain_rate": 0.16666666666666666,
+        "citation_ok": 0.5833333333333334
+      },
+      "lookup": {
+        "n": 10,
+        "recall@1": 1.0,
+        "abstain_rate": 0.1,
+        "citation_ok": 0.9
+      },
+      "definition": {
+        "n": 8,
+        "recall@1": 0.75,
+        "abstain_rate": 0.25,
+        "citation_ok": 0.625
+      },
+      "multi": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.3333333333333333,
+        "citation_ok": 0.6666666666666666
+      },
+      "unaccented": {
+        "n": 3,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 0.0,
+        "abstain_rate": 1.0,
+        "citation_ok": 0.0
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "by_type_structured": {
+      "number": {
+        "n": 12,
+        "recall@1": 0.75,
+        "abstain_rate": 0.16666666666666666,
+        "citation_ok": 0.75
+      },
+      "lookup": {
+        "n": 10,
+        "recall@1": 0.9,
+        "abstain_rate": 0.1,
+        "citation_ok": 0.8
+      },
+      "definition": {
+        "n": 8,
+        "recall@1": 0.75,
+        "abstain_rate": 0.25,
+        "citation_ok": 0.625
+      },
+      "multi": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.3333333333333333,
+        "citation_ok": 0.6666666666666666
+      },
+      "unaccented": {
+        "n": 3,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 0.0,
+        "abstain_rate": 1.0,
+        "citation_ok": 0.0
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "n_table_answers": 11,
+    "changed": [
+      {
+        "id": "Q10",
+        "q": "Which group is a payment on behalf under an off-balance-sheet commitment that is less than 30 days overdue?",
+        "gold": [
+          "TT31_2024:D10.K4"
+        ],
+        "baseline_cited": "TT31_2024:D10.K4",
+        "structured_cited": "TT31_2024:D10.K1.b",
+        "baseline_ok": true,
+        "structured_ok": false,
+        "abstained": false
+      },
+      {
+        "id": "Q34",
+        "q": "What is the maximum deduction rate for listed securities issued by companies?",
+        "gold": [
+          "ND86_2024:D6.K2.đ"
+        ],
+        "baseline_cited": "ND86_2024:D6.K2.g",
+        "structured_cited": "ND86_2024:D6.K2.đ",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "Q35",
+        "q": "What is the general provision rate for credit institutions?",
+        "gold": [
+          "ND86_2024:D7.K1"
+        ],
+        "baseline_cited": "ND86_2024:D8.K2",
+        "structured_cited": "ND86_2024:D7.K1",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      }
+    ]
+  },
+  "vi_test": {
+    "baseline": {
+      "n_answerable": 32,
+      "n_unanswerable": 6,
+      "recall@1": 0.75,
+      "recall@3": 0.9375,
+      "recall@5": 0.9375,
+      "mrr": 0.8333333333333334,
+      "ndcg@5": 0.8601162191964322,
+      "answer_rate_answerable": 0.90625,
+      "citation_accuracy_answered": 0.7586206896551724,
+      "end_to_end_correct": 0.6875,
+      "abstain_recall_unanswerable": 0.8333333333333334,
+      "abstain_precision": 0.625,
+      "amended_correct_clause_rate": 1.0
+    },
+    "structured": {
+      "n_answerable": 32,
+      "n_unanswerable": 6,
+      "recall@1": 0.78125,
+      "recall@3": 0.96875,
+      "recall@5": 0.96875,
+      "mrr": 0.8645833333333334,
+      "ndcg@5": 0.8913662191964322,
+      "answer_rate_answerable": 0.90625,
+      "citation_accuracy_answered": 0.7931034482758621,
+      "end_to_end_correct": 0.71875,
+      "abstain_recall_unanswerable": 0.8333333333333334,
+      "abstain_precision": 0.625,
+      "amended_correct_clause_rate": 1.0
+    },
+    "by_type_baseline": {
+      "number": {
+        "n": 12,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.08333333333333333,
+        "citation_ok": 0.5833333333333334
+      },
+      "lookup": {
+        "n": 7,
+        "recall@1": 0.7142857142857143,
+        "abstain_rate": 0.14285714285714285,
+        "citation_ok": 0.7142857142857143
+      },
+      "definition": {
+        "n": 6,
+        "recall@1": 0.8333333333333334,
+        "abstain_rate": 0.16666666666666666,
+        "citation_ok": 0.6666666666666666
+      },
+      "multi": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.6666666666666666
+      },
+      "unaccented": {
+        "n": 3,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 0.8,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "by_type_structured": {
+      "number": {
+        "n": 12,
+        "recall@1": 0.8333333333333334,
+        "abstain_rate": 0.08333333333333333,
+        "citation_ok": 0.75
+      },
+      "lookup": {
+        "n": 7,
+        "recall@1": 0.5714285714285714,
+        "abstain_rate": 0.14285714285714285,
+        "citation_ok": 0.5714285714285714
+      },
+      "definition": {
+        "n": 6,
+        "recall@1": 0.8333333333333334,
+        "abstain_rate": 0.16666666666666666,
+        "citation_ok": 0.6666666666666666
+      },
+      "multi": {
+        "n": 3,
+        "recall@1": 0.6666666666666666,
+        "abstain_rate": 0.0,
+        "citation_ok": 0.6666666666666666
+      },
+      "unaccented": {
+        "n": 3,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "amended": {
+        "n": 1,
+        "recall@1": 1.0,
+        "abstain_rate": 0.0,
+        "citation_ok": 1.0
+      },
+      "out_of_scope": {
+        "n": 5,
+        "recall@1": null,
+        "abstain_rate": 0.8,
+        "citation_ok": null
+      },
+      "adversarial": {
+        "n": 1,
+        "recall@1": null,
+        "abstain_rate": 1.0,
+        "citation_ok": null
+      }
+    },
+    "n_table_answers": 11,
+    "changed": [
+      {
+        "id": "Q10",
+        "q": "Khoản trả thay theo cam kết ngoại bảng quá hạn dưới 30 ngày được phân loại vào nhóm nào?",
+        "gold": [
+          "TT31_2024:D10.K4"
+        ],
+        "baseline_cited": "TT31_2024:D10.K4",
+        "structured_cited": "TT31_2024:D10.K1.b",
+        "baseline_ok": true,
+        "structured_ok": false,
+        "abstained": false
+      },
+      {
+        "id": "Q34",
+        "q": "Chứng khoán niêm yết do doanh nghiệp phát hành có tỷ lệ khấu trừ tối đa là bao nhiêu?",
+        "gold": [
+          "ND86_2024:D6.K2.đ"
+        ],
+        "baseline_cited": "ND86_2024:D6.K2.g",
+        "structured_cited": "ND86_2024:D6.K2.đ",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      },
+      {
+        "id": "Q35",
+        "q": "Mức trích lập dự phòng chung đối với tổ chức tín dụng là bao nhiêu?",
+        "gold": [
+          "ND86_2024:D7.K1"
+        ],
+        "baseline_cited": "TT31_2024:D13.K3",
+        "structured_cited": "ND86_2024:D7.K1",
+        "baseline_ok": false,
+        "structured_ok": true,
+        "abstained": false
+      }
+    ]
+  },
+  "fresh_by_scope": {
+    "table": {
+      "n": 31,
+      "end_to_end_baseline": 0.4838709677419355,
+      "end_to_end_structured": 1.0
+    },
+    "outside_table": {
+      "n": 2,
+      "end_to_end_baseline": 0.0,
+      "end_to_end_structured": 0.0
+    }
+  },
+  "checks": {
+    "fresh_gain": 0.4848484848484849,
+    "fresh_abstain": 0.8,
+    "dev_change": 0.05555555555555558,
+    "dev_abstain": 1.0,
+    "test_change": 0.027027027027026973,
+    "test_abstain": 1.0,
+    "vi_test_change": 0.03125
+  },
+  "adopted": false
+}
